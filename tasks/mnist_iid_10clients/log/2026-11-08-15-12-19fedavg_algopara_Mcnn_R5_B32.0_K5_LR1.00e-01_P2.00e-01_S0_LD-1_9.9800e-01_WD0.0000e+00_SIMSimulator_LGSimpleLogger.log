@@ -1,0 +1,6 @@
+2026-11-08 15:12:19,485 fflow.py init [line:848] INFO PROCESS ID:	6344
+2026-11-08 15:12:19,486 fflow.py init [line:849] INFO Initializing devices: cuda:0 will be used for this running.
+2026-11-08 15:12:19,486 fflow.py init [line:852] INFO BENCHMARK:	flgo.benchmark.mnist_classification
+2026-11-08 15:12:19,486 fflow.py init [line:853] INFO TASK:			D:\FlgoStudy\FLGo\tasks\mnist_iid_10clients
+2026-11-08 15:12:19,486 fflow.py init [line:854] INFO MODEL:		flgo.benchmark.mnist_classification.model.cnn
+2026-11-08 15:12:19,486 fflow.py init [line:855] INFO ALGORITHM:	fedavg

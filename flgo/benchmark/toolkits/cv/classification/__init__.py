@@ -19,6 +19,10 @@ class FromDatasetPipe(flgo.benchmark.base.FromDatasetPipe):
             self.X = None
             self.Y = None
 
+        def __getitems__(self, indices):
+            # Preserve custom indexing and perturbations during batch loading.
+            return [self.__getitem__(idx) for idx in indices]
+
         def __getitem__(self, idx):
             if self.perturbation is None:
                 if isinstance(idx, list):

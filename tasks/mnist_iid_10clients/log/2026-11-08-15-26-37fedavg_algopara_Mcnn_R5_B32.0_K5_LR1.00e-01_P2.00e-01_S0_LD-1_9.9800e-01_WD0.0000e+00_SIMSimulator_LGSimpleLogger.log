@@ -1,0 +1,77 @@
+2026-11-08 15:26:37,562 fflow.py init [line:848] INFO PROCESS ID:	37672
+2026-11-08 15:26:37,563 fflow.py init [line:849] INFO Initializing devices: cuda:0 will be used for this running.
+2026-11-08 15:26:37,563 fflow.py init [line:852] INFO BENCHMARK:	flgo.benchmark.mnist_classification
+2026-11-08 15:26:37,563 fflow.py init [line:853] INFO TASK:			D:\FlgoStudy\FLGo\tasks\mnist_iid_10clients
+2026-11-08 15:26:37,563 fflow.py init [line:854] INFO MODEL:		flgo.benchmark.mnist_classification.model.cnn
+2026-11-08 15:26:37,563 fflow.py init [line:855] INFO ALGORITHM:	fedavg
+2026-11-08 15:26:39,447 fflow.py init [line:901] INFO SCENE:		horizontal FL with 1 <class 'flgo.algorithm.fedbase.BasicServer'>, 10 <class 'flgo.algorithm.fedbase.BasicClient'>
+2026-11-08 15:26:39,723 fflow.py init [line:918] INFO SIMULATOR:	<class 'flgo.simulator.default_simulator.Simulator'>
+2026-11-08 15:26:39,724 fflow.py init [line:931] INFO Ready to start.
+2026-11-08 15:26:39,724 fedbase.py run [line:300] INFO --------------Initial Evaluation--------------
+2026-11-08 15:26:39,724 simple_logger.py log_once [line:14] INFO Current_time:0
+2026-11-08 15:26:41,947 simple_logger.py log_once [line:28] INFO test_accuracy                 0.1141
+2026-11-08 15:26:41,947 simple_logger.py log_once [line:28] INFO test_loss                     2.3023
+2026-11-08 15:26:41,948 simple_logger.py log_once [line:28] INFO val_accuracy                  0.1135
+2026-11-08 15:26:41,948 simple_logger.py log_once [line:28] INFO mean_val_accuracy             0.1135
+2026-11-08 15:26:41,948 simple_logger.py log_once [line:28] INFO std_val_accuracy              0.0163
+2026-11-08 15:26:41,948 simple_logger.py log_once [line:28] INFO val_loss                      2.3035
+2026-11-08 15:26:41,948 simple_logger.py log_once [line:28] INFO mean_val_loss                 2.3035
+2026-11-08 15:26:41,948 simple_logger.py log_once [line:28] INFO std_val_loss                  0.0037
+2026-11-08 15:26:41,948 fedbase.py run [line:303] INFO Eval Time Cost:               2.2245s
+2026-11-08 15:26:42,529 fedbase.py run [line:311] INFO --------------Round 1--------------
+2026-11-08 15:26:42,529 simple_logger.py log_once [line:14] INFO Current_time:1
+2026-11-08 15:26:44,164 simple_logger.py log_once [line:28] INFO test_accuracy                 0.5404
+2026-11-08 15:26:44,164 simple_logger.py log_once [line:28] INFO test_loss                     2.0874
+2026-11-08 15:26:44,164 simple_logger.py log_once [line:28] INFO val_accuracy                  0.5340
+2026-11-08 15:26:44,164 simple_logger.py log_once [line:28] INFO mean_val_accuracy             0.5340
+2026-11-08 15:26:44,164 simple_logger.py log_once [line:28] INFO std_val_accuracy              0.0238
+2026-11-08 15:26:44,164 simple_logger.py log_once [line:28] INFO val_loss                      2.0900
+2026-11-08 15:26:44,164 simple_logger.py log_once [line:28] INFO mean_val_loss                 2.0900
+2026-11-08 15:26:44,164 simple_logger.py log_once [line:28] INFO std_val_loss                  0.0084
+2026-11-08 15:26:44,164 fedbase.py run [line:316] INFO Eval Time Cost:               1.6353s
+2026-11-08 15:26:44,461 fedbase.py run [line:311] INFO --------------Round 2--------------
+2026-11-08 15:26:44,462 simple_logger.py log_once [line:14] INFO Current_time:2
+2026-11-08 15:26:46,085 simple_logger.py log_once [line:28] INFO test_accuracy                 0.6237
+2026-11-08 15:26:46,085 simple_logger.py log_once [line:28] INFO test_loss                     1.8596
+2026-11-08 15:26:46,085 simple_logger.py log_once [line:28] INFO val_accuracy                  0.6118
+2026-11-08 15:26:46,085 simple_logger.py log_once [line:28] INFO mean_val_accuracy             0.6118
+2026-11-08 15:26:46,085 simple_logger.py log_once [line:28] INFO std_val_accuracy              0.0246
+2026-11-08 15:26:46,085 simple_logger.py log_once [line:28] INFO val_loss                      1.8744
+2026-11-08 15:26:46,085 simple_logger.py log_once [line:28] INFO mean_val_loss                 1.8744
+2026-11-08 15:26:46,085 simple_logger.py log_once [line:28] INFO std_val_loss                  0.0165
+2026-11-08 15:26:46,085 fedbase.py run [line:316] INFO Eval Time Cost:               1.6232s
+2026-11-08 15:26:46,354 fedbase.py run [line:311] INFO --------------Round 3--------------
+2026-11-08 15:26:46,354 simple_logger.py log_once [line:14] INFO Current_time:3
+2026-11-08 15:26:47,985 simple_logger.py log_once [line:28] INFO test_accuracy                 0.6760
+2026-11-08 15:26:47,985 simple_logger.py log_once [line:28] INFO test_loss                     1.5851
+2026-11-08 15:26:47,985 simple_logger.py log_once [line:28] INFO val_accuracy                  0.6578
+2026-11-08 15:26:47,985 simple_logger.py log_once [line:28] INFO mean_val_accuracy             0.6578
+2026-11-08 15:26:47,985 simple_logger.py log_once [line:28] INFO std_val_accuracy              0.0136
+2026-11-08 15:26:47,985 simple_logger.py log_once [line:28] INFO val_loss                      1.6058
+2026-11-08 15:26:47,985 simple_logger.py log_once [line:28] INFO mean_val_loss                 1.6058
+2026-11-08 15:26:47,985 simple_logger.py log_once [line:28] INFO std_val_loss                  0.0135
+2026-11-08 15:26:47,985 fedbase.py run [line:316] INFO Eval Time Cost:               1.6317s
+2026-11-08 15:26:48,266 fedbase.py run [line:311] INFO --------------Round 4--------------
+2026-11-08 15:26:48,266 simple_logger.py log_once [line:14] INFO Current_time:4
+2026-11-08 15:26:49,901 simple_logger.py log_once [line:28] INFO test_accuracy                 0.7200
+2026-11-08 15:26:49,901 simple_logger.py log_once [line:28] INFO test_loss                     1.2894
+2026-11-08 15:26:49,901 simple_logger.py log_once [line:28] INFO val_accuracy                  0.7075
+2026-11-08 15:26:49,901 simple_logger.py log_once [line:28] INFO mean_val_accuracy             0.7075
+2026-11-08 15:26:49,901 simple_logger.py log_once [line:28] INFO std_val_accuracy              0.0150
+2026-11-08 15:26:49,901 simple_logger.py log_once [line:28] INFO val_loss                      1.3110
+2026-11-08 15:26:49,901 simple_logger.py log_once [line:28] INFO mean_val_loss                 1.3110
+2026-11-08 15:26:49,901 simple_logger.py log_once [line:28] INFO std_val_loss                  0.0175
+2026-11-08 15:26:49,901 fedbase.py run [line:316] INFO Eval Time Cost:               1.6352s
+2026-11-08 15:26:50,171 fedbase.py run [line:311] INFO --------------Round 5--------------
+2026-11-08 15:26:50,171 simple_logger.py log_once [line:14] INFO Current_time:5
+2026-11-08 15:26:52,941 simple_logger.py log_once [line:28] INFO test_accuracy                 0.8134
+2026-11-08 15:26:52,941 simple_logger.py log_once [line:28] INFO test_loss                     0.8343
+2026-11-08 15:26:52,941 simple_logger.py log_once [line:28] INFO val_accuracy                  0.8108
+2026-11-08 15:26:52,941 simple_logger.py log_once [line:28] INFO mean_val_accuracy             0.8108
+2026-11-08 15:26:52,941 simple_logger.py log_once [line:28] INFO std_val_accuracy              0.0178
+2026-11-08 15:26:52,941 simple_logger.py log_once [line:28] INFO val_loss                      0.8486
+2026-11-08 15:26:52,941 simple_logger.py log_once [line:28] INFO mean_val_loss                 0.8486
+2026-11-08 15:26:52,941 simple_logger.py log_once [line:28] INFO std_val_loss                  0.0263
+2026-11-08 15:26:52,942 fedbase.py run [line:316] INFO Eval Time Cost:               2.7712s
+2026-11-08 15:26:52,942 fedbase.py run [line:324] INFO =================End==================
+2026-11-08 15:26:52,942 fedbase.py run [line:325] INFO Total Time Cost:              13.2185s
