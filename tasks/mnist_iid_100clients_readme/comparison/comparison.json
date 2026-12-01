@@ -1,0 +1,107 @@
+{
+  "protocol": {
+    "task_path": "tasks/mnist_iid_100clients_readme",
+    "latency_profile_source": "tasks/mnist_iid_100clients_readme/analysis/fedavg_mnist_latency_trace.json",
+    "num_clients": 100,
+    "client_job_budget": 400,
+    "evaluation_every_received_updates": 20,
+    "target_metric": "test_accuracy",
+    "target_accuracy": 0.9,
+    "maximum_virtual_time": 2000,
+    "protocol": "Equal dispatched and completed local training jobs, drain in-flight updates; retain native aggregation and buffer semantics. One seed, fixed response-latency profile, all online, no dropout.",
+    "options": {
+      "gpu": [
+        0
+      ],
+      "num_rounds": 400,
+      "num_epochs": 1,
+      "num_steps": -1,
+      "batch_size": 64,
+      "learning_rate": 0.1,
+      "sample": "uniform",
+      "proportion": 0.2,
+      "aggregate": "other",
+      "seed": 0,
+      "dataseed": 0,
+      "num_workers": 0,
+      "availability": "IDL",
+      "connectivity": "IDL",
+      "completeness": "IDL",
+      "responsiveness": "UNI-1-6",
+      "lr_scheduler": "-1",
+      "eval_interval": 1,
+      "log_file": true,
+      "no_log_console": false
+    }
+  },
+  "results": [
+    {
+      "algorithm": "fedavg",
+      "client_jobs": 400,
+      "optimizer_steps": 3600,
+      "applied_updates": 400,
+      "buffer_remaining": 0,
+      "aggregations": 20,
+      "test_accuracy": 0.9715,
+      "test_loss": 0.09245857986211777,
+      "virtual_time": 120,
+      "wall_seconds": 143.8883702000603,
+      "target_90_reached": true,
+      "target_virtual_time": 30,
+      "target_wall_seconds": 37.97552400000859,
+      "target_received_updates": 100,
+      "staleness_median_at_apply": 0.0,
+      "staleness_p95_at_apply": 0.0
+    },
+    {
+      "algorithm": "fedasync",
+      "client_jobs": 400,
+      "optimizer_steps": 3600,
+      "applied_updates": 400,
+      "buffer_remaining": 0,
+      "aggregations": 84,
+      "test_accuracy": 0.962,
+      "test_loss": 0.11699492359161377,
+      "virtual_time": 85,
+      "wall_seconds": 136.4742886000313,
+      "target_90_reached": true,
+      "target_virtual_time": 25,
+      "target_wall_seconds": 41.60033549997024,
+      "target_received_updates": 107,
+      "staleness_median_at_apply": 3.0,
+      "staleness_p95_at_apply": 5.0
+    },
+    {
+      "algorithm": "fedbuff",
+      "client_jobs": 400,
+      "optimizer_steps": 3600,
+      "applied_updates": 396,
+      "buffer_remaining": 4,
+      "aggregations": 33,
+      "test_accuracy": 0.9703,
+      "test_loss": 0.09443430770635605,
+      "virtual_time": 88,
+      "wall_seconds": 95.36156220000703,
+      "target_90_reached": true,
+      "target_virtual_time": 22,
+      "target_wall_seconds": 37.02602680004202,
+      "target_received_updates": 105,
+      "staleness_median_at_apply": 1.0,
+      "staleness_p95_at_apply": 2.0
+    }
+  ],
+  "figures": [
+    "evidence\\images\\mnist_async_comparison\\comparison_accuracy_virtual_time.png",
+    "evidence\\images\\mnist_async_comparison\\comparison_accuracy_work.png",
+    "evidence\\images\\mnist_async_comparison\\comparison_accuracy_wall_time.png",
+    "evidence\\images\\mnist_async_comparison\\comparison_loss_work.png",
+    "evidence\\images\\mnist_async_comparison\\comparison_staleness.png"
+  ],
+  "interpretation_limits": [
+    "One seed and one artificial latency profile",
+    "Native defaults, no hyperparameter tuning",
+    "FedAsync uses a proximal local objective; FedBuff uses its native buffered delta update",
+    "No causal claim from virtual time to real deployment performance",
+    "Not a full K1-K10 assessment"
+  ]
+}
