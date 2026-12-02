@@ -1,0 +1,12 @@
+{
+  "started_at": "2026-12-02T14:47:36+0700",
+  "total": 3,
+  "completed": [
+    "combined/seed_0/fedavg",
+    "combined/seed_0/fedasync",
+    "combined/seed_0/fedbuff"
+  ],
+  "failed": [],
+  "running": null,
+  "finished_at": "2026-12-02T14:49:18+0700"
+}

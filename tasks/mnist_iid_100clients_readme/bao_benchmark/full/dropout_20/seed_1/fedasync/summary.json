@@ -1,0 +1,1117 @@
+{
+  "algorithm": "fedasync",
+  "client_job_budget": 400,
+  "seed": 1,
+  "client_jobs_trained": 400,
+  "local_optimizer_steps": 3600,
+  "updates_received": 400,
+  "updates_applied": 400,
+  "updates_unapplied_in_buffer": 0,
+  "aggregation_count": 90,
+  "peak_inflight": 20,
+  "final_test_accuracy": 0.9622,
+  "final_test_loss": 0.11782428770065308,
+  "final_val_accuracy": 0.957,
+  "final_val_loss": 0.1421720629185438,
+  "virtual_time": 91,
+  "wall_seconds": 174.0018323000986,
+  "target_accuracy": 0.9,
+  "time_to_target": {
+    "time": 23,
+    "wall_seconds": 45.14347510004882,
+    "received_updates": 100,
+    "applied_updates": 100,
+    "aggregation_count": 22
+  },
+  "arrival_staleness_median": 3.0,
+  "arrival_staleness_p95": 5.0,
+  "application_staleness_median": 3.0,
+  "application_staleness_p95": 5.0,
+  "native_algorithm_parameters": {
+    "alpha": 0.6,
+    "mu": 0.005,
+    "flag": "poly",
+    "hinge_a": 10,
+    "hinge_b": 6,
+    "poly_a": 0.5
+  },
+  "initial_model_sha256": "2367b053a7570a1553057d451152cac038ec40ce67986cdbec8885456c58e9d9",
+  "final_model_sha256": "3dfb3f03ecdbbc4e7e90edbd20291f14f01ab406923f09d227c39d60a69df960",
+  "device": "cuda:0",
+  "gpu_name": "NVIDIA GeForce RTX 3050 6GB Laptop GPU",
+  "torch_cpu_threads": 1,
+  "source_manifest": {
+    "run_comparison.py": "24ad013d12c0d3705fc1c349f7a826f2e361befe146eceb4f6634cf5245e6894",
+    "benchmark_resources.py": "8e47ff9b79f195856cf03156add724dbd08396da90fdcee61fde7dc49aacb739",
+    "flgo/algorithm/fedbase.py": "90473c893ba36d0cd0f0fbc27148a6db993bfa334bbc3e18d87cf9d69496115d",
+    "flgo/algorithm/asyncbase.py": "860daa6b875b6f79682612bfee866ddc367099bdabab07c02095141d01e646e2",
+    "flgo/algorithm/fedasync.py": "3a889d31ea082ae37ae4179bbdd9091b3aca93244dc8047160da85e05eb60bf8",
+    "flgo/algorithm/fedbuff.py": "08dc02db001a690728e33c5ee3b3b09b5beebe4edfbdb40a5e549a8bdd8bd40e",
+    "flgo/algorithm/fedprox.py": "33ea18db5e0bad9ee4867d5c6ddda4af98c80d452779b96de51048c4e164a62f",
+    "flgo/simulator/base.py": "6f00646f9efad84487e93a5f3e33ddd8a160a5198a43db170fbeac858ffc8267",
+    "flgo/simulator/default_simulator.py": "e80c056316691a7b2a51b0f136584a0e64b5722f426e7fb15ec664403480fcea",
+    "flgo/utils/fflow.py": "5011d9ee528ed444a5c8ccf75f8c9d99ac0a5dc08c8d7b867560812bef484d29",
+    "flgo/utils/fmodule.py": "046718debfc921b848135b77e84ec0b5039920004f11c6471793f7fee736c5f4"
+  },
+  "resources": {
+    "measurement_wall_seconds": 174.0285300000105,
+    "process_cpu_seconds": 159.40625,
+    "initial_rss_bytes": 839897088,
+    "final_rss_bytes": 329265152,
+    "process_lifetime_peak_rss_bytes": 1410813952,
+    "gpu_power_samples": [
+      {
+        "seconds": 0.0792535999789834,
+        "power_watts": 13.98,
+        "device_memory_mib": 1205.0,
+        "gpu_utilization_percent": 8.0
+      },
+      {
+        "seconds": 1.1673017999855801,
+        "power_watts": 16.78,
+        "device_memory_mib": 1336.0,
+        "gpu_utilization_percent": 19.0
+      },
+      {
+        "seconds": 2.2478128999937326,
+        "power_watts": 16.18,
+        "device_memory_mib": 1327.0,
+        "gpu_utilization_percent": 20.0
+      },
+      {
+        "seconds": 3.3692167999688536,
+        "power_watts": 14.47,
+        "device_memory_mib": 1572.0,
+        "gpu_utilization_percent": 15.0
+      },
+      {
+        "seconds": 4.446748399990611,
+        "power_watts": 21.77,
+        "device_memory_mib": 1680.0,
+        "gpu_utilization_percent": 42.0
+      },
+      {
+        "seconds": 5.528269300004467,
+        "power_watts": 46.64,
+        "device_memory_mib": 1648.0,
+        "gpu_utilization_percent": 32.0
+      },
+      {
+        "seconds": 6.600692700012587,
+        "power_watts": 22.57,
+        "device_memory_mib": 1717.0,
+        "gpu_utilization_percent": 42.0
+      },
+      {
+        "seconds": 7.696048600017093,
+        "power_watts": 21.48,
+        "device_memory_mib": 1721.0,
+        "gpu_utilization_percent": 20.0
+      },
+      {
+        "seconds": 8.780046099913307,
+        "power_watts": 19.64,
+        "device_memory_mib": 2154.0,
+        "gpu_utilization_percent": 32.0
+      },
+      {
+        "seconds": 9.871568699949421,
+        "power_watts": 17.62,
+        "device_memory_mib": 2880.0,
+        "gpu_utilization_percent": 0.0
+      },
+      {
+        "seconds": 10.94545489992015,
+        "power_watts": 18.25,
+        "device_memory_mib": 2862.0,
+        "gpu_utilization_percent": 5.0
+      },
+      {
+        "seconds": 12.022572299931198,
+        "power_watts": 14.56,
+        "device_memory_mib": 2852.0,
+        "gpu_utilization_percent": 4.0
+      },
+      {
+        "seconds": 13.098363399971277,
+        "power_watts": 19.37,
+        "device_memory_mib": 2855.0,
+        "gpu_utilization_percent": 20.0
+      },
+      {
+        "seconds": 14.17831559991464,
+        "power_watts": 17.49,
+        "device_memory_mib": 2855.0,
+        "gpu_utilization_percent": 6.0
+      },
+      {
+        "seconds": 15.280855300021358,
+        "power_watts": 17.12,
+        "device_memory_mib": 2854.0,
+        "gpu_utilization_percent": 19.0
+      },
+      {
+        "seconds": 16.374682200024836,
+        "power_watts": 18.87,
+        "device_memory_mib": 2855.0,
+        "gpu_utilization_percent": 18.0
+      },
+      {
+        "seconds": 17.4500802999828,
+        "power_watts": 15.34,
+        "device_memory_mib": 2854.0,
+        "gpu_utilization_percent": 6.0
+      },
+      {
+        "seconds": 18.523601799970493,
+        "power_watts": 15.21,
+        "device_memory_mib": 2853.0,
+        "gpu_utilization_percent": 6.0
+      },
+      {
+        "seconds": 19.5997773000272,
+        "power_watts": 15.32,
+        "device_memory_mib": 2850.0,
+        "gpu_utilization_percent": 6.0
+      },
+      {
+        "seconds": 20.677104000002146,
+        "power_watts": 17.27,
+        "device_memory_mib": 2849.0,
+        "gpu_utilization_percent": 18.0
+      },
+      {
+        "seconds": 21.75374750001356,
+        "power_watts": 17.75,
+        "device_memory_mib": 2843.0,
+        "gpu_utilization_percent": 21.0
+      },
+      {
+        "seconds": 22.86258590000216,
+        "power_watts": 18.09,
+        "device_memory_mib": 2841.0,
+        "gpu_utilization_percent": 18.0
+      },
+      {
+        "seconds": 23.95539439993445,
+        "power_watts": 17.38,
+        "device_memory_mib": 2840.0,
+        "gpu_utilization_percent": 10.0
+      },
+      {
+        "seconds": 25.02824229991529,
+        "power_watts": 14.86,
+        "device_memory_mib": 2837.0,
+        "gpu_utilization_percent": 11.0
+      },
+      {
+        "seconds": 26.110313799930736,
+        "power_watts": 15.21,
+        "device_memory_mib": 2836.0,
+        "gpu_utilization_percent": 6.0
+      },
+      {
+        "seconds": 27.18621820001863,
+        "power_watts": 13.57,
+        "device_memory_mib": 2838.0,
+        "gpu_utilization_percent": 0.0
+      },
+      {
+        "seconds": 28.284290899988264,
+        "power_watts": 17.63,
+        "device_memory_mib": 2836.0,
+        "gpu_utilization_percent": 6.0
+      },
+      {
+        "seconds": 29.352228199946694,
+        "power_watts": 18.26,
+        "device_memory_mib": 2845.0,
+        "gpu_utilization_percent": 18.0
+      },
+      {
+        "seconds": 30.43548570002895,
+        "power_watts": 17.44,
+        "device_memory_mib": 2851.0,
+        "gpu_utilization_percent": 19.0
+      },
+      {
+        "seconds": 31.515799999935552,
+        "power_watts": 18.18,
+        "device_memory_mib": 2858.0,
+        "gpu_utilization_percent": 10.0
+      },
+      {
+        "seconds": 32.58951469999738,
+        "power_watts": 18.86,
+        "device_memory_mib": 2861.0,
+        "gpu_utilization_percent": 20.0
+      },
+      {
+        "seconds": 33.67400160001125,
+        "power_watts": 19.54,
+        "device_memory_mib": 2863.0,
+        "gpu_utilization_percent": 6.0
+      },
+      {
+        "seconds": 34.773303500027396,
+        "power_watts": 15.33,
+        "device_memory_mib": 2871.0,
+        "gpu_utilization_percent": 7.0
+      },
+      {
+        "seconds": 35.84989149996545,
+        "power_watts": 14.98,
+        "device_memory_mib": 2869.0,
+        "gpu_utilization_percent": 6.0
+      },
+      {
+        "seconds": 37.77395149995573,
+        "power_watts": 18.82,
+        "device_memory_mib": 2864.0,
+        "gpu_utilization_percent": 23.0
+      },
+      {
+        "seconds": 38.85667160002049,
+        "power_watts": 15.99,
+        "device_memory_mib": 2874.0,
+        "gpu_utilization_percent": 24.0
+      },
+      {
+        "seconds": 39.9636954999296,
+        "power_watts": 20.84,
+        "device_memory_mib": 2893.0,
+        "gpu_utilization_percent": 32.0
+      },
+      {
+        "seconds": 41.087544100009836,
+        "power_watts": 44.6,
+        "device_memory_mib": 2900.0,
+        "gpu_utilization_percent": 52.0
+      },
+      {
+        "seconds": 42.172798799932934,
+        "power_watts": 40.9,
+        "device_memory_mib": 2896.0,
+        "gpu_utilization_percent": 35.0
+      },
+      {
+        "seconds": 43.27243649994489,
+        "power_watts": 41.91,
+        "device_memory_mib": 2883.0,
+        "gpu_utilization_percent": 40.0
+      },
+      {
+        "seconds": 44.35883929999545,
+        "power_watts": 42.43,
+        "device_memory_mib": 2873.0,
+        "gpu_utilization_percent": 36.0
+      },
+      {
+        "seconds": 45.46436380001251,
+        "power_watts": 47.55,
+        "device_memory_mib": 2861.0,
+        "gpu_utilization_percent": 55.0
+      },
+      {
+        "seconds": 47.88110390002839,
+        "power_watts": 26.2,
+        "device_memory_mib": 2858.0,
+        "gpu_utilization_percent": 15.0
+      },
+      {
+        "seconds": 49.01479589997325,
+        "power_watts": 40.77,
+        "device_memory_mib": 2857.0,
+        "gpu_utilization_percent": 47.0
+      },
+      {
+        "seconds": 50.08915299992077,
+        "power_watts": 42.72,
+        "device_memory_mib": 2857.0,
+        "gpu_utilization_percent": 57.0
+      },
+      {
+        "seconds": 51.22564959991723,
+        "power_watts": 47.87,
+        "device_memory_mib": 2858.0,
+        "gpu_utilization_percent": 61.0
+      },
+      {
+        "seconds": 52.38640429999214,
+        "power_watts": 45.07,
+        "device_memory_mib": 2855.0,
+        "gpu_utilization_percent": 46.0
+      },
+      {
+        "seconds": 53.47358340001665,
+        "power_watts": 43.06,
+        "device_memory_mib": 2870.0,
+        "gpu_utilization_percent": 51.0
+      },
+      {
+        "seconds": 54.561051000026055,
+        "power_watts": 45.74,
+        "device_memory_mib": 2920.0,
+        "gpu_utilization_percent": 43.0
+      },
+      {
+        "seconds": 55.665854200022295,
+        "power_watts": 44.67,
+        "device_memory_mib": 2919.0,
+        "gpu_utilization_percent": 44.0
+      },
+      {
+        "seconds": 56.754117899923585,
+        "power_watts": 45.36,
+        "device_memory_mib": 2928.0,
+        "gpu_utilization_percent": 43.0
+      },
+      {
+        "seconds": 57.85477779991925,
+        "power_watts": 42.48,
+        "device_memory_mib": 2932.0,
+        "gpu_utilization_percent": 38.0
+      },
+      {
+        "seconds": 58.94287569995504,
+        "power_watts": 49.61,
+        "device_memory_mib": 2929.0,
+        "gpu_utilization_percent": 55.0
+      },
+      {
+        "seconds": 60.01916639995761,
+        "power_watts": 46.14,
+        "device_memory_mib": 2926.0,
+        "gpu_utilization_percent": 50.0
+      },
+      {
+        "seconds": 61.09266600001138,
+        "power_watts": 50.56,
+        "device_memory_mib": 2923.0,
+        "gpu_utilization_percent": 53.0
+      },
+      {
+        "seconds": 62.2025262999814,
+        "power_watts": 53.55,
+        "device_memory_mib": 2938.0,
+        "gpu_utilization_percent": 65.0
+      },
+      {
+        "seconds": 63.27972089999821,
+        "power_watts": 49.78,
+        "device_memory_mib": 2941.0,
+        "gpu_utilization_percent": 45.0
+      },
+      {
+        "seconds": 64.35529269999824,
+        "power_watts": 48.6,
+        "device_memory_mib": 2943.0,
+        "gpu_utilization_percent": 49.0
+      },
+      {
+        "seconds": 65.4302372999955,
+        "power_watts": 51.77,
+        "device_memory_mib": 2944.0,
+        "gpu_utilization_percent": 46.0
+      },
+      {
+        "seconds": 66.51452989992686,
+        "power_watts": 49.39,
+        "device_memory_mib": 2947.0,
+        "gpu_utilization_percent": 55.0
+      },
+      {
+        "seconds": 67.61827789992094,
+        "power_watts": 54.96,
+        "device_memory_mib": 2946.0,
+        "gpu_utilization_percent": 70.0
+      },
+      {
+        "seconds": 68.74313800001983,
+        "power_watts": 47.31,
+        "device_memory_mib": 2950.0,
+        "gpu_utilization_percent": 47.0
+      },
+      {
+        "seconds": 69.82333929999731,
+        "power_watts": 31.58,
+        "device_memory_mib": 2937.0,
+        "gpu_utilization_percent": 31.0
+      },
+      {
+        "seconds": 70.91582230001222,
+        "power_watts": 38.4,
+        "device_memory_mib": 2935.0,
+        "gpu_utilization_percent": 44.0
+      },
+      {
+        "seconds": 72.00986999995075,
+        "power_watts": 43.63,
+        "device_memory_mib": 2936.0,
+        "gpu_utilization_percent": 43.0
+      },
+      {
+        "seconds": 73.10814839997329,
+        "power_watts": 45.67,
+        "device_memory_mib": 2936.0,
+        "gpu_utilization_percent": 43.0
+      },
+      {
+        "seconds": 74.1987383000087,
+        "power_watts": 45.91,
+        "device_memory_mib": 2930.0,
+        "gpu_utilization_percent": 49.0
+      },
+      {
+        "seconds": 75.3185947999591,
+        "power_watts": 44.11,
+        "device_memory_mib": 2931.0,
+        "gpu_utilization_percent": 41.0
+      },
+      {
+        "seconds": 76.41754789999686,
+        "power_watts": 51.47,
+        "device_memory_mib": 2985.0,
+        "gpu_utilization_percent": 75.0
+      },
+      {
+        "seconds": 77.509930399945,
+        "power_watts": 49.79,
+        "device_memory_mib": 2996.0,
+        "gpu_utilization_percent": 64.0
+      },
+      {
+        "seconds": 78.59465119999368,
+        "power_watts": 49.97,
+        "device_memory_mib": 3007.0,
+        "gpu_utilization_percent": 59.0
+      },
+      {
+        "seconds": 79.69102689996362,
+        "power_watts": 53.48,
+        "device_memory_mib": 2996.0,
+        "gpu_utilization_percent": 66.0
+      },
+      {
+        "seconds": 80.7814481999958,
+        "power_watts": 52.72,
+        "device_memory_mib": 2994.0,
+        "gpu_utilization_percent": 64.0
+      },
+      {
+        "seconds": 81.8689131999854,
+        "power_watts": 53.12,
+        "device_memory_mib": 2988.0,
+        "gpu_utilization_percent": 62.0
+      },
+      {
+        "seconds": 82.94438260002062,
+        "power_watts": 50.66,
+        "device_memory_mib": 2987.0,
+        "gpu_utilization_percent": 52.0
+      },
+      {
+        "seconds": 84.0314403999364,
+        "power_watts": 50.08,
+        "device_memory_mib": 2991.0,
+        "gpu_utilization_percent": 67.0
+      },
+      {
+        "seconds": 85.11851619998924,
+        "power_watts": 53.81,
+        "device_memory_mib": 2994.0,
+        "gpu_utilization_percent": 79.0
+      },
+      {
+        "seconds": 86.2058684999356,
+        "power_watts": 61.29,
+        "device_memory_mib": 3007.0,
+        "gpu_utilization_percent": 75.0
+      },
+      {
+        "seconds": 87.28909709991422,
+        "power_watts": 48.54,
+        "device_memory_mib": 2998.0,
+        "gpu_utilization_percent": 56.0
+      },
+      {
+        "seconds": 88.37467299995478,
+        "power_watts": 41.83,
+        "device_memory_mib": 3002.0,
+        "gpu_utilization_percent": 67.0
+      },
+      {
+        "seconds": 89.48955509997904,
+        "power_watts": 50.48,
+        "device_memory_mib": 3008.0,
+        "gpu_utilization_percent": 35.0
+      },
+      {
+        "seconds": 90.56524629995693,
+        "power_watts": 50.23,
+        "device_memory_mib": 3009.0,
+        "gpu_utilization_percent": 52.0
+      },
+      {
+        "seconds": 91.63939049991313,
+        "power_watts": 49.06,
+        "device_memory_mib": 3012.0,
+        "gpu_utilization_percent": 55.0
+      },
+      {
+        "seconds": 92.71180329995696,
+        "power_watts": 50.39,
+        "device_memory_mib": 3013.0,
+        "gpu_utilization_percent": 60.0
+      },
+      {
+        "seconds": 93.91137719992548,
+        "power_watts": 47.32,
+        "device_memory_mib": 3021.0,
+        "gpu_utilization_percent": 47.0
+      },
+      {
+        "seconds": 95.00083319994155,
+        "power_watts": 43.31,
+        "device_memory_mib": 3030.0,
+        "gpu_utilization_percent": 47.0
+      },
+      {
+        "seconds": 96.08931219996884,
+        "power_watts": 45.23,
+        "device_memory_mib": 3031.0,
+        "gpu_utilization_percent": 53.0
+      },
+      {
+        "seconds": 97.16372249997221,
+        "power_watts": 46.6,
+        "device_memory_mib": 3031.0,
+        "gpu_utilization_percent": 58.0
+      },
+      {
+        "seconds": 98.25279179995414,
+        "power_watts": 46.11,
+        "device_memory_mib": 2989.0,
+        "gpu_utilization_percent": 53.0
+      },
+      {
+        "seconds": 99.32261429994833,
+        "power_watts": 37.72,
+        "device_memory_mib": 2979.0,
+        "gpu_utilization_percent": 37.0
+      },
+      {
+        "seconds": 100.3796585999662,
+        "power_watts": 31.08,
+        "device_memory_mib": 2973.0,
+        "gpu_utilization_percent": 42.0
+      },
+      {
+        "seconds": 101.45299000001978,
+        "power_watts": 35.68,
+        "device_memory_mib": 2976.0,
+        "gpu_utilization_percent": 44.0
+      },
+      {
+        "seconds": 102.55772629997227,
+        "power_watts": 38.52,
+        "device_memory_mib": 2986.0,
+        "gpu_utilization_percent": 50.0
+      },
+      {
+        "seconds": 103.64736129995435,
+        "power_watts": 45.02,
+        "device_memory_mib": 2992.0,
+        "gpu_utilization_percent": 59.0
+      },
+      {
+        "seconds": 104.73163549997844,
+        "power_watts": 42.27,
+        "device_memory_mib": 2965.0,
+        "gpu_utilization_percent": 51.0
+      },
+      {
+        "seconds": 105.81236869993154,
+        "power_watts": 38.02,
+        "device_memory_mib": 2962.0,
+        "gpu_utilization_percent": 31.0
+      },
+      {
+        "seconds": 106.9122465000255,
+        "power_watts": 25.71,
+        "device_memory_mib": 2965.0,
+        "gpu_utilization_percent": 35.0
+      },
+      {
+        "seconds": 108.01521400001366,
+        "power_watts": 25.6,
+        "device_memory_mib": 2961.0,
+        "gpu_utilization_percent": 39.0
+      },
+      {
+        "seconds": 109.11728120001499,
+        "power_watts": 24.53,
+        "device_memory_mib": 2957.0,
+        "gpu_utilization_percent": 34.0
+      },
+      {
+        "seconds": 110.19239290000405,
+        "power_watts": 27.03,
+        "device_memory_mib": 2950.0,
+        "gpu_utilization_percent": 47.0
+      },
+      {
+        "seconds": 111.3004963999847,
+        "power_watts": 39.52,
+        "device_memory_mib": 2951.0,
+        "gpu_utilization_percent": 39.0
+      },
+      {
+        "seconds": 112.45329119998496,
+        "power_watts": 28.87,
+        "device_memory_mib": 2939.0,
+        "gpu_utilization_percent": 27.0
+      },
+      {
+        "seconds": 113.58874539996032,
+        "power_watts": 38.58,
+        "device_memory_mib": 2955.0,
+        "gpu_utilization_percent": 35.0
+      },
+      {
+        "seconds": 114.7085902999388,
+        "power_watts": 50.17,
+        "device_memory_mib": 2953.0,
+        "gpu_utilization_percent": 18.0
+      },
+      {
+        "seconds": 115.78579819994047,
+        "power_watts": 42.17,
+        "device_memory_mib": 2959.0,
+        "gpu_utilization_percent": 46.0
+      },
+      {
+        "seconds": 116.87738399999216,
+        "power_watts": 36.81,
+        "device_memory_mib": 2959.0,
+        "gpu_utilization_percent": 33.0
+      },
+      {
+        "seconds": 118.00494249991607,
+        "power_watts": 22.85,
+        "device_memory_mib": 2956.0,
+        "gpu_utilization_percent": 27.0
+      },
+      {
+        "seconds": 119.11712059995625,
+        "power_watts": 18.71,
+        "device_memory_mib": 2982.0,
+        "gpu_utilization_percent": 33.0
+      },
+      {
+        "seconds": 120.20043590001296,
+        "power_watts": 22.99,
+        "device_memory_mib": 2983.0,
+        "gpu_utilization_percent": 38.0
+      },
+      {
+        "seconds": 121.30247739993501,
+        "power_watts": 39.69,
+        "device_memory_mib": 2971.0,
+        "gpu_utilization_percent": 39.0
+      },
+      {
+        "seconds": 122.46863479993772,
+        "power_watts": 36.66,
+        "device_memory_mib": 2980.0,
+        "gpu_utilization_percent": 42.0
+      },
+      {
+        "seconds": 123.55058189993724,
+        "power_watts": 44.6,
+        "device_memory_mib": 2982.0,
+        "gpu_utilization_percent": 49.0
+      },
+      {
+        "seconds": 124.64841089991387,
+        "power_watts": 36.94,
+        "device_memory_mib": 2985.0,
+        "gpu_utilization_percent": 41.0
+      },
+      {
+        "seconds": 125.72354829998221,
+        "power_watts": 37.69,
+        "device_memory_mib": 2971.0,
+        "gpu_utilization_percent": 34.0
+      },
+      {
+        "seconds": 126.80189190001693,
+        "power_watts": 33.55,
+        "device_memory_mib": 2970.0,
+        "gpu_utilization_percent": 37.0
+      },
+      {
+        "seconds": 127.88253840000834,
+        "power_watts": 38.4,
+        "device_memory_mib": 2974.0,
+        "gpu_utilization_percent": 50.0
+      },
+      {
+        "seconds": 129.28256600000896,
+        "power_watts": 28.79,
+        "device_memory_mib": 2978.0,
+        "gpu_utilization_percent": 30.0
+      },
+      {
+        "seconds": 130.3731056000106,
+        "power_watts": 42.78,
+        "device_memory_mib": 2994.0,
+        "gpu_utilization_percent": 47.0
+      },
+      {
+        "seconds": 131.45455229992513,
+        "power_watts": 35.54,
+        "device_memory_mib": 2990.0,
+        "gpu_utilization_percent": 37.0
+      },
+      {
+        "seconds": 132.55474509997293,
+        "power_watts": 38.0,
+        "device_memory_mib": 2988.0,
+        "gpu_utilization_percent": 40.0
+      },
+      {
+        "seconds": 133.6302109999815,
+        "power_watts": 36.51,
+        "device_memory_mib": 3001.0,
+        "gpu_utilization_percent": 36.0
+      },
+      {
+        "seconds": 134.7702527999645,
+        "power_watts": 33.8,
+        "device_memory_mib": 2981.0,
+        "gpu_utilization_percent": 27.0
+      },
+      {
+        "seconds": 135.85082479997072,
+        "power_watts": 35.85,
+        "device_memory_mib": 2961.0,
+        "gpu_utilization_percent": 37.0
+      },
+      {
+        "seconds": 136.96940449997783,
+        "power_watts": 34.73,
+        "device_memory_mib": 2955.0,
+        "gpu_utilization_percent": 42.0
+      },
+      {
+        "seconds": 138.06564859999344,
+        "power_watts": 45.3,
+        "device_memory_mib": 2968.0,
+        "gpu_utilization_percent": 46.0
+      },
+      {
+        "seconds": 139.15641049994156,
+        "power_watts": 45.56,
+        "device_memory_mib": 2970.0,
+        "gpu_utilization_percent": 53.0
+      },
+      {
+        "seconds": 140.229857099941,
+        "power_watts": 48.32,
+        "device_memory_mib": 2964.0,
+        "gpu_utilization_percent": 58.0
+      },
+      {
+        "seconds": 141.32360769994557,
+        "power_watts": 49.54,
+        "device_memory_mib": 2948.0,
+        "gpu_utilization_percent": 60.0
+      },
+      {
+        "seconds": 142.39044989994727,
+        "power_watts": 48.91,
+        "device_memory_mib": 2951.0,
+        "gpu_utilization_percent": 50.0
+      },
+      {
+        "seconds": 143.49569140002131,
+        "power_watts": 50.91,
+        "device_memory_mib": 2954.0,
+        "gpu_utilization_percent": 86.0
+      },
+      {
+        "seconds": 144.5569039999973,
+        "power_watts": 53.65,
+        "device_memory_mib": 2948.0,
+        "gpu_utilization_percent": 84.0
+      },
+      {
+        "seconds": 145.63254139991477,
+        "power_watts": 53.34,
+        "device_memory_mib": 2948.0,
+        "gpu_utilization_percent": 82.0
+      },
+      {
+        "seconds": 146.71072550001554,
+        "power_watts": 51.49,
+        "device_memory_mib": 2946.0,
+        "gpu_utilization_percent": 63.0
+      },
+      {
+        "seconds": 147.79358850000426,
+        "power_watts": 50.97,
+        "device_memory_mib": 2948.0,
+        "gpu_utilization_percent": 61.0
+      },
+      {
+        "seconds": 148.88311559997965,
+        "power_watts": 54.92,
+        "device_memory_mib": 2948.0,
+        "gpu_utilization_percent": 81.0
+      },
+      {
+        "seconds": 149.9732106999727,
+        "power_watts": 56.37,
+        "device_memory_mib": 2950.0,
+        "gpu_utilization_percent": 79.0
+      },
+      {
+        "seconds": 151.05979620001744,
+        "power_watts": 49.94,
+        "device_memory_mib": 2964.0,
+        "gpu_utilization_percent": 52.0
+      },
+      {
+        "seconds": 152.14972540002782,
+        "power_watts": 52.07,
+        "device_memory_mib": 2964.0,
+        "gpu_utilization_percent": 84.0
+      },
+      {
+        "seconds": 153.29036639991682,
+        "power_watts": 46.02,
+        "device_memory_mib": 2970.0,
+        "gpu_utilization_percent": 48.0
+      },
+      {
+        "seconds": 154.43231619999278,
+        "power_watts": 36.89,
+        "device_memory_mib": 2959.0,
+        "gpu_utilization_percent": 24.0
+      },
+      {
+        "seconds": 155.56157479994,
+        "power_watts": 24.98,
+        "device_memory_mib": 2959.0,
+        "gpu_utilization_percent": 31.0
+      },
+      {
+        "seconds": 156.68492939998396,
+        "power_watts": 25.65,
+        "device_memory_mib": 2962.0,
+        "gpu_utilization_percent": 39.0
+      },
+      {
+        "seconds": 157.8075938000111,
+        "power_watts": 41.14,
+        "device_memory_mib": 2957.0,
+        "gpu_utilization_percent": 40.0
+      },
+      {
+        "seconds": 158.93634799995925,
+        "power_watts": 43.19,
+        "device_memory_mib": 2949.0,
+        "gpu_utilization_percent": 48.0
+      },
+      {
+        "seconds": 160.05482909991406,
+        "power_watts": 41.56,
+        "device_memory_mib": 2950.0,
+        "gpu_utilization_percent": 30.0
+      },
+      {
+        "seconds": 161.1708296999568,
+        "power_watts": 41.43,
+        "device_memory_mib": 2951.0,
+        "gpu_utilization_percent": 47.0
+      },
+      {
+        "seconds": 162.2880195999751,
+        "power_watts": 41.92,
+        "device_memory_mib": 2952.0,
+        "gpu_utilization_percent": 38.0
+      },
+      {
+        "seconds": 163.41032969998196,
+        "power_watts": 40.37,
+        "device_memory_mib": 2952.0,
+        "gpu_utilization_percent": 35.0
+      },
+      {
+        "seconds": 164.50734929996543,
+        "power_watts": 40.94,
+        "device_memory_mib": 2929.0,
+        "gpu_utilization_percent": 32.0
+      },
+      {
+        "seconds": 165.6139925000025,
+        "power_watts": 35.51,
+        "device_memory_mib": 2917.0,
+        "gpu_utilization_percent": 32.0
+      },
+      {
+        "seconds": 166.7307250999147,
+        "power_watts": 34.16,
+        "device_memory_mib": 2918.0,
+        "gpu_utilization_percent": 38.0
+      },
+      {
+        "seconds": 167.82603150000796,
+        "power_watts": 35.1,
+        "device_memory_mib": 2919.0,
+        "gpu_utilization_percent": 53.0
+      },
+      {
+        "seconds": 168.93744649994187,
+        "power_watts": 42.07,
+        "device_memory_mib": 2919.0,
+        "gpu_utilization_percent": 30.0
+      },
+      {
+        "seconds": 170.01871350000147,
+        "power_watts": 40.49,
+        "device_memory_mib": 2920.0,
+        "gpu_utilization_percent": 28.0
+      },
+      {
+        "seconds": 171.14787149999756,
+        "power_watts": 37.52,
+        "device_memory_mib": 2922.0,
+        "gpu_utilization_percent": 41.0
+      },
+      {
+        "seconds": 172.26016189996153,
+        "power_watts": 30.26,
+        "device_memory_mib": 2923.0,
+        "gpu_utilization_percent": 30.0
+      },
+      {
+        "seconds": 173.35546579991933,
+        "power_watts": 33.32,
+        "device_memory_mib": 2924.0,
+        "gpu_utilization_percent": 34.0
+      }
+    ],
+    "sampled_gpu_device_energy_joules": 6357.441537336928,
+    "power_sampling_errors": [],
+    "energy_scope": "GPU 0 whole-device gross power, trapezoidal integration between first/last samples. Excludes CPU, host energy and unobserved endpoints; includes other GPU users. NVML estimate, not a hardware energy meter.",
+    "memory_scope": "OS process lifetime peak working set including initialization; CUDA peaks reset at loop start",
+    "training_wall_seconds": 71.58588689984754,
+    "cuda_peak_allocated_bytes": 493843456,
+    "cuda_peak_reserved_bytes": 620756992,
+    "model_tensor_bytes": 6653480,
+    "logical_download_bytes": 2661392000,
+    "logical_upload_bytes": 2661392000,
+    "successful_client_round_trips": 400,
+    "dispatch_attempts": 496,
+    "dropped_attempts": 96,
+    "communication_definition": "Tensor payload estimate only. In-process simulation has no measured network traffic. Dropout happens before training in FLGo."
+  },
+  "group_validation_performance": [
+    {
+      "latency_virtual_units": 1,
+      "validation_samples": 960,
+      "accuracy": 0.95625,
+      "loss": 0.14079559920355678
+    },
+    {
+      "latency_virtual_units": 2,
+      "validation_samples": 1080,
+      "accuracy": 0.9611111111111111,
+      "loss": 0.12114208936691284
+    },
+    {
+      "latency_virtual_units": 3,
+      "validation_samples": 1440,
+      "accuracy": 0.9583333333333334,
+      "loss": 0.15694316119576493
+    },
+    {
+      "latency_virtual_units": 4,
+      "validation_samples": 1500,
+      "accuracy": 0.9546666666666667,
+      "loss": 0.12844105660915375
+    },
+    {
+      "latency_virtual_units": 5,
+      "validation_samples": 1020,
+      "accuracy": 0.9549019607843138,
+      "loss": 0.1650739320937325
+    }
+  ],
+  "dropout_slot_release_adapter": true,
+  "native_algorithm_sha256": "3a889d31ea082ae37ae4179bbdd9091b3aca93244dc8047160da85e05eb60bf8",
+  "task_data_sha256": "f41df8a5a21804a52db4280b91ea353bbc6bb5007862f1868453b303aa9ed7e1",
+  "latency_profile_sha256": "d5349575efe32644da4b1210573ed406de05db1a155f6148f46e373c632f60dc",
+  "harness_sha256": "24ad013d12c0d3705fc1c349f7a826f2e361befe146eceb4f6634cf5245e6894",
+  "git_commit": "144cc230bd02ebe0bf314e9172110ba212a8432a",
+  "source_contains_uncommitted_harness": true,
+  "python": "3.11.9",
+  "torch": "2.12.0+cu126",
+  "flgo": "v0.4.3",
+  "protocol": {
+    "task_path": "tasks/mnist_iid_100clients_readme",
+    "latency_profile_source": "tasks/mnist_iid_100clients_readme/analysis/fedavg_mnist_latency_trace.json",
+    "num_clients": 100,
+    "client_job_budget": 400,
+    "evaluation_every_received_updates": 20,
+    "target_metric": "test_accuracy",
+    "target_accuracy": 0.9,
+    "maximum_virtual_time": 10000,
+    "protocol": "Equal completed training jobs, retry failed dispatches, fixed data, measured host execution and virtual time; pre-training dropout and native aggregation with slot release.",
+    "options": {
+      "gpu": [
+        0
+      ],
+      "num_rounds": 400,
+      "num_epochs": 1,
+      "num_steps": -1,
+      "batch_size": 64,
+      "learning_rate": 0.1,
+      "sample": "uniform",
+      "proportion": 0.2,
+      "aggregate": "other",
+      "seed": 1,
+      "dataseed": 0,
+      "num_workers": 0,
+      "availability": "IDL",
+      "connectivity": "IDL",
+      "completeness": "IDL",
+      "responsiveness": "UNI-1-6",
+      "lr_scheduler": "-1",
+      "eval_interval": 1,
+      "log_file": true,
+      "no_log_console": true,
+      "no_tqdm": true
+    },
+    "latency_scale": 1,
+    "concurrency": 20,
+    "availability_probability": 1.0,
+    "dropout_probability": 0.2,
+    "maximum_wall_seconds": 900,
+    "measure_resources": true,
+    "measure_group_performance": true,
+    "simulator_seed": 2027
+  },
+  "record": "tasks\\mnist_iid_100clients_readme\\bao_benchmark\\full\\dropout_20\\seed_1\\fedasync\\comparison_fedasync.json",
+  "trace": "tasks\\mnist_iid_100clients_readme\\bao_benchmark\\full\\dropout_20\\seed_1\\fedasync\\trace.json",
+  "figures": [],
+  "limitations": [
+    "One seed and one synthetic delay profile",
+    "Different native local objectives and aggregation rules",
+    "Evaluation occurs at first model update after each work checkpoint",
+    "Virtual time is not calibrated seconds",
+    "Pending FedBuff updates are not force-flushed"
+  ]
+}

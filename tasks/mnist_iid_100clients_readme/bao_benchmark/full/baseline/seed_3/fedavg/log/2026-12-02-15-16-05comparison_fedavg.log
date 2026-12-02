@@ -1,0 +1,219 @@
+2026-12-02 15:16:05,964 fflow.py init [line:848] INFO PROCESS ID:	54484
+2026-12-02 15:16:05,964 fflow.py init [line:849] INFO Initializing devices: cuda:0 will be used for this running.
+2026-12-02 15:16:05,964 fflow.py init [line:852] INFO BENCHMARK:	flgo.benchmark.mnist_classification
+2026-12-02 15:16:05,964 fflow.py init [line:853] INFO TASK:			D:\FlgoStudy\FLGo\tasks\mnist_iid_100clients_readme
+2026-12-02 15:16:05,964 fflow.py init [line:854] INFO MODEL:		flgo.benchmark.mnist_classification.model.cnn
+2026-12-02 15:16:05,964 fflow.py init [line:855] INFO ALGORITHM:	fedavg
+2026-12-02 15:16:06,403 fflow.py init [line:901] INFO SCENE:		horizontal FL with 1 <class '__main__.main.<locals>.Server'>, 100 <class '__main__.main.<locals>.Client'>
+2026-12-02 15:16:06,563 fflow.py init [line:918] INFO SIMULATOR:	<class 'flgo.simulator.default_simulator.Simulator'>
+2026-12-02 15:16:06,564 fflow.py init [line:931] INFO Ready to start.
+2026-12-02 15:16:06,576 simple_logger.py log_once [line:14] INFO Current_time:0
+2026-12-02 15:16:10,299 simple_logger.py log_once [line:28] INFO test_accuracy                 0.0844
+2026-12-02 15:16:10,299 simple_logger.py log_once [line:28] INFO test_loss                     2.3038
+2026-12-02 15:16:10,299 simple_logger.py log_once [line:28] INFO val_accuracy                  0.0772
+2026-12-02 15:16:10,299 simple_logger.py log_once [line:28] INFO mean_val_accuracy             0.0772
+2026-12-02 15:16:10,299 simple_logger.py log_once [line:28] INFO std_val_accuracy              0.0365
+2026-12-02 15:16:10,299 simple_logger.py log_once [line:28] INFO val_loss                      2.3038
+2026-12-02 15:16:10,299 simple_logger.py log_once [line:28] INFO mean_val_loss                 2.3038
+2026-12-02 15:16:10,299 simple_logger.py log_once [line:28] INFO std_val_loss                  0.0076
+2026-12-02 15:16:10,299 run_comparison.py log_once [line:205] INFO Work budget: received=0/400, applied=0, aggregations=0
+2026-12-02 15:16:13,580 simple_logger.py log_once [line:14] INFO Current_time:6
+2026-12-02 15:16:16,988 simple_logger.py log_once [line:28] INFO test_accuracy                 0.6647
+2026-12-02 15:16:16,988 simple_logger.py log_once [line:28] INFO test_loss                     1.6317
+2026-12-02 15:16:16,988 simple_logger.py log_once [line:28] INFO val_accuracy                  0.6477
+2026-12-02 15:16:16,988 simple_logger.py log_once [line:28] INFO mean_val_accuracy             0.6477
+2026-12-02 15:16:16,988 simple_logger.py log_once [line:28] INFO std_val_accuracy              0.0644
+2026-12-02 15:16:16,988 simple_logger.py log_once [line:28] INFO val_loss                      1.6495
+2026-12-02 15:16:16,988 simple_logger.py log_once [line:28] INFO mean_val_loss                 1.6495
+2026-12-02 15:16:16,988 simple_logger.py log_once [line:28] INFO std_val_loss                  0.0570
+2026-12-02 15:16:16,989 run_comparison.py log_once [line:205] INFO Work budget: received=20/400, applied=20, aggregations=1
+2026-12-02 15:16:20,203 simple_logger.py log_once [line:14] INFO Current_time:12
+2026-12-02 15:16:23,599 simple_logger.py log_once [line:28] INFO test_accuracy                 0.7980
+2026-12-02 15:16:23,600 simple_logger.py log_once [line:28] INFO test_loss                     1.2952
+2026-12-02 15:16:23,600 simple_logger.py log_once [line:28] INFO val_accuracy                  0.7768
+2026-12-02 15:16:23,600 simple_logger.py log_once [line:28] INFO mean_val_accuracy             0.7768
+2026-12-02 15:16:23,600 simple_logger.py log_once [line:28] INFO std_val_accuracy              0.0484
+2026-12-02 15:16:23,600 simple_logger.py log_once [line:28] INFO val_loss                      1.3213
+2026-12-02 15:16:23,600 simple_logger.py log_once [line:28] INFO mean_val_loss                 1.3213
+2026-12-02 15:16:23,600 simple_logger.py log_once [line:28] INFO std_val_loss                  0.0636
+2026-12-02 15:16:23,600 run_comparison.py log_once [line:205] INFO Work budget: received=40/400, applied=40, aggregations=2
+2026-12-02 15:16:26,861 simple_logger.py log_once [line:14] INFO Current_time:18
+2026-12-02 15:16:30,302 simple_logger.py log_once [line:28] INFO test_accuracy                 0.8524
+2026-12-02 15:16:30,302 simple_logger.py log_once [line:28] INFO test_loss                     0.6088
+2026-12-02 15:16:30,302 simple_logger.py log_once [line:28] INFO val_accuracy                  0.8360
+2026-12-02 15:16:30,302 simple_logger.py log_once [line:28] INFO mean_val_accuracy             0.8360
+2026-12-02 15:16:30,302 simple_logger.py log_once [line:28] INFO std_val_accuracy              0.0485
+2026-12-02 15:16:30,302 simple_logger.py log_once [line:28] INFO val_loss                      0.6408
+2026-12-02 15:16:30,302 simple_logger.py log_once [line:28] INFO mean_val_loss                 0.6408
+2026-12-02 15:16:30,302 simple_logger.py log_once [line:28] INFO std_val_loss                  0.0899
+2026-12-02 15:16:30,302 run_comparison.py log_once [line:205] INFO Work budget: received=60/400, applied=60, aggregations=3
+2026-12-02 15:16:33,427 simple_logger.py log_once [line:14] INFO Current_time:24
+2026-12-02 15:16:36,842 simple_logger.py log_once [line:28] INFO test_accuracy                 0.9056
+2026-12-02 15:16:36,843 simple_logger.py log_once [line:28] INFO test_loss                     0.3936
+2026-12-02 15:16:36,843 simple_logger.py log_once [line:28] INFO val_accuracy                  0.8910
+2026-12-02 15:16:36,843 simple_logger.py log_once [line:28] INFO mean_val_accuracy             0.8910
+2026-12-02 15:16:36,843 simple_logger.py log_once [line:28] INFO std_val_accuracy              0.0442
+2026-12-02 15:16:36,843 simple_logger.py log_once [line:28] INFO val_loss                      0.4223
+2026-12-02 15:16:36,843 simple_logger.py log_once [line:28] INFO mean_val_loss                 0.4223
+2026-12-02 15:16:36,843 simple_logger.py log_once [line:28] INFO std_val_loss                  0.0860
+2026-12-02 15:16:36,843 run_comparison.py log_once [line:205] INFO Work budget: received=80/400, applied=80, aggregations=4
+2026-12-02 15:16:40,010 simple_logger.py log_once [line:14] INFO Current_time:30
+2026-12-02 15:16:43,378 simple_logger.py log_once [line:28] INFO test_accuracy                 0.9056
+2026-12-02 15:16:43,379 simple_logger.py log_once [line:28] INFO test_loss                     0.3350
+2026-12-02 15:16:43,379 simple_logger.py log_once [line:28] INFO val_accuracy                  0.8957
+2026-12-02 15:16:43,379 simple_logger.py log_once [line:28] INFO mean_val_accuracy             0.8957
+2026-12-02 15:16:43,379 simple_logger.py log_once [line:28] INFO std_val_accuracy              0.0427
+2026-12-02 15:16:43,379 simple_logger.py log_once [line:28] INFO val_loss                      0.3601
+2026-12-02 15:16:43,379 simple_logger.py log_once [line:28] INFO mean_val_loss                 0.3601
+2026-12-02 15:16:43,379 simple_logger.py log_once [line:28] INFO std_val_loss                  0.0918
+2026-12-02 15:16:43,379 run_comparison.py log_once [line:205] INFO Work budget: received=100/400, applied=100, aggregations=5
+2026-12-02 15:16:46,563 simple_logger.py log_once [line:14] INFO Current_time:36
+2026-12-02 15:16:50,068 simple_logger.py log_once [line:28] INFO test_accuracy                 0.9324
+2026-12-02 15:16:50,068 simple_logger.py log_once [line:28] INFO test_loss                     0.2554
+2026-12-02 15:16:50,068 simple_logger.py log_once [line:28] INFO val_accuracy                  0.9208
+2026-12-02 15:16:50,068 simple_logger.py log_once [line:28] INFO mean_val_accuracy             0.9208
+2026-12-02 15:16:50,068 simple_logger.py log_once [line:28] INFO std_val_accuracy              0.0376
+2026-12-02 15:16:50,068 simple_logger.py log_once [line:28] INFO val_loss                      0.2806
+2026-12-02 15:16:50,068 simple_logger.py log_once [line:28] INFO mean_val_loss                 0.2806
+2026-12-02 15:16:50,068 simple_logger.py log_once [line:28] INFO std_val_loss                  0.0839
+2026-12-02 15:16:50,068 run_comparison.py log_once [line:205] INFO Work budget: received=120/400, applied=120, aggregations=6
+2026-12-02 15:16:53,259 simple_logger.py log_once [line:14] INFO Current_time:42
+2026-12-02 15:16:56,732 simple_logger.py log_once [line:28] INFO test_accuracy                 0.9399
+2026-12-02 15:16:56,732 simple_logger.py log_once [line:28] INFO test_loss                     0.2180
+2026-12-02 15:16:56,732 simple_logger.py log_once [line:28] INFO val_accuracy                  0.9327
+2026-12-02 15:16:56,732 simple_logger.py log_once [line:28] INFO mean_val_accuracy             0.9327
+2026-12-02 15:16:56,732 simple_logger.py log_once [line:28] INFO std_val_accuracy              0.0332
+2026-12-02 15:16:56,732 simple_logger.py log_once [line:28] INFO val_loss                      0.2404
+2026-12-02 15:16:56,732 simple_logger.py log_once [line:28] INFO mean_val_loss                 0.2404
+2026-12-02 15:16:56,732 simple_logger.py log_once [line:28] INFO std_val_loss                  0.0854
+2026-12-02 15:16:56,732 run_comparison.py log_once [line:205] INFO Work budget: received=140/400, applied=140, aggregations=7
+2026-12-02 15:16:59,902 simple_logger.py log_once [line:14] INFO Current_time:48
+2026-12-02 15:17:03,355 simple_logger.py log_once [line:28] INFO test_accuracy                 0.9457
+2026-12-02 15:17:03,355 simple_logger.py log_once [line:28] INFO test_loss                     0.1913
+2026-12-02 15:17:03,355 simple_logger.py log_once [line:28] INFO val_accuracy                  0.9390
+2026-12-02 15:17:03,355 simple_logger.py log_once [line:28] INFO mean_val_accuracy             0.9390
+2026-12-02 15:17:03,355 simple_logger.py log_once [line:28] INFO std_val_accuracy              0.0312
+2026-12-02 15:17:03,355 simple_logger.py log_once [line:28] INFO val_loss                      0.2154
+2026-12-02 15:17:03,355 simple_logger.py log_once [line:28] INFO mean_val_loss                 0.2154
+2026-12-02 15:17:03,355 simple_logger.py log_once [line:28] INFO std_val_loss                  0.0816
+2026-12-02 15:17:03,355 run_comparison.py log_once [line:205] INFO Work budget: received=160/400, applied=160, aggregations=8
+2026-12-02 15:17:06,559 simple_logger.py log_once [line:14] INFO Current_time:54
+2026-12-02 15:17:09,979 simple_logger.py log_once [line:28] INFO test_accuracy                 0.9497
+2026-12-02 15:17:09,980 simple_logger.py log_once [line:28] INFO test_loss                     0.1718
+2026-12-02 15:17:09,980 simple_logger.py log_once [line:28] INFO val_accuracy                  0.9452
+2026-12-02 15:17:09,980 simple_logger.py log_once [line:28] INFO mean_val_accuracy             0.9452
+2026-12-02 15:17:09,980 simple_logger.py log_once [line:28] INFO std_val_accuracy              0.0289
+2026-12-02 15:17:09,980 simple_logger.py log_once [line:28] INFO val_loss                      0.1927
+2026-12-02 15:17:09,980 simple_logger.py log_once [line:28] INFO mean_val_loss                 0.1927
+2026-12-02 15:17:09,980 simple_logger.py log_once [line:28] INFO std_val_loss                  0.0787
+2026-12-02 15:17:09,980 run_comparison.py log_once [line:205] INFO Work budget: received=180/400, applied=180, aggregations=9
+2026-12-02 15:17:13,078 simple_logger.py log_once [line:14] INFO Current_time:60
+2026-12-02 15:17:16,435 simple_logger.py log_once [line:28] INFO test_accuracy                 0.9517
+2026-12-02 15:17:16,436 simple_logger.py log_once [line:28] INFO test_loss                     0.1593
+2026-12-02 15:17:16,436 simple_logger.py log_once [line:28] INFO val_accuracy                  0.9460
+2026-12-02 15:17:16,436 simple_logger.py log_once [line:28] INFO mean_val_accuracy             0.9460
+2026-12-02 15:17:16,436 simple_logger.py log_once [line:28] INFO std_val_accuracy              0.0284
+2026-12-02 15:17:16,436 simple_logger.py log_once [line:28] INFO val_loss                      0.1818
+2026-12-02 15:17:16,436 simple_logger.py log_once [line:28] INFO mean_val_loss                 0.1818
+2026-12-02 15:17:16,436 simple_logger.py log_once [line:28] INFO std_val_loss                  0.0793
+2026-12-02 15:17:16,436 run_comparison.py log_once [line:205] INFO Work budget: received=200/400, applied=200, aggregations=10
+2026-12-02 15:17:19,664 simple_logger.py log_once [line:14] INFO Current_time:66
+2026-12-02 15:17:23,264 simple_logger.py log_once [line:28] INFO test_accuracy                 0.9548
+2026-12-02 15:17:23,264 simple_logger.py log_once [line:28] INFO test_loss                     0.1452
+2026-12-02 15:17:23,264 simple_logger.py log_once [line:28] INFO val_accuracy                  0.9515
+2026-12-02 15:17:23,265 simple_logger.py log_once [line:28] INFO mean_val_accuracy             0.9515
+2026-12-02 15:17:23,265 simple_logger.py log_once [line:28] INFO std_val_accuracy              0.0289
+2026-12-02 15:17:23,265 simple_logger.py log_once [line:28] INFO val_loss                      0.1650
+2026-12-02 15:17:23,265 simple_logger.py log_once [line:28] INFO mean_val_loss                 0.1650
+2026-12-02 15:17:23,265 simple_logger.py log_once [line:28] INFO std_val_loss                  0.0792
+2026-12-02 15:17:23,265 run_comparison.py log_once [line:205] INFO Work budget: received=220/400, applied=220, aggregations=11
+2026-12-02 15:17:26,494 simple_logger.py log_once [line:14] INFO Current_time:72
+2026-12-02 15:17:30,082 simple_logger.py log_once [line:28] INFO test_accuracy                 0.9575
+2026-12-02 15:17:30,082 simple_logger.py log_once [line:28] INFO test_loss                     0.1402
+2026-12-02 15:17:30,084 simple_logger.py log_once [line:28] INFO val_accuracy                  0.9515
+2026-12-02 15:17:30,084 simple_logger.py log_once [line:28] INFO mean_val_accuracy             0.9515
+2026-12-02 15:17:30,084 simple_logger.py log_once [line:28] INFO std_val_accuracy              0.0284
+2026-12-02 15:17:30,084 simple_logger.py log_once [line:28] INFO val_loss                      0.1624
+2026-12-02 15:17:30,084 simple_logger.py log_once [line:28] INFO mean_val_loss                 0.1624
+2026-12-02 15:17:30,084 simple_logger.py log_once [line:28] INFO std_val_loss                  0.0749
+2026-12-02 15:17:30,084 run_comparison.py log_once [line:205] INFO Work budget: received=240/400, applied=240, aggregations=12
+2026-12-02 15:17:33,310 simple_logger.py log_once [line:14] INFO Current_time:78
+2026-12-02 15:17:36,713 simple_logger.py log_once [line:28] INFO test_accuracy                 0.9601
+2026-12-02 15:17:36,714 simple_logger.py log_once [line:28] INFO test_loss                     0.1264
+2026-12-02 15:17:36,714 simple_logger.py log_once [line:28] INFO val_accuracy                  0.9573
+2026-12-02 15:17:36,714 simple_logger.py log_once [line:28] INFO mean_val_accuracy             0.9573
+2026-12-02 15:17:36,714 simple_logger.py log_once [line:28] INFO std_val_accuracy              0.0241
+2026-12-02 15:17:36,714 simple_logger.py log_once [line:28] INFO val_loss                      0.1459
+2026-12-02 15:17:36,714 simple_logger.py log_once [line:28] INFO mean_val_loss                 0.1459
+2026-12-02 15:17:36,714 simple_logger.py log_once [line:28] INFO std_val_loss                  0.0714
+2026-12-02 15:17:36,714 run_comparison.py log_once [line:205] INFO Work budget: received=260/400, applied=260, aggregations=13
+2026-12-02 15:17:39,885 simple_logger.py log_once [line:14] INFO Current_time:84
+2026-12-02 15:17:43,417 simple_logger.py log_once [line:28] INFO test_accuracy                 0.9617
+2026-12-02 15:17:43,417 simple_logger.py log_once [line:28] INFO test_loss                     0.1212
+2026-12-02 15:17:43,417 simple_logger.py log_once [line:28] INFO val_accuracy                  0.9568
+2026-12-02 15:17:43,417 simple_logger.py log_once [line:28] INFO mean_val_accuracy             0.9568
+2026-12-02 15:17:43,418 simple_logger.py log_once [line:28] INFO std_val_accuracy              0.0260
+2026-12-02 15:17:43,418 simple_logger.py log_once [line:28] INFO val_loss                      0.1430
+2026-12-02 15:17:43,418 simple_logger.py log_once [line:28] INFO mean_val_loss                 0.1430
+2026-12-02 15:17:43,418 simple_logger.py log_once [line:28] INFO std_val_loss                  0.0696
+2026-12-02 15:17:43,418 run_comparison.py log_once [line:205] INFO Work budget: received=280/400, applied=280, aggregations=14
+2026-12-02 15:17:46,781 simple_logger.py log_once [line:14] INFO Current_time:90
+2026-12-02 15:17:50,238 simple_logger.py log_once [line:28] INFO test_accuracy                 0.9613
+2026-12-02 15:17:50,238 simple_logger.py log_once [line:28] INFO test_loss                     0.1183
+2026-12-02 15:17:50,238 simple_logger.py log_once [line:28] INFO val_accuracy                  0.9588
+2026-12-02 15:17:50,238 simple_logger.py log_once [line:28] INFO mean_val_accuracy             0.9588
+2026-12-02 15:17:50,239 simple_logger.py log_once [line:28] INFO std_val_accuracy              0.0244
+2026-12-02 15:17:50,239 simple_logger.py log_once [line:28] INFO val_loss                      0.1381
+2026-12-02 15:17:50,239 simple_logger.py log_once [line:28] INFO mean_val_loss                 0.1381
+2026-12-02 15:17:50,239 simple_logger.py log_once [line:28] INFO std_val_loss                  0.0691
+2026-12-02 15:17:50,239 run_comparison.py log_once [line:205] INFO Work budget: received=300/400, applied=300, aggregations=15
+2026-12-02 15:17:53,448 simple_logger.py log_once [line:14] INFO Current_time:96
+2026-12-02 15:17:56,936 simple_logger.py log_once [line:28] INFO test_accuracy                 0.9665
+2026-12-02 15:17:56,936 simple_logger.py log_once [line:28] INFO test_loss                     0.1124
+2026-12-02 15:17:56,936 simple_logger.py log_once [line:28] INFO val_accuracy                  0.9612
+2026-12-02 15:17:56,936 simple_logger.py log_once [line:28] INFO mean_val_accuracy             0.9612
+2026-12-02 15:17:56,936 simple_logger.py log_once [line:28] INFO std_val_accuracy              0.0248
+2026-12-02 15:17:56,936 simple_logger.py log_once [line:28] INFO val_loss                      0.1327
+2026-12-02 15:17:56,936 simple_logger.py log_once [line:28] INFO mean_val_loss                 0.1327
+2026-12-02 15:17:56,936 simple_logger.py log_once [line:28] INFO std_val_loss                  0.0663
+2026-12-02 15:17:56,936 run_comparison.py log_once [line:205] INFO Work budget: received=320/400, applied=320, aggregations=16
+2026-12-02 15:18:00,362 simple_logger.py log_once [line:14] INFO Current_time:102
+2026-12-02 15:18:03,920 simple_logger.py log_once [line:28] INFO test_accuracy                 0.9658
+2026-12-02 15:18:03,920 simple_logger.py log_once [line:28] INFO test_loss                     0.1090
+2026-12-02 15:18:03,920 simple_logger.py log_once [line:28] INFO val_accuracy                  0.9613
+2026-12-02 15:18:03,920 simple_logger.py log_once [line:28] INFO mean_val_accuracy             0.9613
+2026-12-02 15:18:03,920 simple_logger.py log_once [line:28] INFO std_val_accuracy              0.0231
+2026-12-02 15:18:03,920 simple_logger.py log_once [line:28] INFO val_loss                      0.1272
+2026-12-02 15:18:03,920 simple_logger.py log_once [line:28] INFO mean_val_loss                 0.1272
+2026-12-02 15:18:03,920 simple_logger.py log_once [line:28] INFO std_val_loss                  0.0661
+2026-12-02 15:18:03,920 run_comparison.py log_once [line:205] INFO Work budget: received=340/400, applied=340, aggregations=17
+2026-12-02 15:18:07,063 simple_logger.py log_once [line:14] INFO Current_time:108
+2026-12-02 15:18:10,427 simple_logger.py log_once [line:28] INFO test_accuracy                 0.9681
+2026-12-02 15:18:10,428 simple_logger.py log_once [line:28] INFO test_loss                     0.1034
+2026-12-02 15:18:10,428 simple_logger.py log_once [line:28] INFO val_accuracy                  0.9615
+2026-12-02 15:18:10,428 simple_logger.py log_once [line:28] INFO mean_val_accuracy             0.9615
+2026-12-02 15:18:10,428 simple_logger.py log_once [line:28] INFO std_val_accuracy              0.0243
+2026-12-02 15:18:10,428 simple_logger.py log_once [line:28] INFO val_loss                      0.1240
+2026-12-02 15:18:10,428 simple_logger.py log_once [line:28] INFO mean_val_loss                 0.1240
+2026-12-02 15:18:10,428 simple_logger.py log_once [line:28] INFO std_val_loss                  0.0674
+2026-12-02 15:18:10,428 run_comparison.py log_once [line:205] INFO Work budget: received=360/400, applied=360, aggregations=18
+2026-12-02 15:18:13,493 simple_logger.py log_once [line:14] INFO Current_time:114
+2026-12-02 15:18:16,780 simple_logger.py log_once [line:28] INFO test_accuracy                 0.9712
+2026-12-02 15:18:16,780 simple_logger.py log_once [line:28] INFO test_loss                     0.0945
+2026-12-02 15:18:16,781 simple_logger.py log_once [line:28] INFO val_accuracy                  0.9658
+2026-12-02 15:18:16,781 simple_logger.py log_once [line:28] INFO mean_val_accuracy             0.9658
+2026-12-02 15:18:16,781 simple_logger.py log_once [line:28] INFO std_val_accuracy              0.0218
+2026-12-02 15:18:16,781 simple_logger.py log_once [line:28] INFO val_loss                      0.1149
+2026-12-02 15:18:16,781 simple_logger.py log_once [line:28] INFO mean_val_loss                 0.1149
+2026-12-02 15:18:16,781 simple_logger.py log_once [line:28] INFO std_val_loss                  0.0630
+2026-12-02 15:18:16,781 run_comparison.py log_once [line:205] INFO Work budget: received=380/400, applied=380, aggregations=19
+2026-12-02 15:18:20,063 simple_logger.py log_once [line:14] INFO Current_time:120
+2026-12-02 15:18:23,578 simple_logger.py log_once [line:28] INFO test_accuracy                 0.9709
+2026-12-02 15:18:23,578 simple_logger.py log_once [line:28] INFO test_loss                     0.0927
+2026-12-02 15:18:23,578 simple_logger.py log_once [line:28] INFO val_accuracy                  0.9670
+2026-12-02 15:18:23,578 simple_logger.py log_once [line:28] INFO mean_val_accuracy             0.9670
+2026-12-02 15:18:23,578 simple_logger.py log_once [line:28] INFO std_val_accuracy              0.0225
+2026-12-02 15:18:23,578 simple_logger.py log_once [line:28] INFO val_loss                      0.1092
+2026-12-02 15:18:23,578 simple_logger.py log_once [line:28] INFO mean_val_loss                 0.1092
+2026-12-02 15:18:23,578 simple_logger.py log_once [line:28] INFO std_val_loss                  0.0597
+2026-12-02 15:18:23,578 run_comparison.py log_once [line:205] INFO Work budget: received=400/400, applied=400, aggregations=20

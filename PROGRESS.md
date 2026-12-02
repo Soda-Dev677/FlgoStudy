@@ -2,7 +2,64 @@
 
 Khảo sát framework FLGo, thiết lập môi trường và chạy thực nghiệm Federated Learning. Người phụ trách: **Duy**. Cập nhật **02/12/2026**, múi giờ Asia/Bangkok.
 
-Đã chạy FedAvg, FedAsync và FedBuff trên MNIST, lưu kết quả và cập nhật [slide báo cáo](evidence/slides/FLGo_TV1_DayDu.pptx). LargeST và thực nghiệm Byzantine chưa triển khai. Benchmark theo tiêu chí của Bảo mới có phép đo bước đầu cho K1, K2, K4, K8.
+Đã chạy FedAvg, FedAsync và FedBuff trên MNIST, lưu kết quả và cập nhật [slide báo cáo](evidence/slides/FLGo_TV1_DayDu.pptx). LargeST và thực nghiệm Byzantine chưa triển khai. Đã chạy bộ benchmark mở rộng theo tiêu chí của Bảo, có phép đo cho K1–K6, K8 và minh chứng chức năng/tái lập cùng môi trường cho K9–K10. K7 chưa có ground truth để đánh giá.
+
+## Benchmark mở rộng theo tiêu chí của Bảo
+
+Đã hoàn tất **84 lượt chính và 3 lượt chạy lại cùng seed**. Mỗi lượt có 400 lượt client huấn luyện hoàn tất (3.600 bước tối ưu), dùng cùng task MNIST IID 100 client. Có 4 seed (0–3), ba thuật toán FedAvg/FedAsync/FedBuff và 7 cấu hình:
+
+| Cấu hình | Độ trễ | Khả dụng | Dropout trước huấn luyện | Concurrency |
+|---|---|---:|---:|---:|
+| Cơ sở | Profile 1–5 | 100% | 0% | 20 |
+| Trễ ×3 | Profile 3–15 | 100% | 0% | 20 |
+| Khả dụng 50% | Profile 1–5 | 50% | 0% | 20 |
+| Dropout 20% | Profile 1–5 | 100% | 20% | 20 |
+| Kết hợp | Profile 3–15 | 50% | 20% | 20 |
+| Concurrency 5 | Profile 1–5 | 100% | 0% | 5 |
+| Concurrency 40 | Profile 1–5 | 100% | 0% | 40 |
+
+Chạy tuần tự trên cùng một GPU. Ngân sách đếm lượt huấn luyện **hoàn tất**; lượt bị dropout được thử lại nên số lần thử gửi khác nhau. FLGo mô phỏng dropout trước local training. Harness giải phóng slot async của lượt gửi thất bại để tránh giữ slot mãi, giữ nguyên luật tổng hợp của thuật toán. Concurrency mô phỏng không tương đương chạy local training song song trên nhiều GPU.
+
+### Cấu hình cơ sở qua 4 seed
+
+| Thuật toán | Test accuracy TB ± SD mẫu | Đạt 90% | Thời gian mô phỏng tới 90% TB | Giây thực TB |
+|---|---:|---:|---:|---:|
+| fedavg | 97.13% ± 0.05 điểm % | 4/4 | 27.00 | 146.69 |
+| fedasync | 96.35% ± 0.16 điểm % | 4/4 | 25.25 | 166.15 |
+| fedbuff | 97.21% ± 0.14 điểm % | 4/4 | 20.00 | 154.67 |
+
+Thời gian đạt 90% là lần đầu record quan sát đạt ngưỡng. Khi có seed chưa đạt, trung bình thời gian tới ngưỡng chỉ tính các seed đạt và phải đọc cùng cột số seed đạt. Giây thực gồm đánh giá trong vòng chạy, chưa gồm khởi tạo và đánh giá riêng từng nhóm sau cùng. Đồng hồ mô phỏng chưa hiệu chỉnh theo thời gian hệ thống thật.
+
+### Phạm vi bằng chứng K1–K10
+
+| Tiêu chí | Bằng chứng / giới hạn |
+|---|---|
+| K1 | Thời gian mô phỏng và thực tới 90%, tỷ lệ seed đạt, accuracy/loss cuối. |
+| K2 | Median/p95 staleness lúc nhận và áp dụng, kèm trace và buffer dư. |
+| K3 | So sánh trễ, khả dụng, dropout và cấu hình kết hợp trong grid trên. |
+| K4 | Ba thuật toán, task/seed/ngân sách khớp nhau; khác biệt mục tiêu local và luật tổng hợp vẫn tồn tại. |
+| K5 | Đo thời gian, throughput, RAM và CUDA ở concurrency 5/20/40. Chưa khảo sát tăng tổng số client. |
+| K6 | Đếm lần thử gửi/round-trip, ước tính payload tensor, đo thời gian tính toán và công suất GPU lấy mẫu. Chưa đo traffic mạng thực hoặc điện năng toàn máy. |
+| K7 | **Chưa đánh giá:** chưa có trace thực hoặc triển khai vật lý cùng workload làm ground truth. Không gán điểm fidelity. |
+| K8 | Tỷ lệ dispatch thành công và accuracy validation theo nhóm trễ, có tổng hợp qua seed. |
+| K9 | Code chạy được dùng clock, biến trạng thái, sampling subclass, module aggregation và logger. Minh chứng chức năng, chưa gán điểm rubric. |
+| K10 | Lưu split/config/seed/manifest mã/log/trace và chạy lại cùng môi trường. Chưa tái lập độc lập trên máy khác. |
+
+RAM dùng peak working set suốt vòng đời tiến trình, gồm khởi tạo. CUDA peaks đặt lại ở đầu vòng chạy. Payload tính từ kích thước tensor mô hình nhân số lượt gửi/nhận, chưa gồm serialization/protocol/retry bytes thực. Điện năng GPU là tích phân hình thang telemetry `power.draw` khoảng một giây/mẫu, tính giữa mẫu đầu và cuối, gồm người dùng GPU khác và chưa gồm CPU/host. Đây là ước lượng có phạm vi đo cụ thể.
+
+### Kiểm tra chạy lại cùng seed
+
+| Thuật toán | Hash mô hình cuối | Metric curves | Virtual trace |
+|---|---|---|---|
+| fedasync | Trùng | Trùng | Trùng |
+| fedavg | Trùng | Trùng | Trùng |
+| fedbuff | Trùng | Trùng | Trùng |
+
+**Artifact:** [báo cáo JSON](tasks/mnist_iid_100clients_readme/bao_benchmark/full/report.json), [từng lượt chạy](tasks/mnist_iid_100clients_readme/bao_benchmark/full/runs.csv), [thống kê qua seed](tasks/mnist_iid_100clients_readme/bao_benchmark/full/aggregates.csv), [nhóm client](tasks/mnist_iid_100clients_readme/bao_benchmark/full/participation_groups.csv), [ảnh đầu ra](evidence/images/bao_benchmark/). Mỗi lượt có config, log, record, summary, trace và manifest SHA-256 mã đã chạy.
+
+Chạy lại bằng `python run_bao_suite.py`, sau đó `python summarize_bao_suite.py` trong `.venv`. Runner chỉ bỏ qua lượt đã hoàn tất khi protocol khớp, từ chối ghi đè đầu ra cũ. Smoke test: `python run_bao_suite.py --smoke`. Muốn thí nghiệm mới có protocol khác, dùng thư mục đầu ra riêng, giữ nguyên bằng chứng đã bàn giao.
+
+**Giới hạn chung:** bộ đánh giá hữu hạn trên MNIST IID, một máy và profile trễ tổng hợp. Không suy ra ưu thế thuật toán hoặc tính sát thực toàn diện của FLGo. LargeST và Byzantine chưa triển khai trong đợt này. Kết quả seed 0 trước đây ở các mục phía dưới là bộ chạy lịch sử, không thay thế thống kê mới.
 
 ## Môi trường đã sử dụng
 
@@ -40,22 +97,22 @@ FLGo/
 | Môi trường FLGo và GPU | Đã chạy được |
 | Kiến trúc và execution flow | Đã khảo sát, đưa vào slide |
 | FedAvg baseline 10 / 100 client | Đã chạy |
-| FedAvg / FedAsync / FedBuff | Đã chạy 400 lượt client mỗi thuật toán |
-| Tiêu chí Bảo | Có phép đo bước đầu K1, K2, K4, K8 |
+| FedAvg / FedAsync / FedBuff | 84 lượt benchmark chính và 3 lượt chạy lại, 400 lượt client mỗi lần |
+| Tiêu chí Bảo | K1–K6, K8 có phép đo; K9–K10 có minh chứng; K7 chưa đánh giá |
 | LargeST | Chưa tải, chưa tích hợp |
 | Byzantine | Mới khảo sát điểm tích hợp |
 | Technical Report / tái lập độc lập | Chưa hoàn tất |
 
 **Mở nhanh:**
 
-- [Slide chính — 31 trang, 9 mục](evidence/slides/FLGo_TV1_DayDu.pptx)
+- [Slide chính — 40 trang, 9 mục](evidence/slides/FLGo_TV1_DayDu.pptx)
 - [Bảng kết quả CSV](tasks/mnist_iid_100clients_readme/comparison/comparison.csv)
 - [Ảnh so sánh](evidence/images/mnist_async_comparison/)
 - [Workbook tiêu chí của Bảo](evidence/references/bao_evaluation_criteria.xlsx)
 
-**Git:** đã commit `5ad82155`, chưa push trong phiên làm việc. Bản chỉnh trình bày tài liệu này chưa commit.
+**Git:** bộ so sánh trước đã gộp vào `dev` và push tại `144cc230`. Code benchmark mở rộng đã commit tại `b0420ddb` trên nhánh `exp/duy/bao-mnist-benchmark`. Kết quả, biểu đồ và tài liệu này được bàn giao trong commit bằng chứng tiếp theo trên cùng nhánh.
 
-## Kết quả mới nhất
+## Bộ so sánh ban đầu (seed 0)
 
 Điều kiện chung: **MNIST IID, 100 client, seed 0, 400 lượt huấn luyện/thuật toán**, cùng profile độ trễ. Mỗi lượt 1 epoch, tổng 3.600 bước tối ưu, tối đa 20 lượt đang xử lý.
 
@@ -105,8 +162,8 @@ Mỗi thuật toán dùng cùng task MNIST IID 100 client, CNN, seed 0, batch 64
 
 ## Việc còn lại
 
-- [ ] Mở rộng benchmark: nhiều seed, mức trễ và dropout.
-- [ ] Thiết kế thêm phép đo tài nguyên/công bằng nếu nhóm chọn các tiêu chí tương ứng.
+- [x] Chạy grid benchmark mở rộng: 4 seed, trễ/khả dụng/dropout và concurrency. Phạm vi cụ thể ở mục benchmark mở rộng.
+- [x] Bổ sung phép đo RAM/CUDA, compute/payload/GPU power và chất lượng theo nhóm trễ, với giới hạn phép đo đã nêu.
 - [ ] Chốt nguồn, phiên bản và subset LargeST.
 - [ ] Tích hợp loader, model, task và chạy baseline LargeST trên subset.
 - [ ] Thiết kế threat model và thực nghiệm Byzantine.
@@ -114,22 +171,22 @@ Mỗi thuật toán dùng cùng task MNIST IID 100 client, CNN, seed 0, batch 64
 
 ## Tiêu chí của Bảo
 
-Sheet **EVALUATION FRAMEWORK**: cột C là tên, cột D là định nghĩa/cách đánh giá. **K1, K2, K4, K8 mới có bằng chứng bước đầu.**
+Sheet **EVALUATION FRAMEWORK**: cột C là tên, cột D là định nghĩa/cách đánh giá. **Bộ benchmark mở rộng ở đầu tài liệu là trạng thái mới nhất. Bảng dưới tóm tắt phạm vi bằng chứng hiện có.**
 
 | Tiêu chí | Vị trí | Tiến độ |
 |---|---|---|
-| K1 — Thời gian đạt chất lượng | C4 / D4 | Đã đo mốc 90% |
-| K2 — Staleness | C5 / D5 | Đã có trace, median/p95 |
-| K3 — Nhạy với trễ/dropout | C6 / D6 | Chưa, mới một profile |
-| K4 — So sánh sync/async/buffered | C7 / D7 | Đã có lượt đầu tiên |
-| K5 — Mở rộng ở tài nguyên cố định | C8 / D8 | Chưa, chưa đo peak RAM |
-| K6 — Chi phí và năng lượng | C9 / D9 | Chưa đo đầy đủ |
-| K7 — Độ sát với hệ thống thật | C10 / D10 | Chưa có ground truth |
-| K8 — Công bằng tham gia | C11 / D11 | Đã phân tích theo 5 mức trễ trên 4 seed, giữ cùng profile |
-| K9 — Khả năng tùy biến | C12 / D12 | Có script/logger, chưa rubric |
-| K10 — Khả năng tái lập | C13 / D13 | Có artifact, chưa tái lập độc lập |
+| K1 — Thời gian đạt chất lượng | C4 / D4 | Đã đo qua 4 seed và grid cấu hình, có số seed đạt 90% |
+| K2 — Staleness | C5 / D5 | Đã có trace và median/p95 lúc nhận, lúc áp dụng |
+| K3 — Nhạy với trễ/dropout | C6 / D6 | Đã chạy trễ ×1/×3, khả dụng 100%/50%, dropout 0%/20% và kết hợp |
+| K4 — So sánh sync/async/buffered | C7 / D7 | Đã chạy ba thuật toán theo cùng task/seed/ngân sách trong grid |
+| K5 — Mở rộng ở tài nguyên cố định | C8 / D8 | Đã đo concurrency 5/20/40, thời gian/RAM/CUDA; chưa tăng tổng số client |
+| K6 — Chi phí và năng lượng | C9 / D9 | Đã đo compute, ước tính payload, đếm trips và telemetry GPU; chưa đo mạng thực/toàn máy |
+| K7 — Độ sát với hệ thống thật | C10 / D10 | Chưa có ground truth cùng workload để tính sai số |
+| K8 — Công bằng tham gia | C11 / D11 | Đã đo tham gia và validation theo nhóm trễ qua 4 seed |
+| K9 — Khả năng tùy biến | C12 / D12 | Có code minh chứng các điểm mở rộng chạy được, chưa chấm điểm rubric |
+| K10 — Khả năng tái lập | C13 / D13 | Có artifact và kiểm tra chạy lại cùng môi trường, chưa tái lập độc lập |
 
-### K8 — Tần suất tham gia theo độ trễ
+### K8 — Tần suất tham gia theo độ trễ (bộ chạy trước)
 
 Tính số lượt dispatch theo từng mức trễ client (1–5 đơn vị mô phỏng). Giữ nguyên task, data split, latency profile và ngân sách 400 lượt; chạy thêm seed 1–3, giữ lại seed 0 ban đầu. `representation_ratio` = tỷ lệ dispatch của nhóm / tỷ lệ client thuộc nhóm; dưới 1 nghĩa là nhóm nhận ít lượt dispatch hơn tỷ trọng dân số client.
 
@@ -266,7 +323,7 @@ Các lệnh so sánh dùng [configs/mnist_async_comparison.json](configs/mnist_a
 
 **File chính duy nhất:** [evidence/slides/FLGo_TV1_DayDu.pptx](evidence/slides/FLGo_TV1_DayDu.pptx).
 
-- Hiện có **31 trang**, gồm **9 trang phân mục và 22 trang nội dung**, theo thứ tự 9 mục đã thống nhất: mục tiêu/phạm vi; tổng quan; kiến trúc/execution flow; môi trường; code/lỗi; thiết kế baseline; kết quả; async/Byzantine; kết luận/hướng tiếp theo.
+- Hiện có **40 trang**, gồm **9 trang phân mục và 31 trang nội dung**, theo thứ tự 9 mục đã thống nhất: mục tiêu/phạm vi; tổng quan; kiến trúc/execution flow; môi trường; code/lỗi; thiết kế baseline; kết quả; async/Byzantine; kết luận/hướng tiếp theo.
 - Mỗi lần làm slide: đọc bản chính, sửa và kiểm tra bản mới trong thư mục tạm; sau khi kiểm tra thành công thì thay thế **cùng tên file chính**.
 - **Xóa bản cũ và file tạm, không giữ archive, không tạo nhiều bản `final`, `v2`, `updated` để bàn giao.** Nếu file đang bị PowerPoint khóa, cần đóng file rồi thay thế; chưa thay được thì phải báo rõ.
 - Giữ trang phân mục và thiết kế phân cấp. Phần chưa chạy phải ghi là đang khảo sát/kế hoạch, không trình bày như kết quả hoàn tất.
@@ -277,12 +334,12 @@ Các lệnh so sánh dùng [configs/mnist_async_comparison.json](configs/mnist_a
 ### Git và lịch sử bàn giao
 
 - Code `run_baseline.py`, `run_benchmark.py` và hai config mới đã nằm trong commit **`1e036f3`**, đã được push lên `dev` trong phiên làm việc.
-- Tài liệu tiến độ và workbook tiêu chí đã có trong commit `8be3fe1`. Commit bàn giao `5ad82155` bao gồm `run_comparison.py`, `summarize_comparison.py`, config, kết quả, ảnh, slide và việc dọn log cũ. Chưa push commit bàn giao này. File khóa PowerPoint `~$...` và thay đổi kết thúc dòng của ví dụ gốc không đưa vào commit.
+- Tài liệu tiến độ và workbook tiêu chí đã có trong commit `8be3fe1`. Commit bàn giao `5ad82155` bao gồm `run_comparison.py`, `summarize_comparison.py`, config, kết quả, ảnh, slide và việc dọn log cũ. Đã gộp bộ bàn giao trước vào `dev` và push tại `144cc230`. File khóa PowerPoint `~$...` và thay đổi kết thúc dòng của ví dụ gốc không đưa vào commit.
 - Đã đưa 12 file ví dụ gốc trở lại `example/`, xóa thư mục `evidence/example/` rỗng. `git diff` hiện không có thay đổi nội dung `example/realworld_case/server_process.py`, dù status còn báo M do khác kết thúc dòng. Các ví dụ gốc không phải code benchmark mới.
 - Trước khi bàn giao: xem `git status`, stage đúng file cần gửi, kiểm tra diff; không dùng `git add .` khi còn file tạm hoặc thay đổi chưa phân loại.
 - Quy trình nhóm nằm trong [CONTRIBUTING.md](CONTRIBUTING.md). Việc commit/push thêm phải theo yêu cầu hiện tại của người dùng, không suy ra từ việc đã tạo file local.
 
-Bản chỉnh bố cục PROGRESS.md hiện tại chưa commit. Trạng thái push ở đây phản ánh lần kiểm tra trong phiên, cần kiểm tra remote khi bàn giao.
+Code và bằng chứng benchmark mở rộng được bàn giao trên nhánh `exp/duy/bao-mnist-benchmark`; tích hợp vào `dev` qua PR theo `CONTRIBUTING.md`.
 
 ---
 

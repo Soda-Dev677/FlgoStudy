@@ -1,0 +1,267 @@
+2026-12-02 21:10:00,611 fflow.py init [line:848] INFO PROCESS ID:	49388
+2026-12-02 21:10:00,611 fflow.py init [line:849] INFO Initializing devices: cuda:0 will be used for this running.
+2026-12-02 21:10:00,611 fflow.py init [line:852] INFO BENCHMARK:	flgo.benchmark.mnist_classification
+2026-12-02 21:10:00,611 fflow.py init [line:853] INFO TASK:			D:\FlgoStudy\FLGo\tasks\mnist_iid_100clients_readme
+2026-12-02 21:10:00,611 fflow.py init [line:854] INFO MODEL:		flgo.benchmark.mnist_classification.model.cnn
+2026-12-02 21:10:00,611 fflow.py init [line:855] INFO ALGORITHM:	fedavg
+2026-12-02 21:10:01,067 fflow.py init [line:901] INFO SCENE:		horizontal FL with 1 <class '__main__.main.<locals>.Server'>, 100 <class '__main__.main.<locals>.Client'>
+2026-12-02 21:10:01,248 fflow.py init [line:918] INFO SIMULATOR:	<class 'flgo.simulator.default_simulator.Simulator'>
+2026-12-02 21:10:01,250 fflow.py init [line:931] INFO Ready to start.
+2026-12-02 21:10:01,259 simple_logger.py log_once [line:14] INFO Current_time:0
+2026-12-02 21:10:04,398 simple_logger.py log_once [line:28] INFO test_accuracy                 0.0844
+2026-12-02 21:10:04,398 simple_logger.py log_once [line:28] INFO test_loss                     2.3038
+2026-12-02 21:10:04,398 simple_logger.py log_once [line:28] INFO val_accuracy                  0.0772
+2026-12-02 21:10:04,398 simple_logger.py log_once [line:28] INFO mean_val_accuracy             0.0772
+2026-12-02 21:10:04,398 simple_logger.py log_once [line:28] INFO std_val_accuracy              0.0365
+2026-12-02 21:10:04,398 simple_logger.py log_once [line:28] INFO val_loss                      2.3038
+2026-12-02 21:10:04,398 simple_logger.py log_once [line:28] INFO mean_val_loss                 2.3038
+2026-12-02 21:10:04,398 simple_logger.py log_once [line:28] INFO std_val_loss                  0.0076
+2026-12-02 21:10:04,398 run_comparison.py log_once [line:205] INFO Work budget: received=0/400, applied=0, aggregations=0
+2026-12-02 21:10:04,400 base.py sample_with_availability [line:493] INFO The selected clients [np.int64(73), np.int64(69), np.int64(58), np.int64(1), np.int64(57), np.int64(84), np.int64(45), np.int64(71), np.int64(37), np.int64(3), np.int64(42), np.int64(54), np.int64(33), np.int64(0)] are not currently available.
+2026-12-02 21:10:05,373 base.py sample_with_availability [line:493] INFO The selected clients [np.int64(23), np.int64(93), np.int64(51), np.int64(35), np.int64(61), np.int64(16), np.int64(50), np.int64(9), np.int64(13), np.int64(74), np.int64(92)] are not currently available.
+2026-12-02 21:10:06,308 base.py sample_with_availability [line:493] INFO The selected clients [np.int64(79), np.int64(37), np.int64(30), np.int64(91), np.int64(39), np.int64(11), np.int64(56), np.int64(47), np.int64(98), np.int64(15), np.int64(25), np.int64(64)] are not currently available.
+2026-12-02 21:10:07,198 simple_logger.py log_once [line:14] INFO Current_time:45
+2026-12-02 21:10:09,879 simple_logger.py log_once [line:28] INFO test_accuracy                 0.8554
+2026-12-02 21:10:09,879 simple_logger.py log_once [line:28] INFO test_loss                     0.6239
+2026-12-02 21:10:09,879 simple_logger.py log_once [line:28] INFO val_accuracy                  0.8365
+2026-12-02 21:10:09,879 simple_logger.py log_once [line:28] INFO mean_val_accuracy             0.8365
+2026-12-02 21:10:09,879 simple_logger.py log_once [line:28] INFO std_val_accuracy              0.0510
+2026-12-02 21:10:09,879 simple_logger.py log_once [line:28] INFO val_loss                      0.6540
+2026-12-02 21:10:09,879 simple_logger.py log_once [line:28] INFO mean_val_loss                 0.6540
+2026-12-02 21:10:09,879 simple_logger.py log_once [line:28] INFO std_val_loss                  0.0853
+2026-12-02 21:10:09,879 run_comparison.py log_once [line:205] INFO Work budget: received=21/400, applied=21, aggregations=3
+2026-12-02 21:10:09,879 base.py sample_with_availability [line:493] INFO The selected clients [np.int64(58), np.int64(83), np.int64(2), np.int64(64), np.int64(27), np.int64(73), np.int64(37), np.int64(59), np.int64(44), np.int64(49)] are not currently available.
+2026-12-02 21:10:10,964 base.py sample_with_availability [line:493] INFO The selected clients [np.int64(73), np.int64(84), np.int64(77), np.int64(59), np.int64(0), np.int64(15), np.int64(22), np.int64(49), np.int64(6), np.int64(35), np.int64(8), np.int64(60)] are not currently available.
+2026-12-02 21:10:11,636 base.py sample_with_availability [line:493] INFO The selected clients [np.int64(71), np.int64(89), np.int64(74), np.int64(21), np.int64(73), np.int64(41)] are not currently available.
+2026-12-02 21:10:13,165 simple_logger.py log_once [line:14] INFO Current_time:93
+2026-12-02 21:10:15,653 simple_logger.py log_once [line:28] INFO test_accuracy                 0.9313
+2026-12-02 21:10:15,653 simple_logger.py log_once [line:28] INFO test_loss                     0.2526
+2026-12-02 21:10:15,653 simple_logger.py log_once [line:28] INFO val_accuracy                  0.9218
+2026-12-02 21:10:15,653 simple_logger.py log_once [line:28] INFO mean_val_accuracy             0.9218
+2026-12-02 21:10:15,653 simple_logger.py log_once [line:28] INFO std_val_accuracy              0.0381
+2026-12-02 21:10:15,653 simple_logger.py log_once [line:28] INFO val_loss                      0.2806
+2026-12-02 21:10:15,653 simple_logger.py log_once [line:28] INFO mean_val_loss                 0.2806
+2026-12-02 21:10:15,653 simple_logger.py log_once [line:28] INFO std_val_loss                  0.0917
+2026-12-02 21:10:15,653 run_comparison.py log_once [line:205] INFO Work budget: received=48/400, applied=48, aggregations=6
+2026-12-02 21:10:15,654 base.py sample_with_availability [line:493] INFO The selected clients [np.int64(43), np.int64(13), np.int64(75), np.int64(91), np.int64(17), np.int64(89), np.int64(10), np.int64(16), np.int64(93), np.int64(79), np.int64(47), np.int64(33), np.int64(29)] are not currently available.
+2026-12-02 21:10:16,244 base.py sample_with_availability [line:493] INFO The selected clients [np.int64(61), np.int64(32), np.int64(69), np.int64(70), np.int64(29), np.int64(50), np.int64(3), np.int64(25), np.int64(83), np.int64(10)] are not currently available.
+2026-12-02 21:10:16,985 simple_logger.py log_once [line:14] INFO Current_time:125
+2026-12-02 21:10:19,645 simple_logger.py log_once [line:28] INFO test_accuracy                 0.9411
+2026-12-02 21:10:19,645 simple_logger.py log_once [line:28] INFO test_loss                     0.1995
+2026-12-02 21:10:19,645 simple_logger.py log_once [line:28] INFO val_accuracy                  0.9332
+2026-12-02 21:10:19,645 simple_logger.py log_once [line:28] INFO mean_val_accuracy             0.9332
+2026-12-02 21:10:19,645 simple_logger.py log_once [line:28] INFO std_val_accuracy              0.0341
+2026-12-02 21:10:19,645 simple_logger.py log_once [line:28] INFO val_loss                      0.2232
+2026-12-02 21:10:19,645 simple_logger.py log_once [line:28] INFO mean_val_loss                 0.2232
+2026-12-02 21:10:19,645 simple_logger.py log_once [line:28] INFO std_val_loss                  0.0915
+2026-12-02 21:10:19,646 run_comparison.py log_once [line:205] INFO Work budget: received=60/400, applied=60, aggregations=8
+2026-12-02 21:10:19,646 base.py sample_with_availability [line:493] INFO The selected clients [np.int64(94), np.int64(86), np.int64(77), np.int64(26), np.int64(84), np.int64(43), np.int64(30), np.int64(8), np.int64(41), np.int64(64), np.int64(42)] are not currently available.
+2026-12-02 21:10:20,371 base.py sample_with_availability [line:493] INFO The selected clients [np.int64(56), np.int64(47), np.int64(19), np.int64(15), np.int64(71), np.int64(94), np.int64(63), np.int64(30), np.int64(54), np.int64(33)] are not currently available.
+2026-12-02 21:10:21,197 base.py sample_with_availability [line:493] INFO The selected clients [np.int64(69), np.int64(47), np.int64(77), np.int64(99), np.int64(73), np.int64(50), np.int64(45), np.int64(8), np.int64(30), np.int64(24)] are not currently available.
+2026-12-02 21:10:22,119 simple_logger.py log_once [line:14] INFO Current_time:173
+2026-12-02 21:10:24,755 simple_logger.py log_once [line:28] INFO test_accuracy                 0.9499
+2026-12-02 21:10:24,756 simple_logger.py log_once [line:28] INFO test_loss                     0.1600
+2026-12-02 21:10:24,756 simple_logger.py log_once [line:28] INFO val_accuracy                  0.9423
+2026-12-02 21:10:24,756 simple_logger.py log_once [line:28] INFO mean_val_accuracy             0.9423
+2026-12-02 21:10:24,756 simple_logger.py log_once [line:28] INFO std_val_accuracy              0.0273
+2026-12-02 21:10:24,756 simple_logger.py log_once [line:28] INFO val_loss                      0.1796
+2026-12-02 21:10:24,756 simple_logger.py log_once [line:28] INFO mean_val_loss                 0.1796
+2026-12-02 21:10:24,756 simple_logger.py log_once [line:28] INFO std_val_loss                  0.0817
+2026-12-02 21:10:24,756 run_comparison.py log_once [line:205] INFO Work budget: received=81/400, applied=81, aggregations=11
+2026-12-02 21:10:24,756 base.py sample_with_availability [line:493] INFO The selected clients [np.int64(11), np.int64(77), np.int64(5), np.int64(2), np.int64(89), np.int64(50), np.int64(67), np.int64(62), np.int64(49), np.int64(96)] are not currently available.
+2026-12-02 21:10:25,744 base.py sample_with_availability [line:493] INFO The selected clients [np.int64(87), np.int64(30), np.int64(52), np.int64(19), np.int64(99), np.int64(59), np.int64(17)] are not currently available.
+2026-12-02 21:10:27,114 simple_logger.py log_once [line:14] INFO Current_time:205
+2026-12-02 21:10:29,834 simple_logger.py log_once [line:28] INFO test_accuracy                 0.9575
+2026-12-02 21:10:29,834 simple_logger.py log_once [line:28] INFO test_loss                     0.1377
+2026-12-02 21:10:29,834 simple_logger.py log_once [line:28] INFO val_accuracy                  0.9492
+2026-12-02 21:10:29,834 simple_logger.py log_once [line:28] INFO mean_val_accuracy             0.9492
+2026-12-02 21:10:29,834 simple_logger.py log_once [line:28] INFO std_val_accuracy              0.0262
+2026-12-02 21:10:29,834 simple_logger.py log_once [line:28] INFO val_loss                      0.1601
+2026-12-02 21:10:29,834 simple_logger.py log_once [line:28] INFO mean_val_loss                 0.1601
+2026-12-02 21:10:29,834 simple_logger.py log_once [line:28] INFO std_val_loss                  0.0793
+2026-12-02 21:10:29,834 run_comparison.py log_once [line:205] INFO Work budget: received=100/400, applied=100, aggregations=13
+2026-12-02 21:10:29,834 base.py sample_with_availability [line:493] INFO The selected clients [np.int64(51), np.int64(77), np.int64(36), np.int64(31), np.int64(9), np.int64(52), np.int64(57), np.int64(0), np.int64(75), np.int64(72), np.int64(68), np.int64(85)] are not currently available.
+2026-12-02 21:10:30,490 base.py sample_with_availability [line:493] INFO The selected clients [np.int64(1), np.int64(56), np.int64(8), np.int64(49), np.int64(30), np.int64(22), np.int64(6), np.int64(42), np.int64(96), np.int64(3), np.int64(39), np.int64(18), np.int64(62), np.int64(99)] are not currently available.
+2026-12-02 21:10:30,962 base.py sample_with_availability [line:493] INFO The selected clients [np.int64(48), np.int64(87), np.int64(39), np.int64(29), np.int64(55), np.int64(70), np.int64(67), np.int64(86), np.int64(78), np.int64(0)] are not currently available.
+2026-12-02 21:10:31,627 base.py sample_with_availability [line:493] INFO The selected clients [np.int64(83), np.int64(46), np.int64(28), np.int64(30), np.int64(35), np.int64(82), np.int64(47), np.int64(53), np.int64(22), np.int64(31), np.int64(12), np.int64(74), np.int64(27)] are not currently available.
+2026-12-02 21:10:32,312 simple_logger.py log_once [line:14] INFO Current_time:269
+2026-12-02 21:10:35,006 simple_logger.py log_once [line:28] INFO test_accuracy                 0.9670
+2026-12-02 21:10:35,006 simple_logger.py log_once [line:28] INFO test_loss                     0.1093
+2026-12-02 21:10:35,006 simple_logger.py log_once [line:28] INFO val_accuracy                  0.9632
+2026-12-02 21:10:35,006 simple_logger.py log_once [line:28] INFO mean_val_accuracy             0.9632
+2026-12-02 21:10:35,006 simple_logger.py log_once [line:28] INFO std_val_accuracy              0.0234
+2026-12-02 21:10:35,007 simple_logger.py log_once [line:28] INFO val_loss                      0.1315
+2026-12-02 21:10:35,007 simple_logger.py log_once [line:28] INFO mean_val_loss                 0.1315
+2026-12-02 21:10:35,007 simple_logger.py log_once [line:28] INFO std_val_loss                  0.0683
+2026-12-02 21:10:35,007 run_comparison.py log_once [line:205] INFO Work budget: received=122/400, applied=122, aggregations=17
+2026-12-02 21:10:35,007 base.py sample_with_availability [line:493] INFO The selected clients [np.int64(77), np.int64(62), np.int64(7), np.int64(81), np.int64(29), np.int64(24), np.int64(58), np.int64(39), np.int64(19), np.int64(87), np.int64(40)] are not currently available.
+2026-12-02 21:10:36,004 base.py sample_with_availability [line:493] INFO The selected clients [np.int64(48), np.int64(71), np.int64(41), np.int64(23), np.int64(17), np.int64(86), np.int64(56), np.int64(67)] are not currently available.
+2026-12-02 21:10:37,847 simple_logger.py log_once [line:14] INFO Current_time:301
+2026-12-02 21:10:41,778 simple_logger.py log_once [line:28] INFO test_accuracy                 0.9682
+2026-12-02 21:10:41,778 simple_logger.py log_once [line:28] INFO test_loss                     0.0984
+2026-12-02 21:10:41,778 simple_logger.py log_once [line:28] INFO val_accuracy                  0.9615
+2026-12-02 21:10:41,778 simple_logger.py log_once [line:28] INFO mean_val_accuracy             0.9615
+2026-12-02 21:10:41,778 simple_logger.py log_once [line:28] INFO std_val_accuracy              0.0237
+2026-12-02 21:10:41,778 simple_logger.py log_once [line:28] INFO val_loss                      0.1198
+2026-12-02 21:10:41,778 simple_logger.py log_once [line:28] INFO mean_val_loss                 0.1198
+2026-12-02 21:10:41,778 simple_logger.py log_once [line:28] INFO std_val_loss                  0.0653
+2026-12-02 21:10:41,779 run_comparison.py log_once [line:205] INFO Work budget: received=140/400, applied=140, aggregations=19
+2026-12-02 21:10:41,779 base.py sample_with_availability [line:493] INFO The selected clients [np.int64(48), np.int64(57), np.int64(1), np.int64(8), np.int64(95), np.int64(29), np.int64(69), np.int64(46), np.int64(64), np.int64(42), np.int64(16), np.int64(31)] are not currently available.
+2026-12-02 21:10:42,791 base.py sample_with_availability [line:493] INFO The selected clients [np.int64(54), np.int64(26), np.int64(31), np.int64(60), np.int64(70), np.int64(44), np.int64(89)] are not currently available.
+2026-12-02 21:10:44,634 base.py sample_with_availability [line:493] INFO The selected clients [np.int64(14), np.int64(68), np.int64(46), np.int64(21), np.int64(74), np.int64(79), np.int64(81), np.int64(44), np.int64(92), np.int64(2), np.int64(33), np.int64(16)] are not currently available.
+2026-12-02 21:10:45,631 simple_logger.py log_once [line:14] INFO Current_time:349
+2026-12-02 21:10:49,275 simple_logger.py log_once [line:28] INFO test_accuracy                 0.9725
+2026-12-02 21:10:49,275 simple_logger.py log_once [line:28] INFO test_loss                     0.0872
+2026-12-02 21:10:49,276 simple_logger.py log_once [line:28] INFO val_accuracy                  0.9672
+2026-12-02 21:10:49,276 simple_logger.py log_once [line:28] INFO mean_val_accuracy             0.9672
+2026-12-02 21:10:49,276 simple_logger.py log_once [line:28] INFO std_val_accuracy              0.0213
+2026-12-02 21:10:49,276 simple_logger.py log_once [line:28] INFO val_loss                      0.1089
+2026-12-02 21:10:49,276 simple_logger.py log_once [line:28] INFO mean_val_loss                 0.1089
+2026-12-02 21:10:49,276 simple_logger.py log_once [line:28] INFO std_val_loss                  0.0650
+2026-12-02 21:10:49,276 run_comparison.py log_once [line:205] INFO Work budget: received=163/400, applied=163, aggregations=22
+2026-12-02 21:10:49,276 base.py sample_with_availability [line:493] INFO The selected clients [np.int64(74), np.int64(52), np.int64(67), np.int64(98), np.int64(14), np.int64(5), np.int64(20), np.int64(46), np.int64(15), np.int64(77)] are not currently available.
+2026-12-02 21:10:50,482 base.py sample_with_availability [line:493] INFO The selected clients [np.int64(69), np.int64(90), np.int64(27), np.int64(3), np.int64(85), np.int64(48), np.int64(97), np.int64(71), np.int64(62)] are not currently available.
+2026-12-02 21:10:52,300 simple_logger.py log_once [line:14] INFO Current_time:381
+2026-12-02 21:10:56,020 simple_logger.py log_once [line:28] INFO test_accuracy                 0.9736
+2026-12-02 21:10:56,020 simple_logger.py log_once [line:28] INFO test_loss                     0.0857
+2026-12-02 21:10:56,020 simple_logger.py log_once [line:28] INFO val_accuracy                  0.9660
+2026-12-02 21:10:56,022 simple_logger.py log_once [line:28] INFO mean_val_accuracy             0.9660
+2026-12-02 21:10:56,022 simple_logger.py log_once [line:28] INFO std_val_accuracy              0.0225
+2026-12-02 21:10:56,022 simple_logger.py log_once [line:28] INFO val_loss                      0.1095
+2026-12-02 21:10:56,022 simple_logger.py log_once [line:28] INFO mean_val_loss                 0.1095
+2026-12-02 21:10:56,022 simple_logger.py log_once [line:28] INFO std_val_loss                  0.0665
+2026-12-02 21:10:56,022 run_comparison.py log_once [line:205] INFO Work budget: received=182/400, applied=182, aggregations=24
+2026-12-02 21:10:56,022 base.py sample_with_availability [line:493] INFO The selected clients [np.int64(21), np.int64(69), np.int64(63), np.int64(32), np.int64(16), np.int64(64), np.int64(28), np.int64(87), np.int64(44)] are not currently available.
+2026-12-02 21:10:57,682 base.py sample_with_availability [line:493] INFO The selected clients [np.int64(64), np.int64(97), np.int64(41), np.int64(6), np.int64(92), np.int64(44), np.int64(54), np.int64(31), np.int64(4), np.int64(35), np.int64(43)] are not currently available.
+2026-12-02 21:10:59,249 simple_logger.py log_once [line:14] INFO Current_time:413
+2026-12-02 21:11:03,043 simple_logger.py log_once [line:28] INFO test_accuracy                 0.9748
+2026-12-02 21:11:03,043 simple_logger.py log_once [line:28] INFO test_loss                     0.0771
+2026-12-02 21:11:03,043 simple_logger.py log_once [line:28] INFO val_accuracy                  0.9718
+2026-12-02 21:11:03,044 simple_logger.py log_once [line:28] INFO mean_val_accuracy             0.9718
+2026-12-02 21:11:03,044 simple_logger.py log_once [line:28] INFO std_val_accuracy              0.0218
+2026-12-02 21:11:03,044 simple_logger.py log_once [line:28] INFO val_loss                      0.0965
+2026-12-02 21:11:03,044 simple_logger.py log_once [line:28] INFO mean_val_loss                 0.0965
+2026-12-02 21:11:03,044 simple_logger.py log_once [line:28] INFO std_val_loss                  0.0579
+2026-12-02 21:11:03,044 run_comparison.py log_once [line:205] INFO Work budget: received=201/400, applied=201, aggregations=26
+2026-12-02 21:11:03,044 base.py sample_with_availability [line:493] INFO The selected clients [np.int64(91), np.int64(66), np.int64(83), np.int64(72), np.int64(60), np.int64(14), np.int64(40), np.int64(73)] are not currently available.
+2026-12-02 21:11:04,871 base.py sample_with_availability [line:493] INFO The selected clients [np.int64(32), np.int64(17), np.int64(4), np.int64(67), np.int64(42), np.int64(33)] are not currently available.
+2026-12-02 21:11:06,874 simple_logger.py log_once [line:14] INFO Current_time:445
+2026-12-02 21:11:10,714 simple_logger.py log_once [line:28] INFO test_accuracy                 0.9773
+2026-12-02 21:11:10,714 simple_logger.py log_once [line:28] INFO test_loss                     0.0715
+2026-12-02 21:11:10,714 simple_logger.py log_once [line:28] INFO val_accuracy                  0.9707
+2026-12-02 21:11:10,714 simple_logger.py log_once [line:28] INFO mean_val_accuracy             0.9707
+2026-12-02 21:11:10,714 simple_logger.py log_once [line:28] INFO std_val_accuracy              0.0211
+2026-12-02 21:11:10,715 simple_logger.py log_once [line:28] INFO val_loss                      0.0931
+2026-12-02 21:11:10,715 simple_logger.py log_once [line:28] INFO mean_val_loss                 0.0931
+2026-12-02 21:11:10,715 simple_logger.py log_once [line:28] INFO std_val_loss                  0.0573
+2026-12-02 21:11:10,715 run_comparison.py log_once [line:205] INFO Work budget: received=224/400, applied=224, aggregations=28
+2026-12-02 21:11:10,715 base.py sample_with_availability [line:493] INFO The selected clients [np.int64(64), np.int64(7), np.int64(14), np.int64(9), np.int64(29), np.int64(81), np.int64(78), np.int64(43), np.int64(19), np.int64(39), np.int64(68), np.int64(87)] are not currently available.
+2026-12-02 21:11:11,778 base.py sample_with_availability [line:493] INFO The selected clients [np.int64(30), np.int64(47), np.int64(82), np.int64(3), np.int64(94), np.int64(77), np.int64(53), np.int64(42), np.int64(16), np.int64(81)] are not currently available.
+2026-12-02 21:11:13,252 base.py sample_with_availability [line:493] INFO The selected clients [np.int64(6), np.int64(63), np.int64(71), np.int64(34), np.int64(24), np.int64(70), np.int64(91)] are not currently available.
+2026-12-02 21:11:15,212 simple_logger.py log_once [line:14] INFO Current_time:493
+2026-12-02 21:11:18,998 simple_logger.py log_once [line:28] INFO test_accuracy                 0.9786
+2026-12-02 21:11:18,998 simple_logger.py log_once [line:28] INFO test_loss                     0.0701
+2026-12-02 21:11:18,998 simple_logger.py log_once [line:28] INFO val_accuracy                  0.9715
+2026-12-02 21:11:18,998 simple_logger.py log_once [line:28] INFO mean_val_accuracy             0.9715
+2026-12-02 21:11:18,998 simple_logger.py log_once [line:28] INFO std_val_accuracy              0.0200
+2026-12-02 21:11:18,998 simple_logger.py log_once [line:28] INFO val_loss                      0.0885
+2026-12-02 21:11:18,998 simple_logger.py log_once [line:28] INFO mean_val_loss                 0.0885
+2026-12-02 21:11:18,998 simple_logger.py log_once [line:28] INFO std_val_loss                  0.0556
+2026-12-02 21:11:18,998 run_comparison.py log_once [line:205] INFO Work budget: received=250/400, applied=250, aggregations=31
+2026-12-02 21:11:18,998 base.py sample_with_availability [line:493] INFO The selected clients [np.int64(11), np.int64(15), np.int64(18), np.int64(44), np.int64(67), np.int64(48), np.int64(45), np.int64(7)] are not currently available.
+2026-12-02 21:11:20,739 simple_logger.py log_once [line:14] INFO Current_time:509
+2026-12-02 21:11:24,348 simple_logger.py log_once [line:28] INFO test_accuracy                 0.9782
+2026-12-02 21:11:24,348 simple_logger.py log_once [line:28] INFO test_loss                     0.0686
+2026-12-02 21:11:24,349 simple_logger.py log_once [line:28] INFO val_accuracy                  0.9727
+2026-12-02 21:11:24,349 simple_logger.py log_once [line:28] INFO mean_val_accuracy             0.9727
+2026-12-02 21:11:24,349 simple_logger.py log_once [line:28] INFO std_val_accuracy              0.0197
+2026-12-02 21:11:24,349 simple_logger.py log_once [line:28] INFO val_loss                      0.0867
+2026-12-02 21:11:24,349 simple_logger.py log_once [line:28] INFO mean_val_loss                 0.0867
+2026-12-02 21:11:24,349 simple_logger.py log_once [line:28] INFO std_val_loss                  0.0547
+2026-12-02 21:11:24,349 run_comparison.py log_once [line:205] INFO Work budget: received=260/400, applied=260, aggregations=32
+2026-12-02 21:11:24,349 base.py sample_with_availability [line:493] INFO The selected clients [np.int64(66), np.int64(61), np.int64(68), np.int64(96), np.int64(25)] are not currently available.
+2026-12-02 21:11:26,674 base.py sample_with_availability [line:493] INFO The selected clients [np.int64(48), np.int64(5), np.int64(17), np.int64(3), np.int64(71)] are not currently available.
+2026-12-02 21:11:29,682 simple_logger.py log_once [line:14] INFO Current_time:541
+2026-12-02 21:11:33,117 simple_logger.py log_once [line:28] INFO test_accuracy                 0.9797
+2026-12-02 21:11:33,117 simple_logger.py log_once [line:28] INFO test_loss                     0.0638
+2026-12-02 21:11:33,117 simple_logger.py log_once [line:28] INFO val_accuracy                  0.9748
+2026-12-02 21:11:33,117 simple_logger.py log_once [line:28] INFO mean_val_accuracy             0.9748
+2026-12-02 21:11:33,117 simple_logger.py log_once [line:28] INFO std_val_accuracy              0.0189
+2026-12-02 21:11:33,117 simple_logger.py log_once [line:28] INFO val_loss                      0.0823
+2026-12-02 21:11:33,117 simple_logger.py log_once [line:28] INFO mean_val_loss                 0.0823
+2026-12-02 21:11:33,118 simple_logger.py log_once [line:28] INFO std_val_loss                  0.0560
+2026-12-02 21:11:33,118 run_comparison.py log_once [line:205] INFO Work budget: received=289/400, applied=289, aggregations=34
+2026-12-02 21:11:33,118 base.py sample_with_availability [line:493] INFO The selected clients [np.int64(32), np.int64(76), np.int64(39), np.int64(54), np.int64(35), np.int64(45), np.int64(88), np.int64(68), np.int64(73), np.int64(42)] are not currently available.
+2026-12-02 21:11:34,139 base.py sample_with_availability [line:493] INFO The selected clients [np.int64(61), np.int64(73), np.int64(86), np.int64(6), np.int64(50), np.int64(19), np.int64(52), np.int64(3), np.int64(66), np.int64(56), np.int64(42)] are not currently available.
+2026-12-02 21:11:34,790 simple_logger.py log_once [line:14] INFO Current_time:573
+2026-12-02 21:11:36,897 simple_logger.py log_once [line:28] INFO test_accuracy                 0.9744
+2026-12-02 21:11:36,897 simple_logger.py log_once [line:28] INFO test_loss                     0.0785
+2026-12-02 21:11:36,897 simple_logger.py log_once [line:28] INFO val_accuracy                  0.9695
+2026-12-02 21:11:36,897 simple_logger.py log_once [line:28] INFO mean_val_accuracy             0.9695
+2026-12-02 21:11:36,897 simple_logger.py log_once [line:28] INFO std_val_accuracy              0.0231
+2026-12-02 21:11:36,897 simple_logger.py log_once [line:28] INFO val_loss                      0.0946
+2026-12-02 21:11:36,897 simple_logger.py log_once [line:28] INFO mean_val_loss                 0.0946
+2026-12-02 21:11:36,897 simple_logger.py log_once [line:28] INFO std_val_loss                  0.0526
+2026-12-02 21:11:36,897 run_comparison.py log_once [line:205] INFO Work budget: received=305/400, applied=305, aggregations=36
+2026-12-02 21:11:36,897 base.py sample_with_availability [line:493] INFO The selected clients [np.int64(94), np.int64(72), np.int64(5), np.int64(19), np.int64(91), np.int64(1), np.int64(25), np.int64(37)] are not currently available.
+2026-12-02 21:11:38,102 base.py sample_with_availability [line:493] INFO The selected clients [np.int64(74), np.int64(92), np.int64(86), np.int64(33), np.int64(56), np.int64(50), np.int64(64), np.int64(84), np.int64(2), np.int64(82), np.int64(61), np.int64(58)] are not currently available.
+2026-12-02 21:11:38,719 simple_logger.py log_once [line:14] INFO Current_time:605
+2026-12-02 21:11:40,839 simple_logger.py log_once [line:28] INFO test_accuracy                 0.9771
+2026-12-02 21:11:40,840 simple_logger.py log_once [line:28] INFO test_loss                     0.0693
+2026-12-02 21:11:40,840 simple_logger.py log_once [line:28] INFO val_accuracy                  0.9723
+2026-12-02 21:11:40,840 simple_logger.py log_once [line:28] INFO mean_val_accuracy             0.9723
+2026-12-02 21:11:40,840 simple_logger.py log_once [line:28] INFO std_val_accuracy              0.0207
+2026-12-02 21:11:40,840 simple_logger.py log_once [line:28] INFO val_loss                      0.0901
+2026-12-02 21:11:40,840 simple_logger.py log_once [line:28] INFO mean_val_loss                 0.0901
+2026-12-02 21:11:40,840 simple_logger.py log_once [line:28] INFO std_val_loss                  0.0564
+2026-12-02 21:11:40,840 run_comparison.py log_once [line:205] INFO Work budget: received=324/400, applied=324, aggregations=38
+2026-12-02 21:11:40,840 base.py sample_with_availability [line:493] INFO The selected clients [np.int64(60), np.int64(21), np.int64(7), np.int64(80), np.int64(34), np.int64(72), np.int64(51), np.int64(16)] are not currently available.
+2026-12-02 21:11:41,992 base.py sample_with_availability [line:493] INFO The selected clients [np.int64(35), np.int64(66), np.int64(28), np.int64(21), np.int64(92), np.int64(47), np.int64(79), np.int64(76), np.int64(85)] are not currently available.
+2026-12-02 21:11:42,816 simple_logger.py log_once [line:14] INFO Current_time:637
+2026-12-02 21:11:44,959 simple_logger.py log_once [line:28] INFO test_accuracy                 0.9818
+2026-12-02 21:11:44,959 simple_logger.py log_once [line:28] INFO test_loss                     0.0581
+2026-12-02 21:11:44,959 simple_logger.py log_once [line:28] INFO val_accuracy                  0.9775
+2026-12-02 21:11:44,959 simple_logger.py log_once [line:28] INFO mean_val_accuracy             0.9775
+2026-12-02 21:11:44,959 simple_logger.py log_once [line:28] INFO std_val_accuracy              0.0196
+2026-12-02 21:11:44,959 simple_logger.py log_once [line:28] INFO val_loss                      0.0760
+2026-12-02 21:11:44,959 simple_logger.py log_once [line:28] INFO mean_val_loss                 0.0760
+2026-12-02 21:11:44,959 simple_logger.py log_once [line:28] INFO std_val_loss                  0.0523
+2026-12-02 21:11:44,959 run_comparison.py log_once [line:205] INFO Work budget: received=342/400, applied=342, aggregations=40
+2026-12-02 21:11:44,960 base.py sample_with_availability [line:493] INFO The selected clients [np.int64(17), np.int64(94), np.int64(30), np.int64(73), np.int64(5), np.int64(41), np.int64(10)] are not currently available.
+2026-12-02 21:11:45,985 base.py sample_with_availability [line:493] INFO The selected clients [np.int64(23), np.int64(16), np.int64(70), np.int64(20), np.int64(12), np.int64(80), np.int64(38), np.int64(78)] are not currently available.
+2026-12-02 21:11:47,152 simple_logger.py log_once [line:14] INFO Current_time:669
+2026-12-02 21:11:49,691 simple_logger.py log_once [line:28] INFO test_accuracy                 0.9811
+2026-12-02 21:11:49,691 simple_logger.py log_once [line:28] INFO test_loss                     0.0574
+2026-12-02 21:11:49,691 simple_logger.py log_once [line:28] INFO val_accuracy                  0.9770
+2026-12-02 21:11:49,691 simple_logger.py log_once [line:28] INFO mean_val_accuracy             0.9770
+2026-12-02 21:11:49,691 simple_logger.py log_once [line:28] INFO std_val_accuracy              0.0195
+2026-12-02 21:11:49,691 simple_logger.py log_once [line:28] INFO val_loss                      0.0756
+2026-12-02 21:11:49,691 simple_logger.py log_once [line:28] INFO mean_val_loss                 0.0756
+2026-12-02 21:11:49,691 simple_logger.py log_once [line:28] INFO std_val_loss                  0.0521
+2026-12-02 21:11:49,691 run_comparison.py log_once [line:205] INFO Work budget: received=362/400, applied=362, aggregations=42
+2026-12-02 21:11:49,691 base.py sample_with_availability [line:493] INFO The selected clients [np.int64(32), np.int64(68), np.int64(82), np.int64(12), np.int64(81), np.int64(69), np.int64(49), np.int64(50), np.int64(2), np.int64(40)] are not currently available.
+2026-12-02 21:11:50,791 base.py sample_with_availability [line:493] INFO The selected clients [np.int64(40), np.int64(48), np.int64(51), np.int64(23), np.int64(85), np.int64(24), np.int64(45), np.int64(83), np.int64(27)] are not currently available.
+2026-12-02 21:11:51,868 base.py sample_with_availability [line:493] INFO The selected clients [np.int64(50), np.int64(1), np.int64(83), np.int64(75), np.int64(72), np.int64(96), np.int64(5), np.int64(46), np.int64(66)] are not currently available.
+2026-12-02 21:11:52,855 simple_logger.py log_once [line:14] INFO Current_time:717
+2026-12-02 21:11:55,215 simple_logger.py log_once [line:28] INFO test_accuracy                 0.9816
+2026-12-02 21:11:55,215 simple_logger.py log_once [line:28] INFO test_loss                     0.0583
+2026-12-02 21:11:55,215 simple_logger.py log_once [line:28] INFO val_accuracy                  0.9752
+2026-12-02 21:11:55,215 simple_logger.py log_once [line:28] INFO mean_val_accuracy             0.9752
+2026-12-02 21:11:55,215 simple_logger.py log_once [line:28] INFO std_val_accuracy              0.0194
+2026-12-02 21:11:55,215 simple_logger.py log_once [line:28] INFO val_loss                      0.0742
+2026-12-02 21:11:55,215 simple_logger.py log_once [line:28] INFO mean_val_loss                 0.0742
+2026-12-02 21:11:55,215 simple_logger.py log_once [line:28] INFO std_val_loss                  0.0489
+2026-12-02 21:11:55,215 run_comparison.py log_once [line:205] INFO Work budget: received=388/400, applied=388, aggregations=45
+2026-12-02 21:11:55,215 base.py sample_with_availability [line:493] INFO The selected clients [np.int64(69), np.int64(87)] are not currently available.
+2026-12-02 21:11:56,103 base.py sample_with_availability [line:493] INFO The selected clients [np.int64(70), np.int64(81)] are not currently available.
+2026-12-02 21:11:56,414 base.py sample_with_availability [line:493] INFO The selected clients [np.int64(35), np.int64(70)] are not currently available.
+2026-12-02 21:11:56,637 simple_logger.py log_once [line:14] INFO Current_time:757
+2026-12-02 21:11:59,262 simple_logger.py log_once [line:28] INFO test_accuracy                 0.9813
+2026-12-02 21:11:59,263 simple_logger.py log_once [line:28] INFO test_loss                     0.0558
+2026-12-02 21:11:59,263 simple_logger.py log_once [line:28] INFO val_accuracy                  0.9775
+2026-12-02 21:11:59,263 simple_logger.py log_once [line:28] INFO mean_val_accuracy             0.9775
+2026-12-02 21:11:59,263 simple_logger.py log_once [line:28] INFO std_val_accuracy              0.0171
+2026-12-02 21:11:59,263 simple_logger.py log_once [line:28] INFO val_loss                      0.0746
+2026-12-02 21:11:59,263 simple_logger.py log_once [line:28] INFO mean_val_loss                 0.0746
+2026-12-02 21:11:59,263 simple_logger.py log_once [line:28] INFO std_val_loss                  0.0503
+2026-12-02 21:11:59,263 run_comparison.py log_once [line:205] INFO Work budget: received=400/400, applied=400, aggregations=48
