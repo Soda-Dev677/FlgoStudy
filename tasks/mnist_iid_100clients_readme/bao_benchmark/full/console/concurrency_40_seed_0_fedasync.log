@@ -1,0 +1,19 @@
+D:\FlgoStudy\FLGo\.venv\Lib\site-packages\torch\cuda\__init__.py:63: FutureWarning: The pynvml package is deprecated. Please install nvidia-ml-py instead. If you did not install pynvml directly, please report this to the maintainers of the package that installed pynvml for you.
+  import pynvml  # type: ignore[import]
+Protocol: D:\FlgoStudy\FLGo\tasks\mnist_iid_100clients_readme\bao_benchmark\full\configs\concurrency_40_seed_0_fedasync.json; algorithm=fedasync; client-job budget=400
+{
+  "algorithm": "fedasync",
+  "client_jobs_trained": 400,
+  "updates_applied": 400,
+  "updates_unapplied_in_buffer": 0,
+  "final_test_accuracy": 0.9472,
+  "virtual_time": 47,
+  "wall_seconds": 88.56562949996442,
+  "time_to_target": {
+    "time": 22,
+    "wall_seconds": 41.97630049998406,
+    "received_updates": 184,
+    "applied_updates": 184,
+    "aggregation_count": 21
+  }
+}

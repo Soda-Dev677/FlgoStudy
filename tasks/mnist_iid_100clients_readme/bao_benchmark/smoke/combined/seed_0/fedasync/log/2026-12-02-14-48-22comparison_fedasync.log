@@ -1,0 +1,109 @@
+2026-12-02 14:48:22,991 fflow.py init [line:848] INFO PROCESS ID:	37028
+2026-12-02 14:48:22,991 fflow.py init [line:849] INFO Initializing devices: cuda:0 will be used for this running.
+2026-12-02 14:48:22,991 fflow.py init [line:852] INFO BENCHMARK:	flgo.benchmark.mnist_classification
+2026-12-02 14:48:22,991 fflow.py init [line:853] INFO TASK:			D:\FlgoStudy\FLGo\tasks\mnist_iid_100clients_readme
+2026-12-02 14:48:22,991 fflow.py init [line:854] INFO MODEL:		flgo.benchmark.mnist_classification.model.cnn
+2026-12-02 14:48:22,991 fflow.py init [line:855] INFO ALGORITHM:	fedasync
+2026-12-02 14:48:23,437 fflow.py init [line:901] INFO SCENE:		horizontal FL with 1 <class '__main__.main.<locals>.Server'>, 100 <class '__main__.main.<locals>.Client'>
+2026-12-02 14:48:23,669 fflow.py init [line:918] INFO SIMULATOR:	<class 'flgo.simulator.default_simulator.Simulator'>
+2026-12-02 14:48:23,679 fflow.py init [line:931] INFO Ready to start.
+2026-12-02 14:48:23,682 simple_logger.py log_once [line:14] INFO Current_time:0
+2026-12-02 14:48:28,640 simple_logger.py log_once [line:28] INFO test_accuracy                 0.0844
+2026-12-02 14:48:28,640 simple_logger.py log_once [line:28] INFO test_loss                     2.3038
+2026-12-02 14:48:28,640 simple_logger.py log_once [line:28] INFO val_accuracy                  0.0772
+2026-12-02 14:48:28,640 simple_logger.py log_once [line:28] INFO mean_val_accuracy             0.0772
+2026-12-02 14:48:28,640 simple_logger.py log_once [line:28] INFO std_val_accuracy              0.0365
+2026-12-02 14:48:28,642 simple_logger.py log_once [line:28] INFO val_loss                      2.3038
+2026-12-02 14:48:28,642 simple_logger.py log_once [line:28] INFO mean_val_loss                 2.3038
+2026-12-02 14:48:28,642 simple_logger.py log_once [line:28] INFO std_val_loss                  0.0076
+2026-12-02 14:48:28,642 run_comparison.py log_once [line:205] INFO Work budget: received=0/40, applied=0, aggregations=0
+2026-12-02 14:48:28,642 base.py sample_with_availability [line:493] INFO The selected clients [np.int64(73), np.int64(69), np.int64(58), np.int64(1), np.int64(57), np.int64(84), np.int64(45), np.int64(71), np.int64(37), np.int64(3), np.int64(42), np.int64(54), np.int64(33), np.int64(0)] are not currently available.
+2026-12-02 14:48:28,642 asyncbase.py iterate [line:68] INFO Select clients [np.int64(60), np.int64(2), np.int64(9), np.int64(36), np.int64(83), np.int64(79)] at time 1.
+2026-12-02 14:48:30,162 base.py sample_with_availability [line:493] INFO The selected clients [np.int64(93), np.int64(22), np.int64(62), np.int64(35), np.int64(3), np.int64(61), np.int64(16), np.int64(9)] are not currently available.
+2026-12-02 14:48:30,162 asyncbase.py iterate [line:68] INFO Select clients [np.int64(42), np.int64(23), np.int64(51), np.int64(20), np.int64(46), np.int64(50)] at time 2.
+2026-12-02 14:48:30,800 base.py sample_with_availability [line:493] INFO The selected clients [np.int64(79), np.int64(46), np.int64(30), np.int64(91), np.int64(88), np.int64(23)] are not currently available.
+2026-12-02 14:48:30,800 asyncbase.py iterate [line:68] INFO Select clients [np.int64(37), np.int64(39), np.int64(11), np.int64(63), np.int64(56)] at time 3.
+2026-12-02 14:48:31,839 base.py sample_with_availability [line:493] INFO The selected clients [np.int64(9), np.int64(58), np.int64(17), np.int64(68), np.int64(83)] are not currently available.
+2026-12-02 14:48:31,839 asyncbase.py iterate [line:68] INFO Select clients [np.int64(57)] at time 4.
+2026-12-02 14:48:32,054 asyncbase.py iterate [line:73] INFO Receive new models from clients [79, 2] at time 4
+2026-12-02 14:48:32,236 base.py sample_with_availability [line:493] INFO The selected clients [np.int64(73), np.int64(84), np.int64(66), np.int64(42), np.int64(59)] are not currently available.
+2026-12-02 14:48:32,236 asyncbase.py iterate [line:68] INFO Select clients [np.int64(77), np.int64(24)] at time 5.
+2026-12-02 14:48:32,447 base.py sample_with_availability [line:493] INFO The selected clients [np.int64(92), np.int64(69), np.int64(68), np.int64(31), np.int64(52)] are not currently available.
+2026-12-02 14:48:32,447 asyncbase.py iterate [line:68] INFO Select clients [np.int64(85)] at time 6.
+2026-12-02 14:48:32,662 asyncbase.py iterate [line:73] INFO Receive new models from clients [11] at time 6
+2026-12-02 14:48:32,759 base.py sample_with_availability [line:493] INFO The selected clients [np.int64(43), np.int64(13), np.int64(74), np.int64(75), np.int64(91)] are not currently available.
+2026-12-02 14:48:32,759 asyncbase.py iterate [line:68] INFO Select clients [np.int64(17)] at time 7.
+2026-12-02 14:48:32,954 asyncbase.py iterate [line:73] INFO Receive new models from clients [60, 83] at time 7
+2026-12-02 14:48:33,093 base.py sample_with_availability [line:493] INFO The selected clients [np.int64(61), np.int64(32), np.int64(69), np.int64(23), np.int64(29)] are not currently available.
+2026-12-02 14:48:33,093 asyncbase.py iterate [line:68] INFO Select clients [np.int64(70), np.int64(59)] at time 8.
+2026-12-02 14:48:33,286 asyncbase.py iterate [line:73] INFO Receive new models from clients [50] at time 8
+2026-12-02 14:48:33,384 base.py sample_with_availability [line:493] INFO The selected clients [np.int64(86), np.int64(77), np.int64(13), np.int64(26)] are not currently available.
+2026-12-02 14:48:33,384 asyncbase.py iterate [line:68] INFO Select clients [np.int64(94), np.int64(76), np.int64(5)] at time 9.
+2026-12-02 14:48:34,065 asyncbase.py iterate [line:73] INFO Receive new models from clients [37] at time 9
+2026-12-02 14:48:34,142 base.py sample_with_availability [line:493] INFO The selected clients [np.int64(56), np.int64(6), np.int64(13), np.int64(23)] are not currently available.
+2026-12-02 14:48:34,143 asyncbase.py iterate [line:68] INFO Select clients [np.int64(47)] at time 10.
+2026-12-02 14:48:34,397 asyncbase.py iterate [line:73] INFO Receive new models from clients [17] at time 10
+2026-12-02 14:48:34,494 base.py sample_with_availability [line:493] INFO The selected clients [np.int64(69), np.int64(52), np.int64(47), np.int64(77), np.int64(4)] are not currently available.
+2026-12-02 14:48:34,495 base.py sample_with_availability [line:493] INFO The selected clients [np.int64(0), np.int64(11), np.int64(77)] are not currently available.
+2026-12-02 14:48:34,495 asyncbase.py iterate [line:68] INFO Select clients [np.int64(30), np.int64(44)] at time 12.
+2026-12-02 14:48:34,743 asyncbase.py iterate [line:73] INFO Receive new models from clients [76, 63, 39] at time 12
+2026-12-02 14:48:34,994 base.py sample_with_availability [line:493] INFO The selected clients [np.int64(30), np.int64(71)] are not currently available.
+2026-12-02 14:48:34,994 asyncbase.py iterate [line:68] INFO Select clients [np.int64(72), np.int64(87), np.int64(53), np.int64(92), np.int64(52)] at time 13.
+2026-12-02 14:48:36,038 asyncbase.py iterate [line:73] INFO Receive new models from clients [36, 9, 47] at time 13
+2026-12-02 14:48:36,248 base.py sample_with_availability [line:493] INFO The selected clients [np.int64(78), np.int64(51), np.int64(76)] are not currently available.
+2026-12-02 14:48:36,249 asyncbase.py iterate [line:68] INFO Select clients [np.int64(6), np.int64(12)] at time 14.
+2026-12-02 14:48:36,398 asyncbase.py iterate [line:73] INFO Receive new models from clients [23] at time 14
+2026-12-02 14:48:36,446 base.py sample_with_availability [line:493] INFO The selected clients [np.int64(1), np.int64(56), np.int64(15), np.int64(8)] are not currently available.
+2026-12-02 14:48:36,446 asyncbase.py iterate [line:68] INFO Select clients [np.int64(93)] at time 15.
+2026-12-02 14:48:36,565 asyncbase.py iterate [line:73] INFO Receive new models from clients [56, 85] at time 15
+2026-12-02 14:48:36,645 base.py sample_with_availability [line:493] INFO The selected clients [np.int64(87)] are not currently available.
+2026-12-02 14:48:36,645 asyncbase.py iterate [line:68] INFO Select clients [np.int64(48), np.int64(31), np.int64(36), np.int64(79), np.int64(39)] at time 16.
+2026-12-02 14:48:37,120 asyncbase.py iterate [line:73] INFO Receive new models from clients [53, 57] at time 16
+2026-12-02 14:48:37,215 base.py sample_with_availability [line:493] INFO The selected clients [np.int64(83), np.int64(46), np.int64(6)] are not currently available.
+2026-12-02 14:48:37,216 asyncbase.py iterate [line:68] INFO Select clients [np.int64(28)] at time 17.
+2026-12-02 14:48:37,216 asyncbase.py iterate [line:73] INFO Receive new models from clients [42, 77] at time 17
+2026-12-02 14:48:37,308 simple_logger.py log_once [line:14] INFO Current_time:17
+2026-12-02 14:48:39,743 simple_logger.py log_once [line:28] INFO test_accuracy                 0.7127
+2026-12-02 14:48:39,743 simple_logger.py log_once [line:28] INFO test_loss                     1.3836
+2026-12-02 14:48:39,743 simple_logger.py log_once [line:28] INFO val_accuracy                  0.6863
+2026-12-02 14:48:39,743 simple_logger.py log_once [line:28] INFO mean_val_accuracy             0.6863
+2026-12-02 14:48:39,743 simple_logger.py log_once [line:28] INFO std_val_accuracy              0.0565
+2026-12-02 14:48:39,743 simple_logger.py log_once [line:28] INFO val_loss                      1.4128
+2026-12-02 14:48:39,743 simple_logger.py log_once [line:28] INFO mean_val_loss                 1.4128
+2026-12-02 14:48:39,743 simple_logger.py log_once [line:28] INFO std_val_loss                  0.0662
+2026-12-02 14:48:39,743 run_comparison.py log_once [line:205] INFO Work budget: received=21/40, applied=21, aggregations=12
+2026-12-02 14:48:39,745 base.py sample_with_availability [line:493] INFO The selected clients [np.int64(77), np.int64(22), np.int64(62), np.int64(7)] are not currently available.
+2026-12-02 14:48:39,745 asyncbase.py iterate [line:68] INFO Select clients [np.int64(55)] at time 18.
+2026-12-02 14:48:39,745 base.py sample_with_availability [line:493] INFO The selected clients [np.int64(48), np.int64(71), np.int64(18)] are not currently available.
+2026-12-02 14:48:39,745 asyncbase.py iterate [line:68] INFO Select clients [np.int64(35), np.int64(41)] at time 19.
+2026-12-02 14:48:39,980 asyncbase.py iterate [line:73] INFO Receive new models from clients [52, 79] at time 19
+2026-12-02 14:48:40,065 base.py sample_with_availability [line:493] INFO The selected clients [np.int64(90), np.int64(48)] are not currently available.
+2026-12-02 14:48:40,065 asyncbase.py iterate [line:68] INFO Select clients [np.int64(34)] at time 20.
+2026-12-02 14:48:40,194 asyncbase.py iterate [line:68] INFO Select clients [np.int64(90), np.int64(75)] at time 21.
+2026-12-02 14:48:40,306 asyncbase.py iterate [line:73] INFO Receive new models from clients [5, 30] at time 21
+2026-12-02 14:48:40,403 base.py sample_with_availability [line:493] INFO The selected clients [np.int64(14)] are not currently available.
+2026-12-02 14:48:40,403 asyncbase.py iterate [line:73] INFO Receive new models from clients [87, 72, 92] at time 22
+2026-12-02 14:48:40,546 base.py sample_with_availability [line:493] INFO The selected clients [np.int64(74)] are not currently available.
+2026-12-02 14:48:40,547 asyncbase.py iterate [line:73] INFO Receive new models from clients [59] at time 23
+2026-12-02 14:48:40,590 base.py sample_with_availability [line:493] INFO The selected clients [np.int64(36)] are not currently available.
+2026-12-02 14:48:40,591 asyncbase.py iterate [line:73] INFO Receive new models from clients [94] at time 24
+2026-12-02 14:48:40,634 base.py sample_with_availability [line:493] INFO The selected clients [np.int64(21)] are not currently available.
+2026-12-02 14:48:40,634 asyncbase.py iterate [line:73] INFO Receive new models from clients [39, 48] at time 25
+2026-12-02 14:48:40,712 asyncbase.py iterate [line:68] INFO Select clients [np.int64(64)] at time 26.
+2026-12-02 14:48:40,827 asyncbase.py iterate [line:73] INFO Receive new models from clients [41, 36] at time 28
+2026-12-02 14:48:40,909 asyncbase.py iterate [line:73] INFO Receive new models from clients [12] at time 29
+2026-12-02 14:48:40,957 asyncbase.py iterate [line:73] INFO Receive new models from clients [93] at time 30
+2026-12-02 14:48:41,005 asyncbase.py iterate [line:73] INFO Receive new models from clients [34] at time 32
+2026-12-02 14:48:41,049 asyncbase.py iterate [line:73] INFO Receive new models from clients [35] at time 34
+2026-12-02 14:48:41,096 asyncbase.py iterate [line:73] INFO Receive new models from clients [64] at time 35
+2026-12-02 14:48:41,141 asyncbase.py iterate [line:73] INFO Receive new models from clients [90] at time 36
+2026-12-02 14:48:41,187 simple_logger.py log_once [line:14] INFO Current_time:36
+2026-12-02 14:48:43,602 simple_logger.py log_once [line:28] INFO test_accuracy                 0.7440
+2026-12-02 14:48:43,603 simple_logger.py log_once [line:28] INFO test_loss                     0.8769
+2026-12-02 14:48:43,603 simple_logger.py log_once [line:28] INFO val_accuracy                  0.7312
+2026-12-02 14:48:43,603 simple_logger.py log_once [line:28] INFO mean_val_accuracy             0.7312
+2026-12-02 14:48:43,603 simple_logger.py log_once [line:28] INFO std_val_accuracy              0.0609
+2026-12-02 14:48:43,603 simple_logger.py log_once [line:28] INFO val_loss                      0.9103
+2026-12-02 14:48:43,603 simple_logger.py log_once [line:28] INFO mean_val_loss                 0.9103
+2026-12-02 14:48:43,603 simple_logger.py log_once [line:28] INFO std_val_loss                  0.1073
+2026-12-02 14:48:43,603 run_comparison.py log_once [line:205] INFO Work budget: received=40/40, applied=40, aggregations=25

@@ -1,9 +1,0 @@
-2026-11-08 15:13:40,746 fflow.py init [line:848] INFO PROCESS ID:	14112
-2026-11-08 15:13:40,747 fflow.py init [line:849] INFO Initializing devices: cuda:0 will be used for this running.
-2026-11-08 15:13:40,747 fflow.py init [line:852] INFO BENCHMARK:	flgo.benchmark.mnist_classification
-2026-11-08 15:13:40,747 fflow.py init [line:853] INFO TASK:			D:\FlgoStudy\FLGo\tasks\mnist_iid_10clients
-2026-11-08 15:13:40,747 fflow.py init [line:854] INFO MODEL:		flgo.benchmark.mnist_classification.model.cnn
-2026-11-08 15:13:40,747 fflow.py init [line:855] INFO ALGORITHM:	fedavg
-2026-11-08 15:13:42,780 fflow.py init [line:901] INFO SCENE:		horizontal FL with 1 <class 'flgo.algorithm.fedbase.BasicServer'>, 10 <class 'flgo.algorithm.fedbase.BasicClient'>
-2026-11-08 15:13:43,113 fflow.py init [line:918] INFO SIMULATOR:	<class 'flgo.simulator.default_simulator.Simulator'>
-2026-11-08 15:13:43,114 fflow.py init [line:931] INFO Ready to start.

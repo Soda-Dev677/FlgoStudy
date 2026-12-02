@@ -1,0 +1,282 @@
+{
+  "algorithm": "fedavg",
+  "client_job_budget": 40,
+  "seed": 0,
+  "client_jobs_trained": 40,
+  "local_optimizer_steps": 360,
+  "updates_received": 40,
+  "updates_applied": 40,
+  "updates_unapplied_in_buffer": 0,
+  "aggregation_count": 8,
+  "peak_inflight": 8,
+  "final_test_accuracy": 0.9109,
+  "final_test_loss": 0.265892041683197,
+  "final_val_accuracy": 0.8978333333333334,
+  "final_val_loss": 0.29947295621037484,
+  "virtual_time": 119,
+  "wall_seconds": 23.710764599964023,
+  "target_accuracy": 0.9,
+  "time_to_target": {
+    "time": 119,
+    "wall_seconds": 23.710674299974926,
+    "received_updates": 40,
+    "applied_updates": 40,
+    "aggregation_count": 8
+  },
+  "arrival_staleness_median": 0.0,
+  "arrival_staleness_p95": 0.0,
+  "application_staleness_median": 0.0,
+  "application_staleness_p95": 0.0,
+  "native_algorithm_parameters": {},
+  "resources": {
+    "measurement_wall_seconds": 23.718166399979964,
+    "process_cpu_seconds": 22.53125,
+    "initial_rss_bytes": 840417280,
+    "final_rss_bytes": 1365409792,
+    "process_lifetime_peak_rss_bytes": 1368403968,
+    "gpu_power_samples": [
+      {
+        "seconds": 0.08122150006238371,
+        "power_watts": 12.71,
+        "device_memory_mib": 940.0,
+        "gpu_utilization_percent": 0.0
+      },
+      {
+        "seconds": 1.1754997000098228,
+        "power_watts": 12.94,
+        "device_memory_mib": 1076.0,
+        "gpu_utilization_percent": 0.0
+      },
+      {
+        "seconds": 2.270492500043474,
+        "power_watts": 13.78,
+        "device_memory_mib": 1126.0,
+        "gpu_utilization_percent": 7.0
+      },
+      {
+        "seconds": 3.358423399971798,
+        "power_watts": 14.28,
+        "device_memory_mib": 1126.0,
+        "gpu_utilization_percent": 7.0
+      },
+      {
+        "seconds": 4.473900399985723,
+        "power_watts": 14.16,
+        "device_memory_mib": 1126.0,
+        "gpu_utilization_percent": 5.0
+      },
+      {
+        "seconds": 5.567593800020404,
+        "power_watts": 13.96,
+        "device_memory_mib": 1126.0,
+        "gpu_utilization_percent": 6.0
+      },
+      {
+        "seconds": 6.662199500016868,
+        "power_watts": 14.25,
+        "device_memory_mib": 1162.0,
+        "gpu_utilization_percent": 14.0
+      },
+      {
+        "seconds": 7.763615200063214,
+        "power_watts": 16.25,
+        "device_memory_mib": 1218.0,
+        "gpu_utilization_percent": 5.0
+      },
+      {
+        "seconds": 8.841629400034435,
+        "power_watts": 16.38,
+        "device_memory_mib": 1220.0,
+        "gpu_utilization_percent": 17.0
+      },
+      {
+        "seconds": 9.934556600055657,
+        "power_watts": 16.21,
+        "device_memory_mib": 1254.0,
+        "gpu_utilization_percent": 17.0
+      },
+      {
+        "seconds": 11.012357300030999,
+        "power_watts": 16.8,
+        "device_memory_mib": 1304.0,
+        "gpu_utilization_percent": 19.0
+      },
+      {
+        "seconds": 12.095145700033754,
+        "power_watts": 14.1,
+        "device_memory_mib": 1304.0,
+        "gpu_utilization_percent": 7.0
+      },
+      {
+        "seconds": 13.208526300033554,
+        "power_watts": 14.02,
+        "device_memory_mib": 1304.0,
+        "gpu_utilization_percent": 0.0
+      },
+      {
+        "seconds": 14.291521599981934,
+        "power_watts": 14.18,
+        "device_memory_mib": 1304.0,
+        "gpu_utilization_percent": 5.0
+      },
+      {
+        "seconds": 15.377552399993874,
+        "power_watts": 14.12,
+        "device_memory_mib": 1304.0,
+        "gpu_utilization_percent": 5.0
+      },
+      {
+        "seconds": 16.493561699986458,
+        "power_watts": 15.98,
+        "device_memory_mib": 1304.0,
+        "gpu_utilization_percent": 16.0
+      },
+      {
+        "seconds": 17.579061900032684,
+        "power_watts": 16.25,
+        "device_memory_mib": 1304.0,
+        "gpu_utilization_percent": 12.0
+      },
+      {
+        "seconds": 18.663281699991785,
+        "power_watts": 16.67,
+        "device_memory_mib": 1304.0,
+        "gpu_utilization_percent": 16.0
+      },
+      {
+        "seconds": 19.747950199991465,
+        "power_watts": 15.64,
+        "device_memory_mib": 1304.0,
+        "gpu_utilization_percent": 7.0
+      },
+      {
+        "seconds": 20.825109799974598,
+        "power_watts": 14.17,
+        "device_memory_mib": 1312.0,
+        "gpu_utilization_percent": 7.0
+      },
+      {
+        "seconds": 21.904436400043778,
+        "power_watts": 14.18,
+        "device_memory_mib": 1312.0,
+        "gpu_utilization_percent": 7.0
+      },
+      {
+        "seconds": 22.983457700000145,
+        "power_watts": 14.24,
+        "device_memory_mib": 1312.0,
+        "gpu_utilization_percent": 5.0
+      }
+    ],
+    "sampled_gpu_device_energy_joules": 339.95450401262667,
+    "power_sampling_errors": [],
+    "energy_scope": "GPU 0 whole-device gross power, trapezoidal integration between first/last samples. Excludes CPU, host energy and unobserved endpoints; includes other GPU users. NVML estimate, not a hardware energy meter.",
+    "memory_scope": "OS process lifetime peak working set including initialization; CUDA peaks reset at loop start",
+    "training_wall_seconds": 7.731505800038576,
+    "cuda_peak_allocated_bytes": 254264320,
+    "cuda_peak_reserved_bytes": 331350016,
+    "model_tensor_bytes": 6653480,
+    "logical_download_bytes": 266139200,
+    "logical_upload_bytes": 266139200,
+    "successful_client_round_trips": 40,
+    "dispatch_attempts": 46,
+    "dropped_attempts": 6,
+    "communication_definition": "Tensor payload estimate only. In-process simulation has no measured network traffic. Dropout happens before training in FLGo."
+  },
+  "group_validation_performance": [
+    {
+      "latency_virtual_units": 3,
+      "validation_samples": 960,
+      "accuracy": 0.8895833333333333,
+      "loss": 0.3066654885187745
+    },
+    {
+      "latency_virtual_units": 6,
+      "validation_samples": 1080,
+      "accuracy": 0.9074074074074074,
+      "loss": 0.28205062945683795
+    },
+    {
+      "latency_virtual_units": 9,
+      "validation_samples": 1440,
+      "accuracy": 0.8972222222222223,
+      "loss": 0.3070810145388047
+    },
+    {
+      "latency_virtual_units": 12,
+      "validation_samples": 1500,
+      "accuracy": 0.902,
+      "loss": 0.2790272834897041
+    },
+    {
+      "latency_virtual_units": 15,
+      "validation_samples": 1020,
+      "accuracy": 0.8901960784313725,
+      "loss": 0.3304770553813261
+    }
+  ],
+  "dropout_slot_release_adapter": true,
+  "native_algorithm_sha256": "c98e07403ee50e2c59cd79fe5b27c16f835dd18ffbdbc8bbdf37775883a46884",
+  "task_data_sha256": "f41df8a5a21804a52db4280b91ea353bbc6bb5007862f1868453b303aa9ed7e1",
+  "latency_profile_sha256": "88e29b0a14ce8d453b1327d9c4d93d40cca2d516dbcd9cc3b28c8e888c23f42c",
+  "harness_sha256": "77e03008943d0a202235e137c824bb793b3da87f647c367577ac3b1b59ff90a9",
+  "git_commit": "144cc230bd02ebe0bf314e9172110ba212a8432a",
+  "source_contains_uncommitted_harness": true,
+  "python": "3.11.9",
+  "torch": "2.12.0+cu126",
+  "flgo": "v0.4.3",
+  "protocol": {
+    "task_path": "tasks/mnist_iid_100clients_readme",
+    "latency_profile_source": "tasks/mnist_iid_100clients_readme/analysis/fedavg_mnist_latency_trace.json",
+    "num_clients": 100,
+    "client_job_budget": 40,
+    "evaluation_every_received_updates": 20,
+    "target_metric": "test_accuracy",
+    "target_accuracy": 0.9,
+    "maximum_virtual_time": 10000,
+    "protocol": "Equal completed training jobs, retry failed dispatches, fixed data, measured host execution and virtual time; pre-training dropout and native aggregation with slot release.",
+    "options": {
+      "gpu": [
+        0
+      ],
+      "num_rounds": 400,
+      "num_epochs": 1,
+      "num_steps": -1,
+      "batch_size": 64,
+      "learning_rate": 0.1,
+      "sample": "uniform",
+      "proportion": 0.2,
+      "aggregate": "other",
+      "seed": 0,
+      "dataseed": 0,
+      "num_workers": 0,
+      "availability": "IDL",
+      "connectivity": "IDL",
+      "completeness": "IDL",
+      "responsiveness": "UNI-1-6",
+      "lr_scheduler": "-1",
+      "eval_interval": 1,
+      "log_file": true,
+      "no_log_console": true,
+      "no_tqdm": true
+    },
+    "latency_scale": 3,
+    "concurrency": 20,
+    "availability_probability": 0.5,
+    "dropout_probability": 0.2,
+    "maximum_wall_seconds": 900,
+    "measure_resources": true,
+    "measure_group_performance": true,
+    "simulator_seed": 2026
+  },
+  "record": "tasks\\mnist_iid_100clients_readme\\bao_benchmark\\smoke\\combined\\seed_0\\fedavg\\comparison_fedavg.json",
+  "trace": "tasks\\mnist_iid_100clients_readme\\bao_benchmark\\smoke\\combined\\seed_0\\fedavg\\trace.json",
+  "figures": [],
+  "limitations": [
+    "One seed and one synthetic delay profile",
+    "Different native local objectives and aggregation rules",
+    "Evaluation occurs at first model update after each work checkpoint",
+    "Virtual time is not calibrated seconds",
+    "Pending FedBuff updates are not force-flushed"
+  ]
+}

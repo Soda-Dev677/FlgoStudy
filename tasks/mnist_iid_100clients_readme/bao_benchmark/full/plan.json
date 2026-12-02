@@ -1,0 +1,39 @@
+{
+  "scenarios": {
+    "baseline": {},
+    "delay_x3": {
+      "latency_scale": 3
+    },
+    "availability_50": {
+      "availability_probability": 0.5
+    },
+    "dropout_20": {
+      "dropout_probability": 0.2
+    },
+    "combined": {
+      "latency_scale": 3,
+      "availability_probability": 0.5,
+      "dropout_probability": 0.2
+    },
+    "concurrency_5": {
+      "concurrency": 5
+    },
+    "concurrency_40": {
+      "concurrency": 40
+    }
+  },
+  "seeds": [
+    0,
+    1,
+    2,
+    3
+  ],
+  "algorithms": [
+    "fedavg",
+    "fedasync",
+    "fedbuff"
+  ],
+  "budget": 400,
+  "reproducibility": "Same machine same seed rerun; independent reproduction not claimed",
+  "scope": "MNIST IID fixed 100-client split, native aggregation with dropout slot-release adapter, sequential single-GPU execution. K7 external ground truth unavailable."
+}
