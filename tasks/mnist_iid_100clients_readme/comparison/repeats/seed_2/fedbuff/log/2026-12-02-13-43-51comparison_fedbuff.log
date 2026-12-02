@@ -1,0 +1,428 @@
+2026-12-02 13:43:51,185 fflow.py init [line:848] INFO PROCESS ID:	36984
+2026-12-02 13:43:51,185 fflow.py init [line:849] INFO Initializing devices: cuda:0 will be used for this running.
+2026-12-02 13:43:51,185 fflow.py init [line:852] INFO BENCHMARK:	flgo.benchmark.mnist_classification
+2026-12-02 13:43:51,185 fflow.py init [line:853] INFO TASK:			D:\FlgoStudy\FLGo\tasks\mnist_iid_100clients_readme
+2026-12-02 13:43:51,185 fflow.py init [line:854] INFO MODEL:		flgo.benchmark.mnist_classification.model.cnn
+2026-12-02 13:43:51,185 fflow.py init [line:855] INFO ALGORITHM:	fedbuff
+2026-12-02 13:43:51,687 fflow.py init [line:901] INFO SCENE:		horizontal FL with 1 <class '__main__.main.<locals>.Server'>, 100 <class '__main__.main.<locals>.Client'>
+2026-12-02 13:43:51,862 fflow.py init [line:918] INFO SIMULATOR:	<class 'flgo.simulator.default_simulator.Simulator'>
+2026-12-02 13:43:51,863 fflow.py init [line:931] INFO Ready to start.
+2026-12-02 13:43:51,863 simple_logger.py log_once [line:14] INFO Current_time:0
+2026-12-02 13:43:55,607 simple_logger.py log_once [line:28] INFO test_accuracy                 0.0844
+2026-12-02 13:43:55,607 simple_logger.py log_once [line:28] INFO test_loss                     2.3038
+2026-12-02 13:43:55,608 simple_logger.py log_once [line:28] INFO val_accuracy                  0.0772
+2026-12-02 13:43:55,609 simple_logger.py log_once [line:28] INFO mean_val_accuracy             0.0772
+2026-12-02 13:43:55,609 simple_logger.py log_once [line:28] INFO std_val_accuracy              0.0365
+2026-12-02 13:43:55,609 simple_logger.py log_once [line:28] INFO val_loss                      2.3038
+2026-12-02 13:43:55,609 simple_logger.py log_once [line:28] INFO mean_val_loss                 2.3038
+2026-12-02 13:43:55,609 simple_logger.py log_once [line:28] INFO std_val_loss                  0.0076
+2026-12-02 13:43:55,609 run_comparison.py log_once [line:175] INFO Work budget: received=0/400, applied=0, aggregations=0
+2026-12-02 13:43:55,609 asyncbase.py iterate [line:68] INFO Select clients [np.int64(66), np.int64(57), np.int64(99), np.int64(23), np.int64(58), np.int64(37), np.int64(20), np.int64(93), np.int64(18), np.int64(72), np.int64(91), np.int64(96), np.int64(73), np.int64(19), np.int64(30), np.int64(47), np.int64(52), np.int64(26), np.int64(39), np.int64(90)] at time 1.
+2026-12-02 13:43:58,656 asyncbase.py iterate [line:73] INFO Receive new models from clients [96, 19, 47, 18] at time 2
+2026-12-02 13:43:58,656 base.py sample_with_availability [line:493] INFO The selected clients [np.int64(66)] are not currently available.
+2026-12-02 13:43:58,656 asyncbase.py iterate [line:68] INFO Select clients [np.int64(85), np.int64(65), np.int64(45)] at time 3.
+2026-12-02 13:43:59,106 asyncbase.py iterate [line:73] INFO Receive new models from clients [66, 52, 37] at time 3
+2026-12-02 13:43:59,106 base.py sample_with_availability [line:493] INFO The selected clients [np.int64(90)] are not currently available.
+2026-12-02 13:43:59,106 asyncbase.py iterate [line:68] INFO Select clients [np.int64(33), np.int64(55), np.int64(38)] at time 4.
+2026-12-02 13:43:59,649 asyncbase.py iterate [line:73] INFO Receive new models from clients [72, 65, 39, 58, 30] at time 4
+2026-12-02 13:43:59,717 asyncbase.py iterate [line:68] INFO Select clients [np.int64(97), np.int64(83), np.int64(78), np.int64(52), np.int64(46), np.int64(86)] at time 5.
+2026-12-02 13:44:00,651 asyncbase.py iterate [line:73] INFO Receive new models from clients [26, 73, 20, 57, 99, 91, 23, 45, 33] at time 5
+2026-12-02 13:44:00,652 base.py sample_with_availability [line:493] INFO The selected clients [np.int64(90)] are not currently available.
+2026-12-02 13:44:00,652 asyncbase.py iterate [line:68] INFO Select clients [np.int64(21), np.int64(2), np.int64(12), np.int64(63), np.int64(39), np.int64(40), np.int64(75), np.int64(95)] at time 6.
+2026-12-02 13:44:01,872 asyncbase.py iterate [line:73] INFO Receive new models from clients [90, 93, 85, 55] at time 6
+2026-12-02 13:44:01,935 simple_logger.py log_once [line:14] INFO Current_time:6
+2026-12-02 13:44:05,265 simple_logger.py log_once [line:28] INFO test_accuracy                 0.5496
+2026-12-02 13:44:05,266 simple_logger.py log_once [line:28] INFO test_loss                     1.3441
+2026-12-02 13:44:05,266 simple_logger.py log_once [line:28] INFO val_accuracy                  0.5323
+2026-12-02 13:44:05,266 simple_logger.py log_once [line:28] INFO mean_val_accuracy             0.5323
+2026-12-02 13:44:05,266 simple_logger.py log_once [line:28] INFO std_val_accuracy              0.0667
+2026-12-02 13:44:05,266 simple_logger.py log_once [line:28] INFO val_loss                      1.3920
+2026-12-02 13:44:05,266 simple_logger.py log_once [line:28] INFO mean_val_loss                 1.3920
+2026-12-02 13:44:05,267 simple_logger.py log_once [line:28] INFO std_val_loss                  0.1201
+2026-12-02 13:44:05,267 run_comparison.py log_once [line:175] INFO Work budget: received=25/400, applied=25, aggregations=2
+2026-12-02 13:44:05,267 base.py sample_with_availability [line:493] INFO The selected clients [np.int64(97)] are not currently available.
+2026-12-02 13:44:05,267 asyncbase.py iterate [line:68] INFO Select clients [np.int64(0), np.int64(70), np.int64(28), np.int64(6)] at time 7.
+2026-12-02 13:44:05,843 asyncbase.py iterate [line:73] INFO Receive new models from clients [52, 2, 46, 83] at time 7
+2026-12-02 13:44:05,843 base.py sample_with_availability [line:493] INFO The selected clients [np.int64(63)] are not currently available.
+2026-12-02 13:44:05,844 asyncbase.py iterate [line:68] INFO Select clients [np.int64(89), np.int64(69), np.int64(45), np.int64(93)] at time 8.
+2026-12-02 13:44:06,460 asyncbase.py iterate [line:73] INFO Receive new models from clients [38, 97] at time 8
+2026-12-02 13:44:06,461 asyncbase.py iterate [line:68] INFO Select clients [np.int64(80), np.int64(84), np.int64(43)] at time 9.
+2026-12-02 13:44:06,910 asyncbase.py iterate [line:73] INFO Receive new models from clients [63, 40, 75, 78, 39] at time 9
+2026-12-02 13:44:06,964 asyncbase.py iterate [line:68] INFO Select clients [np.int64(75), np.int64(94), np.int64(42), np.int64(59), np.int64(11)] at time 10.
+2026-12-02 13:44:07,734 asyncbase.py iterate [line:73] INFO Receive new models from clients [45, 28, 95, 86] at time 10
+2026-12-02 13:44:07,735 asyncbase.py iterate [line:68] INFO Select clients [np.int64(2), np.int64(47), np.int64(77), np.int64(26)] at time 11.
+2026-12-02 13:44:08,366 asyncbase.py iterate [line:73] INFO Receive new models from clients [21, 43, 11, 12] at time 11
+2026-12-02 13:44:08,366 base.py sample_with_availability [line:493] INFO The selected clients [np.int64(77)] are not currently available.
+2026-12-02 13:44:08,367 asyncbase.py iterate [line:68] INFO Select clients [np.int64(87), np.int64(23), np.int64(91)] at time 12.
+2026-12-02 13:44:08,807 asyncbase.py iterate [line:73] INFO Receive new models from clients [2, 70, 6, 47, 80, 0] at time 12
+2026-12-02 13:44:08,856 simple_logger.py log_once [line:14] INFO Current_time:12
+2026-12-02 13:44:12,321 simple_logger.py log_once [line:28] INFO test_accuracy                 0.7525
+2026-12-02 13:44:12,321 simple_logger.py log_once [line:28] INFO test_loss                     0.7355
+2026-12-02 13:44:12,321 simple_logger.py log_once [line:28] INFO val_accuracy                  0.7362
+2026-12-02 13:44:12,321 simple_logger.py log_once [line:28] INFO mean_val_accuracy             0.7362
+2026-12-02 13:44:12,321 simple_logger.py log_once [line:28] INFO std_val_accuracy              0.0550
+2026-12-02 13:44:12,321 simple_logger.py log_once [line:28] INFO val_loss                      0.7608
+2026-12-02 13:44:12,321 simple_logger.py log_once [line:28] INFO mean_val_loss                 0.7608
+2026-12-02 13:44:12,321 simple_logger.py log_once [line:28] INFO std_val_loss                  0.1155
+2026-12-02 13:44:12,321 run_comparison.py log_once [line:175] INFO Work budget: received=50/400, applied=50, aggregations=4
+2026-12-02 13:44:12,322 base.py sample_with_availability [line:493] INFO The selected clients [np.int64(93)] are not currently available.
+2026-12-02 13:44:12,322 asyncbase.py iterate [line:68] INFO Select clients [np.int64(6), np.int64(51), np.int64(50), np.int64(47), np.int64(73), np.int64(85)] at time 13.
+2026-12-02 13:44:13,212 asyncbase.py iterate [line:73] INFO Receive new models from clients [93, 89, 75, 69] at time 13
+2026-12-02 13:44:13,214 asyncbase.py iterate [line:68] INFO Select clients [np.int64(60), np.int64(86), np.int64(29), np.int64(62), np.int64(22)] at time 14.
+2026-12-02 13:44:13,937 asyncbase.py iterate [line:73] INFO Receive new models from clients [47, 84] at time 14
+2026-12-02 13:44:13,937 asyncbase.py iterate [line:68] INFO Select clients [np.int64(34), np.int64(31)] at time 15.
+2026-12-02 13:44:14,237 asyncbase.py iterate [line:73] INFO Receive new models from clients [87, 94, 26, 77, 59, 42, 51, 50] at time 15
+2026-12-02 13:44:14,298 simple_logger.py log_once [line:14] INFO Current_time:15
+2026-12-02 13:44:17,566 simple_logger.py log_once [line:28] INFO test_accuracy                 0.8395
+2026-12-02 13:44:17,566 simple_logger.py log_once [line:28] INFO test_loss                     0.5754
+2026-12-02 13:44:17,566 simple_logger.py log_once [line:28] INFO val_accuracy                  0.8282
+2026-12-02 13:44:17,566 simple_logger.py log_once [line:28] INFO mean_val_accuracy             0.8282
+2026-12-02 13:44:17,566 simple_logger.py log_once [line:28] INFO std_val_accuracy              0.0514
+2026-12-02 13:44:17,567 simple_logger.py log_once [line:28] INFO val_loss                      0.5999
+2026-12-02 13:44:17,567 simple_logger.py log_once [line:28] INFO mean_val_loss                 0.5999
+2026-12-02 13:44:17,567 simple_logger.py log_once [line:28] INFO std_val_loss                  0.1047
+2026-12-02 13:44:17,567 run_comparison.py log_once [line:175] INFO Work budget: received=64/400, applied=64, aggregations=5
+2026-12-02 13:44:17,567 base.py sample_with_availability [line:493] INFO The selected clients [np.int64(62)] are not currently available.
+2026-12-02 13:44:17,567 asyncbase.py iterate [line:68] INFO Select clients [np.int64(10), np.int64(58), np.int64(82), np.int64(8), np.int64(18), np.int64(69), np.int64(64)] at time 16.
+2026-12-02 13:44:18,660 asyncbase.py iterate [line:73] INFO Receive new models from clients [29, 31, 85, 91, 23, 60] at time 16
+2026-12-02 13:44:18,661 base.py sample_with_availability [line:493] INFO The selected clients [np.int64(69), np.int64(8), np.int64(58)] are not currently available.
+2026-12-02 13:44:18,661 asyncbase.py iterate [line:68] INFO Select clients [np.int64(35), np.int64(95), np.int64(56), np.int64(93)] at time 17.
+2026-12-02 13:44:19,254 asyncbase.py iterate [line:73] INFO Receive new models from clients [82, 73, 22, 18, 62] at time 17
+2026-12-02 13:44:19,344 asyncbase.py iterate [line:68] INFO Select clients [np.int64(94), np.int64(30), np.int64(37), np.int64(81), np.int64(26), np.int64(42), np.int64(11), np.int64(39)] at time 18.
+2026-12-02 13:44:20,764 asyncbase.py iterate [line:73] INFO Receive new models from clients [6] at time 18
+2026-12-02 13:44:20,765 asyncbase.py iterate [line:68] INFO Select clients [np.int64(25)] at time 19.
+2026-12-02 13:44:20,951 asyncbase.py iterate [line:73] INFO Receive new models from clients [64, 10, 34, 86, 11, 58] at time 19
+2026-12-02 13:44:20,951 base.py sample_with_availability [line:493] INFO The selected clients [np.int64(35)] are not currently available.
+2026-12-02 13:44:20,951 asyncbase.py iterate [line:68] INFO Select clients [np.int64(2), np.int64(65), np.int64(78), np.int64(33), np.int64(20)] at time 20.
+2026-12-02 13:44:21,742 asyncbase.py iterate [line:73] INFO Receive new models from clients [8, 37] at time 20
+2026-12-02 13:44:21,743 asyncbase.py iterate [line:68] INFO Select clients [np.int64(54), np.int64(85), np.int64(27)] at time 21.
+2026-12-02 13:44:22,220 asyncbase.py iterate [line:73] INFO Receive new models from clients [2, 30, 56, 69, 39, 81, 33, 95, 65] at time 21
+2026-12-02 13:44:22,287 simple_logger.py log_once [line:14] INFO Current_time:21
+2026-12-02 13:44:25,540 simple_logger.py log_once [line:28] INFO test_accuracy                 0.9096
+2026-12-02 13:44:25,540 simple_logger.py log_once [line:28] INFO test_loss                     0.3277
+2026-12-02 13:44:25,540 simple_logger.py log_once [line:28] INFO val_accuracy                  0.8955
+2026-12-02 13:44:25,540 simple_logger.py log_once [line:28] INFO mean_val_accuracy             0.8955
+2026-12-02 13:44:25,540 simple_logger.py log_once [line:28] INFO std_val_accuracy              0.0409
+2026-12-02 13:44:25,540 simple_logger.py log_once [line:28] INFO val_loss                      0.3562
+2026-12-02 13:44:25,540 simple_logger.py log_once [line:28] INFO mean_val_loss                 0.3562
+2026-12-02 13:44:25,540 simple_logger.py log_once [line:28] INFO std_val_loss                  0.0990
+2026-12-02 13:44:25,540 run_comparison.py log_once [line:175] INFO Work budget: received=93/400, applied=93, aggregations=7
+2026-12-02 13:44:25,541 base.py sample_with_availability [line:493] INFO The selected clients [np.int64(26)] are not currently available.
+2026-12-02 13:44:25,541 asyncbase.py iterate [line:68] INFO Select clients [np.int64(90), np.int64(68), np.int64(71), np.int64(63), np.int64(87), np.int64(74), np.int64(5), np.int64(86)] at time 22.
+2026-12-02 13:44:26,775 asyncbase.py iterate [line:73] INFO Receive new models from clients [93, 27, 35, 26] at time 22
+2026-12-02 13:44:26,775 asyncbase.py iterate [line:68] INFO Select clients [np.int64(46), np.int64(89), np.int64(66), np.int64(67), np.int64(34)] at time 23.
+2026-12-02 13:44:27,565 asyncbase.py iterate [line:73] INFO Receive new models from clients [25, 94, 42] at time 23
+2026-12-02 13:44:27,565 base.py sample_with_availability [line:493] INFO The selected clients [np.int64(74), np.int64(87)] are not currently available.
+2026-12-02 13:44:27,565 asyncbase.py iterate [line:68] INFO Select clients [np.int64(58)] at time 24.
+2026-12-02 13:44:27,741 asyncbase.py iterate [line:73] INFO Receive new models from clients [85, 78, 20, 68] at time 24
+2026-12-02 13:44:27,788 simple_logger.py log_once [line:14] INFO Current_time:24
+2026-12-02 13:44:31,242 simple_logger.py log_once [line:28] INFO test_accuracy                 0.9271
+2026-12-02 13:44:31,242 simple_logger.py log_once [line:28] INFO test_loss                     0.2565
+2026-12-02 13:44:31,243 simple_logger.py log_once [line:28] INFO val_accuracy                  0.9147
+2026-12-02 13:44:31,243 simple_logger.py log_once [line:28] INFO mean_val_accuracy             0.9147
+2026-12-02 13:44:31,243 simple_logger.py log_once [line:28] INFO std_val_accuracy              0.0371
+2026-12-02 13:44:31,243 simple_logger.py log_once [line:28] INFO val_loss                      0.2879
+2026-12-02 13:44:31,243 simple_logger.py log_once [line:28] INFO mean_val_loss                 0.2879
+2026-12-02 13:44:31,243 simple_logger.py log_once [line:28] INFO std_val_loss                  0.1001
+2026-12-02 13:44:31,244 run_comparison.py log_once [line:175] INFO Work budget: received=104/400, applied=104, aggregations=8
+2026-12-02 13:44:31,244 asyncbase.py iterate [line:68] INFO Select clients [np.int64(41), np.int64(79), np.int64(97), np.int64(1), np.int64(59), np.int64(24)] at time 25.
+2026-12-02 13:44:32,243 asyncbase.py iterate [line:73] INFO Receive new models from clients [87, 63, 54, 74, 66, 46] at time 25
+2026-12-02 13:44:32,245 asyncbase.py iterate [line:68] INFO Select clients [np.int64(0), np.int64(60), np.int64(64), np.int64(4), np.int64(28), np.int64(70)] at time 26.
+2026-12-02 13:44:33,260 asyncbase.py iterate [line:73] INFO Receive new models from clients [5, 67, 71, 79] at time 26
+2026-12-02 13:44:33,314 asyncbase.py iterate [line:68] INFO Select clients [np.int64(44), np.int64(95), np.int64(68), np.int64(26)] at time 27.
+2026-12-02 13:44:33,936 asyncbase.py iterate [line:73] INFO Receive new models from clients [90, 86, 24, 58, 34] at time 27
+2026-12-02 13:44:33,936 asyncbase.py iterate [line:68] INFO Select clients [np.int64(69), np.int64(88), np.int64(84), np.int64(29), np.int64(39)] at time 28.
+2026-12-02 13:44:34,749 asyncbase.py iterate [line:73] INFO Receive new models from clients [60, 41, 89, 97] at time 28
+2026-12-02 13:44:34,751 asyncbase.py iterate [line:68] INFO Select clients [np.int64(40), np.int64(79), np.int64(23), np.int64(5)] at time 29.
+2026-12-02 13:44:35,375 asyncbase.py iterate [line:73] INFO Receive new models from clients [28, 1, 68, 64] at time 29
+2026-12-02 13:44:35,440 simple_logger.py log_once [line:14] INFO Current_time:29
+2026-12-02 13:44:38,868 simple_logger.py log_once [line:28] INFO test_accuracy                 0.9316
+2026-12-02 13:44:38,868 simple_logger.py log_once [line:28] INFO test_loss                     0.2299
+2026-12-02 13:44:38,869 simple_logger.py log_once [line:28] INFO val_accuracy                  0.9220
+2026-12-02 13:44:38,869 simple_logger.py log_once [line:28] INFO mean_val_accuracy             0.9220
+2026-12-02 13:44:38,869 simple_logger.py log_once [line:28] INFO std_val_accuracy              0.0387
+2026-12-02 13:44:38,869 simple_logger.py log_once [line:28] INFO val_loss                      0.2526
+2026-12-02 13:44:38,869 simple_logger.py log_once [line:28] INFO mean_val_loss                 0.2526
+2026-12-02 13:44:38,870 simple_logger.py log_once [line:28] INFO std_val_loss                  0.0993
+2026-12-02 13:44:38,870 run_comparison.py log_once [line:175] INFO Work budget: received=127/400, applied=127, aggregations=10
+2026-12-02 13:44:38,870 asyncbase.py iterate [line:68] INFO Select clients [np.int64(78), np.int64(54), np.int64(71), np.int64(6)] at time 30.
+2026-12-02 13:44:39,505 asyncbase.py iterate [line:73] INFO Receive new models from clients [4, 29, 79, 59] at time 30
+2026-12-02 13:44:39,506 asyncbase.py iterate [line:68] INFO Select clients [np.int64(93), np.int64(45), np.int64(18), np.int64(66)] at time 31.
+2026-12-02 13:44:40,155 asyncbase.py iterate [line:73] INFO Receive new models from clients [39, 70, 95, 26, 88, 0] at time 31
+2026-12-02 13:44:40,219 base.py sample_with_availability [line:493] INFO The selected clients [np.int64(71)] are not currently available.
+2026-12-02 13:44:40,219 asyncbase.py iterate [line:68] INFO Select clients [np.int64(96), np.int64(39), np.int64(36), np.int64(47), np.int64(25)] at time 32.
+2026-12-02 13:44:41,065 asyncbase.py iterate [line:73] INFO Receive new models from clients [40, 44, 18] at time 32
+2026-12-02 13:44:41,065 asyncbase.py iterate [line:68] INFO Select clients [np.int64(8), np.int64(21), np.int64(34), np.int64(12)] at time 33.
+2026-12-02 13:44:41,689 asyncbase.py iterate [line:73] INFO Receive new models from clients [96, 84, 5, 66, 23, 45, 47, 69] at time 33
+2026-12-02 13:44:41,759 simple_logger.py log_once [line:14] INFO Current_time:33
+2026-12-02 13:44:45,359 simple_logger.py log_once [line:28] INFO test_accuracy                 0.9470
+2026-12-02 13:44:45,359 simple_logger.py log_once [line:28] INFO test_loss                     0.1857
+2026-12-02 13:44:45,359 simple_logger.py log_once [line:28] INFO val_accuracy                  0.9387
+2026-12-02 13:44:45,359 simple_logger.py log_once [line:28] INFO mean_val_accuracy             0.9387
+2026-12-02 13:44:45,360 simple_logger.py log_once [line:28] INFO std_val_accuracy              0.0320
+2026-12-02 13:44:45,360 simple_logger.py log_once [line:28] INFO val_loss                      0.2060
+2026-12-02 13:44:45,360 simple_logger.py log_once [line:28] INFO mean_val_loss                 0.2060
+2026-12-02 13:44:45,360 simple_logger.py log_once [line:28] INFO std_val_loss                  0.0855
+2026-12-02 13:44:45,361 run_comparison.py log_once [line:175] INFO Work budget: received=148/400, applied=148, aggregations=12
+2026-12-02 13:44:45,362 base.py sample_with_availability [line:493] INFO The selected clients [np.int64(93)] are not currently available.
+2026-12-02 13:44:45,362 asyncbase.py iterate [line:68] INFO Select clients [np.int64(7), np.int64(40), np.int64(99), np.int64(47), np.int64(60), np.int64(85), np.int64(42)] at time 34.
+2026-12-02 13:44:46,522 asyncbase.py iterate [line:73] INFO Receive new models from clients [54, 71, 78] at time 34
+2026-12-02 13:44:46,523 asyncbase.py iterate [line:68] INFO Select clients [np.int64(59), np.int64(37), np.int64(18), np.int64(96)] at time 35.
+2026-12-02 13:44:47,204 asyncbase.py iterate [line:73] INFO Receive new models from clients [7, 6, 47, 39] at time 35
+2026-12-02 13:44:47,206 base.py sample_with_availability [line:493] INFO The selected clients [np.int64(40)] are not currently available.
+2026-12-02 13:44:47,206 asyncbase.py iterate [line:68] INFO Select clients [np.int64(0), np.int64(65), np.int64(20)] at time 36.
+2026-12-02 13:44:47,708 asyncbase.py iterate [line:73] INFO Receive new models from clients [93, 36, 96, 18, 60, 25] at time 36
+2026-12-02 13:44:47,765 simple_logger.py log_once [line:14] INFO Current_time:36
+2026-12-02 13:44:51,455 simple_logger.py log_once [line:28] INFO test_accuracy                 0.9466
+2026-12-02 13:44:51,455 simple_logger.py log_once [line:28] INFO test_loss                     0.1766
+2026-12-02 13:44:51,455 simple_logger.py log_once [line:28] INFO val_accuracy                  0.9413
+2026-12-02 13:44:51,456 simple_logger.py log_once [line:28] INFO mean_val_accuracy             0.9413
+2026-12-02 13:44:51,456 simple_logger.py log_once [line:28] INFO std_val_accuracy              0.0318
+2026-12-02 13:44:51,456 simple_logger.py log_once [line:28] INFO val_loss                      0.1990
+2026-12-02 13:44:51,456 simple_logger.py log_once [line:28] INFO mean_val_loss                 0.1990
+2026-12-02 13:44:51,456 simple_logger.py log_once [line:28] INFO std_val_loss                  0.0828
+2026-12-02 13:44:51,456 run_comparison.py log_once [line:175] INFO Work budget: received=161/400, applied=161, aggregations=13
+2026-12-02 13:44:51,457 base.py sample_with_availability [line:493] INFO The selected clients [np.int64(37)] are not currently available.
+2026-12-02 13:44:51,457 asyncbase.py iterate [line:68] INFO Select clients [np.int64(67), np.int64(81), np.int64(66), np.int64(41), np.int64(64), np.int64(69)] at time 37.
+2026-12-02 13:44:52,458 asyncbase.py iterate [line:73] INFO Receive new models from clients [34, 85, 40, 8, 37, 65] at time 37
+2026-12-02 13:44:52,459 asyncbase.py iterate [line:68] INFO Select clients [np.int64(51), np.int64(13), np.int64(17), np.int64(29), np.int64(31), np.int64(90), np.int64(58)] at time 38.
+2026-12-02 13:44:53,576 asyncbase.py iterate [line:73] INFO Receive new models from clients [21, 99, 12] at time 38
+2026-12-02 13:44:53,577 base.py sample_with_availability [line:493] INFO The selected clients [np.int64(67)] are not currently available.
+2026-12-02 13:44:53,577 asyncbase.py iterate [line:68] INFO Select clients [np.int64(55), np.int64(23)] at time 39.
+2026-12-02 13:44:53,937 asyncbase.py iterate [line:73] INFO Receive new models from clients [66, 31, 17, 42] at time 39
+2026-12-02 13:44:54,008 base.py sample_with_availability [line:493] INFO The selected clients [np.int64(0), np.int64(51), np.int64(13)] are not currently available.
+2026-12-02 13:44:54,008 asyncbase.py iterate [line:68] INFO Select clients [np.int64(80), np.int64(98)] at time 40.
+2026-12-02 13:44:54,364 asyncbase.py iterate [line:73] INFO Receive new models from clients [51, 29, 81, 67, 59, 20, 64, 41] at time 40
+2026-12-02 13:44:54,364 base.py sample_with_availability [line:493] INFO The selected clients [np.int64(80)] are not currently available.
+2026-12-02 13:44:54,364 asyncbase.py iterate [line:68] INFO Select clients [np.int64(10), np.int64(11), np.int64(61), np.int64(95), np.int64(49), np.int64(28), np.int64(9), np.int64(42), np.int64(52), np.int64(8)] at time 41.
+2026-12-02 13:44:56,118 asyncbase.py iterate [line:73] INFO Receive new models from clients [0, 55, 58] at time 41
+2026-12-02 13:44:56,176 simple_logger.py log_once [line:14] INFO Current_time:41
+2026-12-02 13:44:59,553 simple_logger.py log_once [line:28] INFO test_accuracy                 0.9504
+2026-12-02 13:44:59,553 simple_logger.py log_once [line:28] INFO test_loss                     0.1602
+2026-12-02 13:44:59,553 simple_logger.py log_once [line:28] INFO val_accuracy                  0.9448
+2026-12-02 13:44:59,553 simple_logger.py log_once [line:28] INFO mean_val_accuracy             0.9448
+2026-12-02 13:44:59,553 simple_logger.py log_once [line:28] INFO std_val_accuracy              0.0297
+2026-12-02 13:44:59,553 simple_logger.py log_once [line:28] INFO val_loss                      0.1825
+2026-12-02 13:44:59,553 simple_logger.py log_once [line:28] INFO mean_val_loss                 0.1825
+2026-12-02 13:44:59,553 simple_logger.py log_once [line:28] INFO std_val_loss                  0.0821
+2026-12-02 13:44:59,553 run_comparison.py log_once [line:175] INFO Work budget: received=185/400, applied=185, aggregations=15
+2026-12-02 13:44:59,554 base.py sample_with_availability [line:493] INFO The selected clients [np.int64(9)] are not currently available.
+2026-12-02 13:44:59,554 asyncbase.py iterate [line:68] INFO Select clients [np.int64(2), np.int64(73), np.int64(25)] at time 42.
+2026-12-02 13:45:00,075 asyncbase.py iterate [line:73] INFO Receive new models from clients [69, 11, 13] at time 42
+2026-12-02 13:45:00,075 asyncbase.py iterate [line:68] INFO Select clients [np.int64(64), np.int64(22), np.int64(17), np.int64(72)] at time 43.
+2026-12-02 13:45:00,732 asyncbase.py iterate [line:73] INFO Receive new models from clients [61, 2, 23, 52, 80, 90] at time 43
+2026-12-02 13:45:00,732 asyncbase.py iterate [line:68] INFO Select clients [np.int64(45), np.int64(53), np.int64(56), np.int64(77), np.int64(37), np.int64(78)] at time 44.
+2026-12-02 13:45:01,743 asyncbase.py iterate [line:73] INFO Receive new models from clients [98, 28, 10, 17] at time 44
+2026-12-02 13:45:01,809 base.py sample_with_availability [line:493] INFO The selected clients [np.int64(64)] are not currently available.
+2026-12-02 13:45:01,809 asyncbase.py iterate [line:68] INFO Select clients [np.int64(93), np.int64(82), np.int64(10)] at time 45.
+2026-12-02 13:45:02,322 asyncbase.py iterate [line:73] INFO Receive new models from clients [95, 8, 53, 9] at time 45
+2026-12-02 13:45:02,322 base.py sample_with_availability [line:493] INFO The selected clients [np.int64(25)] are not currently available.
+2026-12-02 13:45:02,323 asyncbase.py iterate [line:68] INFO Select clients [np.int64(51), np.int64(15), np.int64(38), np.int64(32)] at time 46.
+2026-12-02 13:45:03,018 asyncbase.py iterate [line:73] INFO Receive new models from clients [49, 37, 45, 72, 42, 73, 25, 22, 82, 64] at time 46
+2026-12-02 13:45:03,067 simple_logger.py log_once [line:14] INFO Current_time:46
+2026-12-02 13:45:06,696 simple_logger.py log_once [line:28] INFO test_accuracy                 0.9530
+2026-12-02 13:45:06,696 simple_logger.py log_once [line:28] INFO test_loss                     0.1457
+2026-12-02 13:45:06,696 simple_logger.py log_once [line:28] INFO val_accuracy                  0.9473
+2026-12-02 13:45:06,697 simple_logger.py log_once [line:28] INFO mean_val_accuracy             0.9473
+2026-12-02 13:45:06,697 simple_logger.py log_once [line:28] INFO std_val_accuracy              0.0273
+2026-12-02 13:45:06,697 simple_logger.py log_once [line:28] INFO val_loss                      0.1694
+2026-12-02 13:45:06,697 simple_logger.py log_once [line:28] INFO mean_val_loss                 0.1694
+2026-12-02 13:45:06,697 simple_logger.py log_once [line:28] INFO std_val_loss                  0.0796
+2026-12-02 13:45:06,698 run_comparison.py log_once [line:175] INFO Work budget: received=212/400, applied=212, aggregations=17
+2026-12-02 13:45:06,698 asyncbase.py iterate [line:68] INFO Select clients [np.int64(47), np.int64(74), np.int64(46), np.int64(76), np.int64(22), np.int64(11), np.int64(9), np.int64(25), np.int64(2), np.int64(0), np.int64(91)] at time 47.
+2026-12-02 13:45:08,409 asyncbase.py iterate [line:73] INFO Receive new models from clients [56, 11, 76, 32, 2, 77, 51, 47, 78, 10] at time 48
+2026-12-02 13:45:08,470 simple_logger.py log_once [line:14] INFO Current_time:48
+2026-12-02 13:45:12,081 simple_logger.py log_once [line:28] INFO test_accuracy                 0.9554
+2026-12-02 13:45:12,081 simple_logger.py log_once [line:28] INFO test_loss                     0.1402
+2026-12-02 13:45:12,083 simple_logger.py log_once [line:28] INFO val_accuracy                  0.9492
+2026-12-02 13:45:12,083 simple_logger.py log_once [line:28] INFO mean_val_accuracy             0.9492
+2026-12-02 13:45:12,083 simple_logger.py log_once [line:28] INFO std_val_accuracy              0.0273
+2026-12-02 13:45:12,083 simple_logger.py log_once [line:28] INFO val_loss                      0.1639
+2026-12-02 13:45:12,083 simple_logger.py log_once [line:28] INFO mean_val_loss                 0.1639
+2026-12-02 13:45:12,083 simple_logger.py log_once [line:28] INFO std_val_loss                  0.0778
+2026-12-02 13:45:12,083 run_comparison.py log_once [line:175] INFO Work budget: received=222/400, applied=222, aggregations=18
+2026-12-02 13:45:12,083 asyncbase.py iterate [line:68] INFO Select clients [np.int64(52), np.int64(77), np.int64(61), np.int64(37), np.int64(92), np.int64(58), np.int64(26), np.int64(4), np.int64(35), np.int64(42)] at time 49.
+2026-12-02 13:45:13,751 asyncbase.py iterate [line:73] INFO Receive new models from clients [46] at time 49
+2026-12-02 13:45:13,751 asyncbase.py iterate [line:68] INFO Select clients [np.int64(21)] at time 50.
+2026-12-02 13:45:13,918 asyncbase.py iterate [line:73] INFO Receive new models from clients [93, 74, 22, 38, 15] at time 50
+2026-12-02 13:45:13,918 asyncbase.py iterate [line:68] INFO Select clients [np.int64(57), np.int64(28), np.int64(40), np.int64(78), np.int64(20)] at time 51.
+2026-12-02 13:45:14,820 asyncbase.py iterate [line:73] INFO Receive new models from clients [37, 9, 25, 61, 52, 91] at time 51
+2026-12-02 13:45:14,873 base.py sample_with_availability [line:493] INFO The selected clients [np.int64(57)] are not currently available.
+2026-12-02 13:45:14,873 asyncbase.py iterate [line:68] INFO Select clients [np.int64(59), np.int64(64), np.int64(94), np.int64(95), np.int64(15)] at time 52.
+2026-12-02 13:45:15,699 asyncbase.py iterate [line:73] INFO Receive new models from clients [0, 92, 58] at time 52
+2026-12-02 13:45:15,700 base.py sample_with_availability [line:493] INFO The selected clients [np.int64(64)] are not currently available.
+2026-12-02 13:45:15,700 asyncbase.py iterate [line:68] INFO Select clients [np.int64(79), np.int64(60), np.int64(16)] at time 53.
+2026-12-02 13:45:16,210 asyncbase.py iterate [line:73] INFO Receive new models from clients [26, 4, 77] at time 53
+2026-12-02 13:45:16,211 asyncbase.py iterate [line:68] INFO Select clients [np.int64(46), np.int64(51), np.int64(83), np.int64(97)] at time 54.
+2026-12-02 13:45:16,887 asyncbase.py iterate [line:73] INFO Receive new models from clients [35, 28, 40, 79, 42] at time 54
+2026-12-02 13:45:16,951 simple_logger.py log_once [line:14] INFO Current_time:54
+2026-12-02 13:45:20,240 simple_logger.py log_once [line:28] INFO test_accuracy                 0.9612
+2026-12-02 13:45:20,240 simple_logger.py log_once [line:28] INFO test_loss                     0.1253
+2026-12-02 13:45:20,241 simple_logger.py log_once [line:28] INFO val_accuracy                  0.9568
+2026-12-02 13:45:20,241 simple_logger.py log_once [line:28] INFO mean_val_accuracy             0.9568
+2026-12-02 13:45:20,241 simple_logger.py log_once [line:28] INFO std_val_accuracy              0.0259
+2026-12-02 13:45:20,241 simple_logger.py log_once [line:28] INFO val_loss                      0.1482
+2026-12-02 13:45:20,241 simple_logger.py log_once [line:28] INFO mean_val_loss                 0.1482
+2026-12-02 13:45:20,241 simple_logger.py log_once [line:28] INFO std_val_loss                  0.0738
+2026-12-02 13:45:20,241 run_comparison.py log_once [line:175] INFO Work budget: received=245/400, applied=245, aggregations=20
+2026-12-02 13:45:20,242 base.py sample_with_availability [line:493] INFO The selected clients [np.int64(94)] are not currently available.
+2026-12-02 13:45:20,242 asyncbase.py iterate [line:68] INFO Select clients [np.int64(70), np.int64(26), np.int64(30), np.int64(42)] at time 55.
+2026-12-02 13:45:20,890 asyncbase.py iterate [line:73] INFO Receive new models from clients [20, 16, 21, 78, 60, 57, 64] at time 55
+2026-12-02 13:45:20,891 asyncbase.py iterate [line:68] INFO Select clients [np.int64(68), np.int64(74), np.int64(14), np.int64(73), np.int64(88), np.int64(12), np.int64(39), np.int64(96)] at time 56.
+2026-12-02 13:45:22,323 asyncbase.py iterate [line:73] INFO Receive new models from clients [95, 15, 83, 51, 46] at time 56
+2026-12-02 13:45:22,377 base.py sample_with_availability [line:493] INFO The selected clients [np.int64(88)] are not currently available.
+2026-12-02 13:45:22,377 asyncbase.py iterate [line:68] INFO Select clients [np.int64(69), np.int64(6), np.int64(78), np.int64(21)] at time 57.
+2026-12-02 13:45:23,043 asyncbase.py iterate [line:73] INFO Receive new models from clients [97, 94, 59, 96] at time 57
+2026-12-02 13:45:23,044 asyncbase.py iterate [line:68] INFO Select clients [np.int64(31), np.int64(41), np.int64(61), np.int64(85), np.int64(51)] at time 58.
+2026-12-02 13:45:23,908 asyncbase.py iterate [line:73] INFO Receive new models from clients [14, 68, 30] at time 58
+2026-12-02 13:45:23,908 base.py sample_with_availability [line:493] INFO The selected clients [np.int64(51)] are not currently available.
+2026-12-02 13:45:23,908 asyncbase.py iterate [line:68] INFO Select clients [np.int64(1), np.int64(77)] at time 59.
+2026-12-02 13:45:24,210 asyncbase.py iterate [line:73] INFO Receive new models from clients [26, 39, 88, 31, 74] at time 59
+2026-12-02 13:45:24,271 simple_logger.py log_once [line:14] INFO Current_time:59
+2026-12-02 13:45:27,882 simple_logger.py log_once [line:28] INFO test_accuracy                 0.9619
+2026-12-02 13:45:27,882 simple_logger.py log_once [line:28] INFO test_loss                     0.1233
+2026-12-02 13:45:27,882 simple_logger.py log_once [line:28] INFO val_accuracy                  0.9583
+2026-12-02 13:45:27,882 simple_logger.py log_once [line:28] INFO mean_val_accuracy             0.9583
+2026-12-02 13:45:27,882 simple_logger.py log_once [line:28] INFO std_val_accuracy              0.0235
+2026-12-02 13:45:27,882 simple_logger.py log_once [line:28] INFO val_loss                      0.1412
+2026-12-02 13:45:27,883 simple_logger.py log_once [line:28] INFO mean_val_loss                 0.1412
+2026-12-02 13:45:27,883 simple_logger.py log_once [line:28] INFO std_val_loss                  0.0682
+2026-12-02 13:45:27,883 run_comparison.py log_once [line:175] INFO Work budget: received=269/400, applied=269, aggregations=22
+2026-12-02 13:45:27,883 base.py sample_with_availability [line:493] INFO The selected clients [np.int64(51)] are not currently available.
+2026-12-02 13:45:27,883 asyncbase.py iterate [line:68] INFO Select clients [np.int64(94), np.int64(20), np.int64(74), np.int64(88), np.int64(48)] at time 60.
+2026-12-02 13:45:28,715 asyncbase.py iterate [line:73] INFO Receive new models from clients [73, 51, 70, 42, 61] at time 60
+2026-12-02 13:45:28,715 base.py sample_with_availability [line:493] INFO The selected clients [np.int64(6)] are not currently available.
+2026-12-02 13:45:28,715 asyncbase.py iterate [line:68] INFO Select clients [np.int64(53), np.int64(16), np.int64(34), np.int64(80), np.int64(39)] at time 61.
+2026-12-02 13:45:29,483 asyncbase.py iterate [line:73] INFO Receive new models from clients [12, 41, 85, 78] at time 61
+2026-12-02 13:45:29,484 asyncbase.py iterate [line:68] INFO Select clients [np.int64(17), np.int64(90), np.int64(2), np.int64(33), np.int64(7)] at time 62.
+2026-12-02 13:45:30,270 asyncbase.py iterate [line:73] INFO Receive new models from clients [6, 21, 53, 69] at time 62
+2026-12-02 13:45:30,334 simple_logger.py log_once [line:14] INFO Current_time:62
+2026-12-02 13:45:33,924 simple_logger.py log_once [line:28] INFO test_accuracy                 0.9632
+2026-12-02 13:45:33,924 simple_logger.py log_once [line:28] INFO test_loss                     0.1163
+2026-12-02 13:45:33,924 simple_logger.py log_once [line:28] INFO val_accuracy                  0.9602
+2026-12-02 13:45:33,924 simple_logger.py log_once [line:28] INFO mean_val_accuracy             0.9602
+2026-12-02 13:45:33,924 simple_logger.py log_once [line:28] INFO std_val_accuracy              0.0225
+2026-12-02 13:45:33,924 simple_logger.py log_once [line:28] INFO val_loss                      0.1343
+2026-12-02 13:45:33,925 simple_logger.py log_once [line:28] INFO mean_val_loss                 0.1343
+2026-12-02 13:45:33,925 simple_logger.py log_once [line:28] INFO std_val_loss                  0.0663
+2026-12-02 13:45:33,925 run_comparison.py log_once [line:175] INFO Work budget: received=282/400, applied=282, aggregations=23
+2026-12-02 13:45:33,925 base.py sample_with_availability [line:493] INFO The selected clients [np.int64(7)] are not currently available.
+2026-12-02 13:45:33,925 asyncbase.py iterate [line:68] INFO Select clients [np.int64(5), np.int64(54), np.int64(13)] at time 63.
+2026-12-02 13:45:34,419 asyncbase.py iterate [line:73] INFO Receive new models from clients [7, 33, 17, 48, 88, 1, 16, 77, 2, 74] at time 63
+2026-12-02 13:45:34,481 base.py sample_with_availability [line:493] INFO The selected clients [np.int64(80)] are not currently available.
+2026-12-02 13:45:34,481 asyncbase.py iterate [line:68] INFO Select clients [np.int64(11), np.int64(47), np.int64(92), np.int64(74), np.int64(37), np.int64(41), np.int64(65), np.int64(76), np.int64(83), np.int64(4)] at time 64.
+2026-12-02 13:45:36,079 asyncbase.py iterate [line:73] INFO Receive new models from clients [39, 20, 80] at time 64
+2026-12-02 13:45:36,080 base.py sample_with_availability [line:493] INFO The selected clients [np.int64(4)] are not currently available.
+2026-12-02 13:45:36,080 asyncbase.py iterate [line:68] INFO Select clients [np.int64(44), np.int64(66), np.int64(18)] at time 65.
+2026-12-02 13:45:36,544 asyncbase.py iterate [line:73] INFO Receive new models from clients [47, 11, 76, 94, 65, 34] at time 65
+2026-12-02 13:45:36,544 base.py sample_with_availability [line:493] INFO The selected clients [np.int64(37)] are not currently available.
+2026-12-02 13:45:36,544 asyncbase.py iterate [line:68] INFO Select clients [np.int64(30), np.int64(98), np.int64(22), np.int64(77), np.int64(67), np.int64(48)] at time 66.
+2026-12-02 13:45:37,455 asyncbase.py iterate [line:73] INFO Receive new models from clients [18, 37, 83] at time 66
+2026-12-02 13:45:37,514 simple_logger.py log_once [line:14] INFO Current_time:66
+2026-12-02 13:45:41,136 simple_logger.py log_once [line:28] INFO test_accuracy                 0.9677
+2026-12-02 13:45:41,136 simple_logger.py log_once [line:28] INFO test_loss                     0.1005
+2026-12-02 13:45:41,136 simple_logger.py log_once [line:28] INFO val_accuracy                  0.9618
+2026-12-02 13:45:41,136 simple_logger.py log_once [line:28] INFO mean_val_accuracy             0.9618
+2026-12-02 13:45:41,136 simple_logger.py log_once [line:28] INFO std_val_accuracy              0.0226
+2026-12-02 13:45:41,136 simple_logger.py log_once [line:28] INFO val_loss                      0.1237
+2026-12-02 13:45:41,137 simple_logger.py log_once [line:28] INFO mean_val_loss                 0.1237
+2026-12-02 13:45:41,137 simple_logger.py log_once [line:28] INFO std_val_loss                  0.0662
+2026-12-02 13:45:41,137 run_comparison.py log_once [line:175] INFO Work budget: received=304/400, applied=304, aggregations=25
+2026-12-02 13:45:41,137 asyncbase.py iterate [line:68] INFO Select clients [np.int64(57), np.int64(33), np.int64(78), np.int64(1)] at time 67.
+2026-12-02 13:45:41,811 asyncbase.py iterate [line:73] INFO Receive new models from clients [90, 5, 92, 54, 41, 66, 74, 13] at time 67
+2026-12-02 13:45:41,811 base.py sample_with_availability [line:493] INFO The selected clients [np.int64(1)] are not currently available.
+2026-12-02 13:45:41,811 asyncbase.py iterate [line:68] INFO Select clients [np.int64(6), np.int64(50), np.int64(89), np.int64(72), np.int64(94), np.int64(93), np.int64(63)] at time 68.
+2026-12-02 13:45:42,972 asyncbase.py iterate [line:73] INFO Receive new models from clients [33, 4] at time 68
+2026-12-02 13:45:43,022 asyncbase.py iterate [line:68] INFO Select clients [np.int64(80), np.int64(38), np.int64(14)] at time 69.
+2026-12-02 13:45:43,486 asyncbase.py iterate [line:73] INFO Receive new models from clients [30, 22, 67, 48] at time 69
+2026-12-02 13:45:43,486 base.py sample_with_availability [line:493] INFO The selected clients [np.int64(78)] are not currently available.
+2026-12-02 13:45:43,486 asyncbase.py iterate [line:68] INFO Select clients [np.int64(39), np.int64(26), np.int64(62)] at time 70.
+2026-12-02 13:45:43,967 asyncbase.py iterate [line:73] INFO Receive new models from clients [44, 77, 98, 50] at time 70
+2026-12-02 13:45:43,968 asyncbase.py iterate [line:68] INFO Select clients [np.int64(13), np.int64(71), np.int64(75), np.int64(8), np.int64(47)] at time 71.
+2026-12-02 13:45:44,705 asyncbase.py iterate [line:73] INFO Receive new models from clients [14, 57, 63, 78, 1, 72] at time 71
+2026-12-02 13:45:44,759 simple_logger.py log_once [line:14] INFO Current_time:71
+2026-12-02 13:45:48,111 simple_logger.py log_once [line:28] INFO test_accuracy                 0.9692
+2026-12-02 13:45:48,111 simple_logger.py log_once [line:28] INFO test_loss                     0.0967
+2026-12-02 13:45:48,111 simple_logger.py log_once [line:28] INFO val_accuracy                  0.9630
+2026-12-02 13:45:48,111 simple_logger.py log_once [line:28] INFO mean_val_accuracy             0.9630
+2026-12-02 13:45:48,111 simple_logger.py log_once [line:28] INFO std_val_accuracy              0.0243
+2026-12-02 13:45:48,111 simple_logger.py log_once [line:28] INFO val_loss                      0.1180
+2026-12-02 13:45:48,112 simple_logger.py log_once [line:28] INFO mean_val_loss                 0.1180
+2026-12-02 13:45:48,112 simple_logger.py log_once [line:28] INFO std_val_loss                  0.0638
+2026-12-02 13:45:48,112 run_comparison.py log_once [line:175] INFO Work budget: received=328/400, applied=328, aggregations=27
+2026-12-02 13:45:48,112 base.py sample_with_availability [line:493] INFO The selected clients [np.int64(62)] are not currently available.
+2026-12-02 13:45:48,112 asyncbase.py iterate [line:68] INFO Select clients [np.int64(0), np.int64(5), np.int64(69), np.int64(42), np.int64(70)] at time 72.
+2026-12-02 13:45:48,819 asyncbase.py iterate [line:73] INFO Receive new models from clients [80, 47] at time 72
+2026-12-02 13:45:48,819 base.py sample_with_availability [line:493] INFO The selected clients [np.int64(69)] are not currently available.
+2026-12-02 13:45:48,820 asyncbase.py iterate [line:68] INFO Select clients [np.int64(88), np.int64(82)] at time 73.
+2026-12-02 13:45:49,112 asyncbase.py iterate [line:73] INFO Receive new models from clients [89, 6, 94, 93, 38, 39, 62] at time 73
+2026-12-02 13:45:49,112 base.py sample_with_availability [line:493] INFO The selected clients [np.int64(71), np.int64(26)] are not currently available.
+2026-12-02 13:45:49,112 asyncbase.py iterate [line:68] INFO Select clients [np.int64(33), np.int64(3), np.int64(10), np.int64(53), np.int64(91), np.int64(24)] at time 74.
+2026-12-02 13:45:49,998 asyncbase.py iterate [line:73] INFO Receive new models from clients [75, 26, 82] at time 74
+2026-12-02 13:45:50,072 simple_logger.py log_once [line:14] INFO Current_time:74
+2026-12-02 13:45:53,156 simple_logger.py log_once [line:28] INFO test_accuracy                 0.9696
+2026-12-02 13:45:53,156 simple_logger.py log_once [line:28] INFO test_loss                     0.0964
+2026-12-02 13:45:53,156 simple_logger.py log_once [line:28] INFO val_accuracy                  0.9643
+2026-12-02 13:45:53,156 simple_logger.py log_once [line:28] INFO mean_val_accuracy             0.9643
+2026-12-02 13:45:53,157 simple_logger.py log_once [line:28] INFO std_val_accuracy              0.0233
+2026-12-02 13:45:53,157 simple_logger.py log_once [line:28] INFO val_loss                      0.1173
+2026-12-02 13:45:53,157 simple_logger.py log_once [line:28] INFO mean_val_loss                 0.1173
+2026-12-02 13:45:53,157 simple_logger.py log_once [line:28] INFO std_val_loss                  0.0636
+2026-12-02 13:45:53,157 run_comparison.py log_once [line:175] INFO Work budget: received=340/400, applied=340, aggregations=28
+2026-12-02 13:45:53,157 base.py sample_with_availability [line:493] INFO The selected clients [np.int64(91)] are not currently available.
+2026-12-02 13:45:53,158 asyncbase.py iterate [line:68] INFO Select clients [np.int64(2), np.int64(68), np.int64(40), np.int64(92)] at time 75.
+2026-12-02 13:45:53,723 asyncbase.py iterate [line:73] INFO Receive new models from clients [33, 71, 13, 8, 53] at time 75
+2026-12-02 13:45:53,723 asyncbase.py iterate [line:68] INFO Select clients [np.int64(59), np.int64(23), np.int64(25), np.int64(80), np.int64(66), np.int64(7)] at time 76.
+2026-12-02 13:45:54,576 asyncbase.py iterate [line:73] INFO Receive new models from clients [24, 88, 5, 2] at time 76
+2026-12-02 13:45:54,576 base.py sample_with_availability [line:493] INFO The selected clients [np.int64(25)] are not currently available.
+2026-12-02 13:45:54,576 asyncbase.py iterate [line:68] INFO Select clients [np.int64(30), np.int64(19), np.int64(48)] at time 77.
+2026-12-02 13:45:55,031 asyncbase.py iterate [line:73] INFO Receive new models from clients [3, 42, 10, 69, 70, 7, 68, 0] at time 77
+2026-12-02 13:45:55,092 base.py sample_with_availability [line:493] INFO The selected clients [np.int64(59)] are not currently available.
+2026-12-02 13:45:55,092 asyncbase.py iterate [line:68] INFO Select clients [np.int64(85), np.int64(45), np.int64(34), np.int64(74), np.int64(29), np.int64(13), np.int64(70), np.int64(16)] at time 78.
+2026-12-02 13:45:56,294 asyncbase.py iterate [line:73] INFO Receive new models from clients [19, 40, 92, 91, 66] at time 78
+2026-12-02 13:45:56,294 asyncbase.py iterate [line:68] INFO Select clients [np.int64(14), np.int64(1), np.int64(6), np.int64(41), np.int64(9), np.int64(78)] at time 79.
+2026-12-02 13:45:57,204 asyncbase.py iterate [line:73] INFO Receive new models from clients [80] at time 79
+2026-12-02 13:45:57,204 asyncbase.py iterate [line:68] INFO Select clients [np.int64(49)] at time 80.
+2026-12-02 13:45:57,354 asyncbase.py iterate [line:73] INFO Receive new models from clients [23, 48, 45, 16, 30, 25, 29] at time 80
+2026-12-02 13:45:57,414 simple_logger.py log_once [line:14] INFO Current_time:80
+2026-12-02 13:46:00,428 simple_logger.py log_once [line:28] INFO test_accuracy                 0.9717
+2026-12-02 13:46:00,428 simple_logger.py log_once [line:28] INFO test_loss                     0.0898
+2026-12-02 13:46:00,429 simple_logger.py log_once [line:28] INFO val_accuracy                  0.9682
+2026-12-02 13:46:00,429 simple_logger.py log_once [line:28] INFO mean_val_accuracy             0.9682
+2026-12-02 13:46:00,429 simple_logger.py log_once [line:28] INFO std_val_accuracy              0.0224
+2026-12-02 13:46:00,429 simple_logger.py log_once [line:28] INFO val_loss                      0.1080
+2026-12-02 13:46:00,429 simple_logger.py log_once [line:28] INFO mean_val_loss                 0.1080
+2026-12-02 13:46:00,429 simple_logger.py log_once [line:28] INFO std_val_loss                  0.0624
+2026-12-02 13:46:00,429 run_comparison.py log_once [line:175] INFO Work budget: received=370/400, applied=370, aggregations=30
+2026-12-02 13:46:00,430 asyncbase.py iterate [line:68] INFO Select clients [np.int64(39), np.int64(71), np.int64(28), np.int64(31), np.int64(35), np.int64(79), np.int64(68)] at time 81.
+2026-12-02 13:46:01,400 asyncbase.py iterate [line:73] INFO Receive new models from clients [85, 14, 59, 74] at time 81
+2026-12-02 13:46:01,400 asyncbase.py iterate [line:68] INFO Select clients [np.int64(87), np.int64(43), np.int64(65), np.int64(81)] at time 82.
+2026-12-02 13:46:01,916 asyncbase.py iterate [line:73] INFO Receive new models from clients [13, 41, 79, 31, 34] at time 82
+2026-12-02 13:46:01,916 asyncbase.py iterate [line:68] INFO Select clients [np.int64(38), np.int64(26), np.int64(75), np.int64(86), np.int64(15)] at time 83.
+2026-12-02 13:46:02,623 asyncbase.py iterate [line:73] INFO Receive new models from clients [68, 1, 9, 78, 70, 65] at time 83
+2026-12-02 13:46:02,666 simple_logger.py log_once [line:14] INFO Current_time:83
+2026-12-02 13:46:05,335 simple_logger.py log_once [line:28] INFO test_accuracy                 0.9725
+2026-12-02 13:46:05,336 simple_logger.py log_once [line:28] INFO test_loss                     0.0884
+2026-12-02 13:46:05,336 simple_logger.py log_once [line:28] INFO val_accuracy                  0.9678
+2026-12-02 13:46:05,336 simple_logger.py log_once [line:28] INFO mean_val_accuracy             0.9678
+2026-12-02 13:46:05,336 simple_logger.py log_once [line:28] INFO std_val_accuracy              0.0218
+2026-12-02 13:46:05,336 simple_logger.py log_once [line:28] INFO val_loss                      0.1069
+2026-12-02 13:46:05,336 simple_logger.py log_once [line:28] INFO mean_val_loss                 0.1069
+2026-12-02 13:46:05,336 simple_logger.py log_once [line:28] INFO std_val_loss                  0.0629
+2026-12-02 13:46:05,336 run_comparison.py log_once [line:175] INFO Work budget: received=385/400, applied=385, aggregations=31
+2026-12-02 13:46:05,336 asyncbase.py iterate [line:68] INFO Select clients [np.int64(99)] at time 84.
+2026-12-02 13:46:05,470 asyncbase.py iterate [line:73] INFO Receive new models from clients [28, 39, 6, 43] at time 84
+2026-12-02 13:46:05,470 asyncbase.py iterate [line:73] INFO Receive new models from clients [71, 49, 87, 81] at time 85
+2026-12-02 13:46:05,470 asyncbase.py iterate [line:73] INFO Receive new models from clients [35, 75] at time 86
+2026-12-02 13:46:05,515 asyncbase.py iterate [line:73] INFO Receive new models from clients [26, 38, 15] at time 87
+2026-12-02 13:46:05,516 asyncbase.py iterate [line:73] INFO Receive new models from clients [86, 99] at time 88
+2026-12-02 13:46:05,516 simple_logger.py log_once [line:14] INFO Current_time:88
+2026-12-02 13:46:08,610 simple_logger.py log_once [line:28] INFO test_accuracy                 0.9716
+2026-12-02 13:46:08,610 simple_logger.py log_once [line:28] INFO test_loss                     0.0895
+2026-12-02 13:46:08,612 simple_logger.py log_once [line:28] INFO val_accuracy                  0.9682
+2026-12-02 13:46:08,612 simple_logger.py log_once [line:28] INFO mean_val_accuracy             0.9682
+2026-12-02 13:46:08,612 simple_logger.py log_once [line:28] INFO std_val_accuracy              0.0202
+2026-12-02 13:46:08,613 simple_logger.py log_once [line:28] INFO val_loss                      0.1070
+2026-12-02 13:46:08,613 simple_logger.py log_once [line:28] INFO mean_val_loss                 0.1070
+2026-12-02 13:46:08,613 simple_logger.py log_once [line:28] INFO std_val_loss                  0.0623
+2026-12-02 13:46:08,613 run_comparison.py log_once [line:175] INFO Work budget: received=400/400, applied=395, aggregations=32
