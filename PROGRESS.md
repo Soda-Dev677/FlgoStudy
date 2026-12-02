@@ -1,23 +1,195 @@
-# Tiến độ TV1, tiêu chí đánh giá và quản lý dữ liệu
+# FLGo Study — Tiến độ TV1
 
-Cập nhật: **02/12/2026**, múi giờ Asia/Bangkok. Người phụ trách TV1: **Duy**.
+Khảo sát framework FLGo, thiết lập môi trường và chạy thực nghiệm Federated Learning. Người phụ trách: **Duy**. Cập nhật **02/12/2026**, múi giờ Asia/Bangkok.
 
-Tài liệu này ghi trạng thái đã có bằng chứng trong workspace. Cập nhật lại sau mỗi công việc hoàn tất; không đổi trạng thái thành “đã làm” chỉ vì có source hoặc kế hoạch.
+Đã chạy FedAvg, FedAsync và FedBuff trên MNIST, lưu kết quả và cập nhật [slide báo cáo](evidence/slides/FLGo_TV1_DayDu.pptx). LargeST và thực nghiệm Byzantine chưa triển khai. Benchmark theo tiêu chí của Bảo mới có phép đo bước đầu cho K1, K2, K4, K8.
 
-## 1. Đang làm tới đâu?
+## Môi trường đã sử dụng
 
-**Đã setup và chạy FedAvg/MNIST; đang ở bước đầu benchmark FLGo theo tiêu chí của Bảo. Đã chạy thêm FedAsync/FedBuff theo cùng ngân sách huấn luyện; chưa tích hợp LargeST hoặc Byzantine extension.**
+- Python 3.11.9, môi trường riêng `.venv`.
+- PyTorch 2.12.0+cu126, torchvision 0.27.0+cu126.
+- FLGo v0.4.3, import từ mã nguồn local.
+- GPU NVIDIA RTX 3050 Laptop, VRAM 6 GB.
 
-| Giai đoạn | Trạng thái và bằng chứng |
+## Cấu trúc phần thực nghiệm
+
+```text
+FLGo/
+├── flgo/                         # Mã nguồn framework gốc
+├── configs/                      # Cấu hình baseline và bộ so sánh
+├── run_baseline.py               # Chạy thử FedAvg, xuất biểu đồ
+├── run_benchmark.py              # FedAvg có độ trễ, đo thời gian tới mục tiêu
+├── run_comparison.py             # Chạy FedAvg / FedAsync / FedBuff
+├── summarize_comparison.py       # Kiểm tra kết quả, xuất bảng và ảnh so sánh
+├── tasks/
+│   ├── mnist_iid_10clients/       # Baseline nhỏ
+│   └── mnist_iid_100clients_readme/
+│       ├── analysis/             # Summary và trace benchmark FedAvg ban đầu
+│       └── comparison/           # Kết quả ba thuật toán, trace và log
+├── evidence/
+│   ├── images/                   # Ảnh nguồn và biểu đồ kết quả
+│   ├── references/               # Workbook tiêu chí của Bảo
+│   └── slides/                   # Chỉ giữ bản PowerPoint mới nhất
+└── PROGRESS.md                   # Trạng thái công việc và cách chạy lại
+```
+
+## Đang ở đâu?
+
+| Hạng mục | Trạng thái |
 |---|---|
-| Thiết lập môi trường | Đã chạy source local với Python 3.11.9, PyTorch 2.12.0+cu126, torchvision 0.27.0+cu126, FLGo v0.4.3 và RTX 3050 Laptop 6 GB |
-| Khảo sát framework | Đã tổng hợp module, luồng FedAvg, code liên quan và điểm mở rộng vào slide; chưa kiểm thử toàn bộ repo |
-| Baseline FedAvg | Đã chạy MNIST IID với 10 client/5 vòng và 100 client/20 vòng |
-| Benchmark theo tiêu chí Bảo | Đã có phép đo bước đầu cho K1 (thời gian tới 90%), K2 (staleness), K4 (so sánh sync/async/buffered); chưa hoàn tất K1–K10 |
-| So sánh sync/async/buffered | Đã chạy FedAvg/FedAsync/FedBuff, mỗi thuật toán 400 lượt client; đã kiểm tra trace và xuất bảng so sánh một seed |
-| LargeST | Chưa có loader, model/task/config tích hợp hoặc kết quả thực nghiệm; chưa tải dữ liệu LargeST vào workspace này |
-| Byzantine | Mới khảo sát điểm tích hợp. Source có ví dụ backdoor nhưng chưa kiểm chứng kịch bản tấn công/phòng vệ của đề tài |
-| Báo cáo | Có slide đầy đủ; Technical Report và kiểm tra tái lập độc lập chưa hoàn tất |
+| Môi trường FLGo và GPU | Đã chạy được |
+| Kiến trúc và execution flow | Đã khảo sát, đưa vào slide |
+| FedAvg baseline 10 / 100 client | Đã chạy |
+| FedAvg / FedAsync / FedBuff | Đã chạy 400 lượt client mỗi thuật toán |
+| Tiêu chí Bảo | Có phép đo bước đầu K1, K2, K4, K8 |
+| LargeST | Chưa tải, chưa tích hợp |
+| Byzantine | Mới khảo sát điểm tích hợp |
+| Technical Report / tái lập độc lập | Chưa hoàn tất |
+
+**Mở nhanh:**
+
+- [Slide chính — 31 trang, 9 mục](evidence/slides/FLGo_TV1_DayDu.pptx)
+- [Bảng kết quả CSV](tasks/mnist_iid_100clients_readme/comparison/comparison.csv)
+- [Ảnh so sánh](evidence/images/mnist_async_comparison/)
+- [Workbook tiêu chí của Bảo](evidence/references/bao_evaluation_criteria.xlsx)
+
+**Git:** đã commit `5ad82155`, chưa push trong phiên làm việc. Bản chỉnh trình bày tài liệu này chưa commit.
+
+## Kết quả mới nhất
+
+Điều kiện chung: **MNIST IID, 100 client, seed 0, 400 lượt huấn luyện/thuật toán**, cùng profile độ trễ. Mỗi lượt 1 epoch, tổng 3.600 bước tối ưu, tối đa 20 lượt đang xử lý.
+
+### Chất lượng cuối
+
+| Thuật toán | Test accuracy | Test loss |
+|---|---:|---:|
+| FedAvg | 97,15% | 0,0925 |
+| FedAsync | 96,20% | 0,1170 |
+| FedBuff | 97,03% | 0,0944 |
+
+### Thời gian — K1
+
+| Thuật toán | Tổng giây thực | Tổng đơn vị mô phỏng | Đạt 90%: mô phỏng / giây thực |
+|---|---:|---:|---:|
+| FedAvg | 143,89 | 120 | 30 / 37,98 |
+| FedAsync | 136,47 | 85 | 25 / 41,60 |
+| FedBuff | 95,36 | 88 | 22 / 37,03 |
+
+Thời gian mô phỏng **chưa quy đổi sang giây**. Mốc 90% là lần đầu quan sát trong record, phụ thuộc lịch đánh giá.
+
+### Staleness và buffer — K2
+
+| Thuật toán | Median / p95 | Đã áp dụng | Còn trong buffer |
+|---|---:|---:|---:|
+| FedAvg | 0 / 0 | 400 | 0 |
+| FedAsync | 3 / 5 | 400 | 0 |
+| FedBuff | 1 / 2 | 396 | 4 |
+
+Staleness tính bằng **chênh lệch phiên bản mô hình**, trên cập nhật đã áp dụng. FedBuff giữ nguyên 4 cập nhật dư theo cơ chế gốc.
+
+**Giới hạn:** một seed, một profile độ trễ tổng hợp, tham số mặc định, chưa tuning. Chưa thể kết luận ưu thế chung của thuật toán hoặc đã xong K1–K10.
+
+### Cấu hình chi tiết, cách đo và bằng chứng
+
+Mỗi thuật toán dùng cùng task MNIST IID 100 client, CNN, seed 0, batch 64, LR 0,1, 1 epoch/lượt và cùng profile độ trễ cố định 1–5 đơn vị/client. Ngân sách **400 lượt client huấn luyện**, tương đương **3.600 bước tối ưu**, tối đa **20 lượt đang xử lý**. Đã xác nhận task, profile và mã harness có cùng SHA-256 giữa ba lượt.
+
+Đã kiểm tra 400 lượt dispatch/train/receive cho mỗi thuật toán, không còn công việc đang xử lý. Số lần tổng hợp khác nhau theo cơ chế gốc. FedAsync dùng α=0,6, μ=0,005 và trọng số `poly`; FedBuff dùng `buffer_ratio=0,1` (ngưỡng 10 cập nhật), η=1,0. Không sửa thuật toán gốc, không ép xả buffer cuối. Staleness là chênh lệch phiên bản server lúc gửi/lúc áp dụng, không phải giây, và chỉ thống kê phần đã áp dụng.
+
+Đánh giá tại trạng thái mô hình đầu tiên sau mỗi mốc 20 cập nhật nhận được và trạng thái cuối. Vì vậy thời điểm đạt 90% là **lần đầu quan sát trong record**, chưa phải thời điểm hội tụ chính xác. Thời gian thực đo vòng chạy, gồm đánh giá nhưng không gồm khởi tạo hoặc xuất ảnh. PyTorch bật deterministic; đây là bộ chạy mới, không thay thời gian bằng 87,47 giây của benchmark FedAvg cũ.
+
+Đây là kết quả một seed/profile với tham số native mặc định, chưa tuning. FedAsync dùng mục tiêu local có proximal term, FedBuff dùng delta và luật tổng hợp native; không quy mọi khác biệt cho cơ chế lập lịch. Không suy ra hiệu năng triển khai thật từ thời gian mô phỏng. Chưa hoàn tất toàn bộ K1–K10, chưa tái lập độc lập một paper.
+
+- [Bảng CSV](tasks/mnist_iid_100clients_readme/comparison/comparison.csv), [bản JSON](tasks/mnist_iid_100clients_readme/comparison/comparison.json), [cấu hình chung](configs/mnist_async_comparison.json).
+- [FedAvg](tasks/mnist_iid_100clients_readme/comparison/fedavg/summary.json), [FedAsync](tasks/mnist_iid_100clients_readme/comparison/fedasync/summary.json), [FedBuff](tasks/mnist_iid_100clients_readme/comparison/fedbuff/summary.json). Mỗi thư mục có record, trace và log tương ứng.
+- [Ảnh kết quả so sánh](evidence/images/mnist_async_comparison/). Lúc chạy: HEAD `8be3fe1` cộng harness/config chưa commit, SHA harness ghi trong từng summary. Sau đó code và bằng chứng đã được lưu trong commit `5ad82155`.
+
+## Việc còn lại
+
+- [ ] Mở rộng benchmark: nhiều seed, mức trễ và dropout.
+- [ ] Thiết kế thêm phép đo tài nguyên/công bằng nếu nhóm chọn các tiêu chí tương ứng.
+- [ ] Chốt nguồn, phiên bản và subset LargeST.
+- [ ] Tích hợp loader, model, task và chạy baseline LargeST trên subset.
+- [ ] Thiết kế threat model và thực nghiệm Byzantine.
+- [ ] Hoàn thiện Technical Report, kiểm tra tái lập độc lập.
+
+## Tiêu chí của Bảo
+
+Sheet **EVALUATION FRAMEWORK**: cột C là tên, cột D là định nghĩa/cách đánh giá. **K1, K2, K4, K8 mới có bằng chứng bước đầu.**
+
+| Tiêu chí | Vị trí | Tiến độ |
+|---|---|---|
+| K1 — Thời gian đạt chất lượng | C4 / D4 | Đã đo mốc 90% |
+| K2 — Staleness | C5 / D5 | Đã có trace, median/p95 |
+| K3 — Nhạy với trễ/dropout | C6 / D6 | Chưa, mới một profile |
+| K4 — So sánh sync/async/buffered | C7 / D7 | Đã có lượt đầu tiên |
+| K5 — Mở rộng ở tài nguyên cố định | C8 / D8 | Chưa, chưa đo peak RAM |
+| K6 — Chi phí và năng lượng | C9 / D9 | Chưa đo đầy đủ |
+| K7 — Độ sát với hệ thống thật | C10 / D10 | Chưa có ground truth |
+| K8 — Công bằng tham gia | C11 / D11 | Đã phân tích theo 5 mức trễ trên 4 seed, giữ cùng profile |
+| K9 — Khả năng tùy biến | C12 / D12 | Có script/logger, chưa rubric |
+| K10 — Khả năng tái lập | C13 / D13 | Có artifact, chưa tái lập độc lập |
+
+### K8 — Tần suất tham gia theo độ trễ
+
+Tính số lượt dispatch theo từng mức trễ client (1–5 đơn vị mô phỏng). Giữ nguyên task, data split, latency profile và ngân sách 400 lượt; chạy thêm seed 1–3, giữ lại seed 0 ban đầu. `representation_ratio` = tỷ lệ dispatch của nhóm / tỷ lệ client thuộc nhóm; dưới 1 nghĩa là nhóm nhận ít lượt dispatch hơn tỷ trọng dân số client.
+
+| Thuật toán | Lượt/client trung bình, latency 5 | Representation ratio trung bình ± SD mẫu | Khoảng qua 4 seed | Seed dưới 1 |
+|---|---:|---:|---:|---:|
+| FedAvg | 3,9706 | 0,9926 ± 0,1345 | 0,8088–1,1324 | 1 / 4 |
+| FedAsync | 3,7206 | 0,9301 ± 0,0800 | 0,8676–1,0441 | 3 / 4 |
+| FedBuff | 3,6912 | 0,9228 ± 0,1083 | 0,7941–1,0588 | 3 / 4 |
+
+Chi tiết từng seed và cả 5 mức trễ: [CSV participation fairness](tasks/mnist_iid_100clients_readme/comparison/participation_fairness.csv); JSON có tổng hợp ratio và độ lệch chuẩn nằm trong [comparison.json](tasks/mnist_iid_100clients_readme/comparison/comparison.json). FedAsync và FedBuff có ratio trung bình dưới 1 ở latency 5, nhưng khoảng qua seed chứa 1 và mới có 4 seed; đây là tín hiệu cần theo dõi, **chưa đủ căn cứ sửa thuật toán hoặc khẳng định thiên lệch ổn định**. Dispatch frequency không đo lượng dữ liệu/gradient đóng góp hay ảnh hưởng lên mô hình.
+
+### Nguồn workbook và cách đọc các cột
+
+Giữ bản XLSX gốc, không sửa nội dung nghiên cứu khi chạy benchmark:
+
+- Bản dùng trong repo: [evidence/references/bao_evaluation_criteria.xlsx](evidence/references/bao_evaluation_criteria.xlsx).
+- Tên file nguồn: `Thiên Bảo.report.xlsx`. Bản trong repo được sao chép nguyên trạng từ file người dùng cung cấp.
+- SHA-256 bản đã sao chép: `C453A0252AFD677F3366789D0D38D0AD107E759577AE56CEB7FCD0122E6AD7F2`.
+- Tab chính: **EVALUATION FRAMEWORK**. Cột **C** là tên tiêu chí, **D** là định nghĩa/cách đánh giá, **G** là mức ưu tiên, **H** là bằng chứng cần ghi. Cột **E** liên kết ID nguồn, **F** ghi attribution, **I–J** ghi nguồn tổng hợp và lý do lựa chọn.
+- Các tab `PAPERS`, `LITERATURE MATRIX`, `CROSS-STUDY COMPARISON` dùng để truy xuất nguồn nghiên cứu và đối chiếu ý nghĩa các phép đo.
+
+Đây là bộ tiêu chí tổng hợp của nhóm từ nghiên cứu, **không phải chương trình hoặc thuật toán chạy riêng**. Thực nghiệm FedAvg/FedAsync/FedBuff phải được cấu hình và thu thập chỉ số theo các tiêu chí đã chọn. Phân biệt phép đo gốc trong paper với phần nhóm đề xuất; chưa gán điểm nếu chưa có rubric.
+
+Khi commit minh chứng, có thể đưa bản XLSX này cùng `PROGRESS.md` lên repo. Mọi thay đổi trong file tiêu chí cần được ghi lại, không tự thay nội dung khoa học để khớp kết quả thực nghiệm. Việc tạo tài liệu/bản sao local không có nghĩa là đã push.
+
+## Lệnh chạy lại
+
+Tại thư mục gốc repo, trong **PowerShell**. Cần `.venv`, MNIST, task và profile độ trễ đã lưu.
+
+**Huấn luyện lần lượt ba thuật toán:**
+
+```powershell
+.\.venv\Scripts\python.exe -u run_comparison.py --algorithm fedavg
+.\.venv\Scripts\python.exe -u run_comparison.py --algorithm fedasync
+.\.venv\Scripts\python.exe -u run_comparison.py --algorithm fedbuff
+```
+
+**Chỉ kiểm tra kết quả và xuất lại bảng/ảnh, không huấn luyện:**
+
+```powershell
+.\.venv\Scripts\python.exe summarize_comparison.py
+```
+
+**Chạy K8 qua seed bổ sung** (giữ seed 0 gốc; mỗi seed/thuật toán ghi vào thư mục riêng):
+
+```powershell
+foreach ($seed in @(1, 2, 3)) {
+    foreach ($algorithm in @("fedavg", "fedasync", "fedbuff")) {
+        .\.venv\Scripts\python.exe -u run_comparison.py --algorithm $algorithm --seed $seed
+        if ($LASTEXITCODE -ne 0) { throw "Run failed: seed=$seed algorithm=$algorithm" }
+    }
+}
+.\.venv\Scripts\python.exe summarize_comparison.py --repeat-seeds 1 2 3
+```
+
+Runner từ chối ghi đè thư mục seed đã có dữ liệu. Summarizer xác nhận cùng task, profile trễ, ngân sách và cấu hình; CSV K8 ghi từng seed, JSON có tổng hợp ratio theo độ trễ.
+
+`--budget` dùng cho smoke test và ghi đè kết quả cùng thuật toán. Chưa có lệnh chạy LargeST.
+
+### Kết quả và lệnh baseline FedAvg trước đó
 
 ### Kết quả đã ghi nhận
 
@@ -39,54 +211,30 @@ Bằng chứng:
 - [Summary benchmark có độ trễ](tasks/mnist_iid_100clients_readme/analysis/fedavg_mnist_latency_summary.json) và [trace](tasks/mnist_iid_100clients_readme/analysis/fedavg_mnist_latency_trace.json).
 - [Ảnh baseline nhỏ](evidence/images/fedavg_mnist/), [ảnh Quick Start](evidence/images/fedavg_mnist_readme/), [ảnh benchmark](evidence/images/fedavg_mnist_latency/).
 
-### Bộ so sánh chung ngân sách, hoàn tất ngày 02/12/2026
+Chạy tại thư mục gốc repo bằng PowerShell:
 
-Mỗi thuật toán dùng cùng task MNIST IID 100 client, CNN, seed 0, batch 64, LR 0,1, 1 epoch/lượt và cùng profile độ trễ cố định 1–5 đơn vị/client. Ngân sách **400 lượt client huấn luyện**, tương đương **3.600 bước tối ưu**, tối đa **20 lượt đang xử lý**. Đã xác nhận task, profile và mã harness có cùng SHA-256 giữa ba lượt.
+```powershell
+# Baseline nhỏ: 10 client, 5 vòng
+.\.venv\Scripts\python.exe -u run_baseline.py
 
-| Thuật toán | Test accuracy | Test loss | Tổng thời gian mô phỏng | Tổng thời gian thực (s) | Lần đầu thấy ≥90% (mô phỏng / giây thực) | Staleness áp dụng median / p95 | Áp dụng / còn buffer |
-|---|---:|---:|---:|---:|---|---:|---:|
-| fedavg | 97,15% | 0,0925 | 120 | 143,89 | 30 / 37,98 | 0,0 / 0,0 | 400 / 0 |
-| fedasync | 96,20% | 0,1170 | 85 | 136,47 | 25 / 41,60 | 3,0 / 5,0 | 400 / 0 |
-| fedbuff | 97,03% | 0,0944 | 88 | 95,36 | 22 / 37,03 | 1,0 / 2,0 | 396 / 4 |
+# Quick Start: 100 client, 20 vòng, 1 epoch local
+.\.venv\Scripts\python.exe -u run_baseline.py --config configs/fedavg_mnist_readme.json
 
-Đã kiểm tra 400 lượt dispatch/train/receive cho mỗi thuật toán, không còn công việc đang xử lý. Số lần tổng hợp khác nhau theo cơ chế gốc. FedAsync dùng α=0,6, μ=0,005 và trọng số `poly`; FedBuff dùng `buffer_ratio=0,1` (ngưỡng 10 cập nhật), η=1,0. Không sửa thuật toán gốc, không ép xả buffer cuối. Staleness là chênh lệch phiên bản server lúc gửi/lúc áp dụng, không phải giây, và chỉ thống kê phần đã áp dụng.
+# Vẽ lại kết quả Quick Start đã lưu, không huấn luyện lại
+.\.venv\Scripts\python.exe run_baseline.py --config configs/fedavg_mnist_readme.json --plot-only
 
-Đánh giá tại trạng thái mô hình đầu tiên sau mỗi mốc 20 cập nhật nhận được và trạng thái cuối. Vì vậy thời điểm đạt 90% là **lần đầu quan sát trong record**, chưa phải thời điểm hội tụ chính xác. Thời gian thực đo vòng chạy, gồm đánh giá nhưng không gồm khởi tạo hoặc xuất ảnh. PyTorch bật deterministic; đây là bộ chạy mới, không thay thời gian bằng 87,47 giây của benchmark FedAvg cũ.
+# Benchmark FedAvg có độ trễ; dùng task 100 client đã tạo ở bước Quick Start
+.\.venv\Scripts\python.exe -u run_benchmark.py
 
-Đây là kết quả một seed/profile với tham số native mặc định, chưa tuning. FedAsync dùng mục tiêu local có proximal term, FedBuff dùng delta và luật tổng hợp native; không quy mọi khác biệt cho cơ chế lập lịch. Không suy ra hiệu năng triển khai thật từ thời gian mô phỏng. Chưa hoàn tất toàn bộ K1–K10, chưa tái lập độc lập một paper.
+```
 
-- [Bảng CSV](tasks/mnist_iid_100clients_readme/comparison/comparison.csv), [bản JSON](tasks/mnist_iid_100clients_readme/comparison/comparison.json), [cấu hình chung](configs/mnist_async_comparison.json).
-- [FedAvg](tasks/mnist_iid_100clients_readme/comparison/fedavg/summary.json), [FedAsync](tasks/mnist_iid_100clients_readme/comparison/fedasync/summary.json), [FedBuff](tasks/mnist_iid_100clients_readme/comparison/fedbuff/summary.json). Mỗi thư mục có record, trace và log tương ứng.
-- [Ảnh kết quả so sánh](evidence/images/mnist_async_comparison/). Nguồn code chạy: HEAD `8be3fe1` cộng harness/config chưa commit, SHA harness ghi trong từng summary.
+Các lệnh so sánh dùng [configs/mnist_async_comparison.json](configs/mnist_async_comparison.json), cần task MNIST và profile latency đã lưu. `--budget` chỉ dùng smoke test và sẽ ghi đè kết quả cùng thuật toán; tránh dùng sau khi đã lưu lượt đầy đủ. Chưa có lệnh chạy LargeST. Không dùng `run_baseline.py --plot-only` để thay thế bước xuất báo cáo timing/trace của `run_benchmark.py`.
 
-## 2. File tiêu chí của Bảo nằm ở đâu và đưa lên repo thế nào?
+## Dataset và quy tắc bàn giao
 
-Giữ bản XLSX gốc, không sửa nội dung nghiên cứu khi chạy benchmark:
+**Git giữ code, config, task/index và bằng chứng cần thiết. Raw dataset và file tạm để ngoài Git.**
 
-- Bản dùng trong repo: [evidence/references/bao_evaluation_criteria.xlsx](evidence/references/bao_evaluation_criteria.xlsx).
-- Tên file nguồn: `Thiên Bảo.report.xlsx`. Bản trong repo được sao chép nguyên trạng từ file người dùng cung cấp.
-- SHA-256 bản đã sao chép: `C453A0252AFD677F3366789D0D38D0AD107E759577AE56CEB7FCD0122E6AD7F2`.
-- Tab chính: **EVALUATION FRAMEWORK**. Cột **C** là tên tiêu chí, **D** là định nghĩa/cách đánh giá, **G** là mức ưu tiên, **H** là bằng chứng cần ghi. Cột **E** liên kết ID nguồn, **F** ghi attribution, **I–J** ghi nguồn tổng hợp và lý do lựa chọn.
-- Các tab `PAPERS`, `LITERATURE MATRIX`, `CROSS-STUDY COMPARISON` dùng để truy xuất nguồn nghiên cứu và đối chiếu ý nghĩa các phép đo.
-
-| Tiêu chí | Ô tên / cách đánh giá | Trạng thái hiện tại |
-|---|---|---|
-| K1 – Thời gian đạt chất lượng mục tiêu | C4 / D4 | Đã đo lần đầu quan sát đạt 90% cho ba thuật toán, theo cả thời gian mô phỏng và thời gian thực |
-| K2 – Phân bố staleness | C5 / D5 | Đã lưu staleness lúc nhận/lúc áp dụng, median/p95 cho FedAsync/FedBuff; đơn vị là phiên bản mô hình |
-| K3 – Nhạy với độ trễ/online/dropout | C6 / D6 | Mới có một kịch bản độ trễ, chưa là nghiên cứu độ nhạy |
-| K4 – So sánh sync/async/buffered | C7 / D7 | Đã có một lượt so sánh 400 lượt client/thuật toán, cùng task/seed/profile; chưa mở rộng nhiều seed/kịch bản |
-| K5 – Khả năng mở rộng ở tài nguyên cố định | C8 / D8 | Chưa thiết kế bài đo riêng, chưa đo peak RAM; hai baseline không đủ kết luận K5 |
-| K6 – Chi phí truyền thông/tính toán/năng lượng | C9 / D9 | Chưa có phép đo chi phí đầy đủ hoặc đo năng lượng |
-| K7 – Độ sát với hệ thống/trace thật | C10 / D10 | Chưa có ground truth để đối chứng |
-| K8 – Công bằng tham gia | C11 / D11 | Trace đã có client tham gia, chưa phân tích công bằng theo nhóm |
-| K9 – Khả năng tùy biến | C12 / D12 | Có ví dụ bổ sung script/logger và bản sửa dữ liệu; chưa có checklist/rubric hoàn chỉnh |
-| K10 – Khả năng tái lập | C13 / D13 | Có config, seed, task, record, log, trace; chưa kiểm chứng tái lập độc lập |
-
-Đây là bộ tiêu chí tổng hợp của nhóm từ nghiên cứu, **không phải chương trình hoặc thuật toán chạy riêng**. Thực nghiệm FedAvg/FedAsync/FedBuff phải được cấu hình và thu thập chỉ số theo các tiêu chí đã chọn. Phân biệt phép đo gốc trong paper với phần nhóm đề xuất; chưa gán điểm nếu chưa có rubric.
-
-Khi commit minh chứng, có thể đưa bản XLSX này cùng `PROGRESS.md` lên repo. Mọi thay đổi trong file tiêu chí cần được ghi lại, không tự thay nội dung khoa học để khớp kết quả thực nghiệm. Việc tạo tài liệu/bản sao local không có nghĩa là đã push.
-
-## 3. Dataset sẽ lưu và đưa lên như thế nào?
+### MNIST đang lưu ở đâu? LargeST sẽ đưa lên thế nào?
 
 ### MNIST đang dùng
 
@@ -114,45 +262,7 @@ Khi commit minh chứng, có thể đưa bản XLSX này cùng `PROGRESS.md` lê
 | Dữ liệu thô MNIST/LargeST, checkpoint lớn | Không đưa trực tiếp theo quy tắc hiện tại của repo; lưu ngoài Git và ghi cách lấy |
 | File tạm, archive, bản slide cũ, file khóa `~$...` | Không đưa lên |
 
-## 4. Thứ tự công việc tiếp theo
-
-1. Đã hoàn thành lượt so sánh đầu tiên FedAvg/FedAsync/FedBuff và kiểm tra ngân sách, trace, buffer. Chưa xem đây là toàn bộ benchmark của Bảo.
-2. Mở rộng nhiều seed, mức trễ và dropout, thiết kế thêm phép đo tài nguyên/công bằng nếu nhóm chọn các tiêu chí tương ứng.
-3. Khảo sát/tích hợp LargeST và chạy baseline trên subset trước, sau đó áp dụng các phép đo phù hợp. Chưa tải hoặc tích hợp LargeST trong bước này.
-4. Thiết kế threat model, tấn công/phòng vệ và thí nghiệm kiểm chứng Byzantine extension.
-5. Hoàn thiện Technical Report và kiểm tra tái lập độc lập từ hướng dẫn, config và task.
-
-Không coi K1–K10 đều hoàn thành sau một lượt chạy. Các bước có thể điều chỉnh theo yêu cầu mới của nhóm, nhưng phải ghi rõ lý do và trạng thái.
-
-## 5. Lệnh chạy hiện có
-
-Chạy tại thư mục gốc repo bằng PowerShell:
-
-```powershell
-# Baseline nhỏ: 10 client, 5 vòng
-.\.venv\Scripts\python.exe -u run_baseline.py
-
-# Quick Start: 100 client, 20 vòng, 1 epoch local
-.\.venv\Scripts\python.exe -u run_baseline.py --config configs/fedavg_mnist_readme.json
-
-# Vẽ lại kết quả Quick Start đã lưu, không huấn luyện lại
-.\.venv\Scripts\python.exe run_baseline.py --config configs/fedavg_mnist_readme.json --plot-only
-
-# Benchmark FedAvg có độ trễ; dùng task 100 client đã tạo ở bước Quick Start
-.\.venv\Scripts\python.exe -u run_benchmark.py
-
-# So sánh theo ngân sách 400 lượt client, chạy lần lượt
-.\.venv\Scripts\python.exe -u run_comparison.py --algorithm fedavg
-.\.venv\Scripts\python.exe -u run_comparison.py --algorithm fedasync
-.\.venv\Scripts\python.exe -u run_comparison.py --algorithm fedbuff
-
-# Kiểm tra đủ ba lượt và xuất CSV, JSON, biểu đồ so sánh
-.\.venv\Scripts\python.exe summarize_comparison.py
-```
-
-Các lệnh so sánh dùng [configs/mnist_async_comparison.json](configs/mnist_async_comparison.json), cần task MNIST và profile latency đã lưu. `--budget` chỉ dùng smoke test và sẽ ghi đè kết quả cùng thuật toán; tránh dùng sau khi đã lưu lượt đầy đủ. Chưa có lệnh chạy LargeST. Không dùng `run_baseline.py --plot-only` để thay thế bước xuất báo cáo timing/trace của `run_benchmark.py`.
-
-## 6. Slide: chỉ giữ một bản mới nhất
+### Quy tắc giữ một bản slide, ảnh và log
 
 **File chính duy nhất:** [evidence/slides/FLGo_TV1_DayDu.pptx](evidence/slides/FLGo_TV1_DayDu.pptx).
 
@@ -164,14 +274,16 @@ Các lệnh so sánh dùng [configs/mnist_async_comparison.json](configs/mnist_a
 - Log: giữ 3 log gốc cho baseline/benchmark FedAvg và thêm 3 log đầy đủ của bộ so sánh trong `tasks/mnist_iid_100clients_readme/comparison/<algorithm>/log/`. Đây là thư mục riêng do logger của bộ so sánh khai báo, để tránh ghi đè các record cũ. Đã xóa log smoke test sau khi có kết quả đầy đủ. Log cũ/archive đã xóa theo yêu cầu. Khi chạy lại, chọn log gắn với record/summary dùng cho báo cáo trước khi dọn bản cũ.
 - Không xóa task phân chia, record, summary hoặc trace dùng làm bằng chứng chỉ để giảm số lượng file. Không chỉnh sửa log thô để làm đẹp kết quả.
 
-## 7. Git và các việc chưa commit
+### Git và lịch sử bàn giao
 
 - Code `run_baseline.py`, `run_benchmark.py` và hai config mới đã nằm trong commit **`1e036f3`**, đã được push lên `dev` trong phiên làm việc.
-- Tài liệu tiến độ và workbook tiêu chí đã có trong commit `8be3fe1`. Commit bàn giao hiện tại bao gồm `run_comparison.py`, `summarize_comparison.py`, config, kết quả, ảnh, slide và việc dọn log cũ. Chưa push commit bàn giao này. File khóa PowerPoint `~$...` và thay đổi kết thúc dòng của ví dụ gốc không đưa vào commit.
+- Tài liệu tiến độ và workbook tiêu chí đã có trong commit `8be3fe1`. Commit bàn giao `5ad82155` bao gồm `run_comparison.py`, `summarize_comparison.py`, config, kết quả, ảnh, slide và việc dọn log cũ. Chưa push commit bàn giao này. File khóa PowerPoint `~$...` và thay đổi kết thúc dòng của ví dụ gốc không đưa vào commit.
 - Đã đưa 12 file ví dụ gốc trở lại `example/`, xóa thư mục `evidence/example/` rỗng. `git diff` hiện không có thay đổi nội dung `example/realworld_case/server_process.py`, dù status còn báo M do khác kết thúc dòng. Các ví dụ gốc không phải code benchmark mới.
 - Trước khi bàn giao: xem `git status`, stage đúng file cần gửi, kiểm tra diff; không dùng `git add .` khi còn file tạm hoặc thay đổi chưa phân loại.
 - Quy trình nhóm nằm trong [CONTRIBUTING.md](CONTRIBUTING.md). Việc commit/push thêm phải theo yêu cầu hiện tại của người dùng, không suy ra từ việc đã tạo file local.
 
-## 8. Khi cập nhật tài liệu này
+Bản chỉnh bố cục PROGRESS.md hiện tại chưa commit. Trạng thái push ở đây phản ánh lần kiểm tra trong phiên, cần kiểm tra remote khi bàn giao.
 
-Sau mỗi công việc, ghi ngày, config/lệnh đã chạy, commit hoặc trạng thái source, đường dẫn kết quả, tiêu chí đã đo và phần còn thiếu. Khi sửa/tạo slide, áp dụng mục 6 và cập nhật số trang nếu thay đổi. Không giữ các con số cũ nếu record đang dùng đã được thay bởi một lượt chạy mới.
+---
+
+**Khi cập nhật:** Sau mỗi công việc, ghi ngày, config/lệnh đã chạy, commit hoặc trạng thái source, đường dẫn kết quả, tiêu chí đã đo và phần còn thiếu. Khi sửa/tạo slide, áp dụng mục 6 và cập nhật số trang nếu thay đổi. Không giữ các con số cũ nếu record đang dùng đã được thay bởi một lượt chạy mới.

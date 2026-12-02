@@ -36,9 +36,12 @@ def main():
     parser.add_argument("--algorithm", choices=("fedavg", "fedasync", "fedbuff"), required=True)
     parser.add_argument("--config", type=Path, default=Path("configs/mnist_async_comparison.json"))
     parser.add_argument("--budget", type=int, help="Override for a smoke test; final results use the config budget")
+    parser.add_argument("--seed", type=int, help="Run a repeat seed in an isolated output directory")
     args = parser.parse_args()
     config_path = (ROOT / args.config).resolve()
     config = json.loads(config_path.read_text(encoding="utf-8"))
+    if args.seed is not None:
+        config["options"]["seed"] = args.seed
     budget = args.budget or config["client_job_budget"]
     if budget <= 0:
         raise ValueError("The client-job budget must be positive")
@@ -49,9 +52,14 @@ def main():
     if info["num_clients"] != config["num_clients"] or len(profile) != config["num_clients"]:
         raise ValueError("Task or latency profile does not match protocol")
     run_dir = task / "comparison" / args.algorithm
+    if args.seed is not None:
+        run_dir = task / "comparison" / "repeats" / f"seed_{args.seed}" / args.algorithm
+        if run_dir.exists() and any(run_dir.iterdir()):
+            raise FileExistsError(f"Refusing to overwrite existing repeat output: {run_dir}")
     (run_dir / "log").mkdir(parents=True, exist_ok=True)
-    figure_dir = ROOT / "evidence" / "images" / "mnist_async_comparison" / args.algorithm
-    figure_dir.mkdir(parents=True, exist_ok=True)
+    if args.seed is None:
+        figure_dir = ROOT / "evidence" / "images" / "mnist_async_comparison" / args.algorithm
+        figure_dir.mkdir(parents=True, exist_ok=True)
 
     os.environ.setdefault("CUBLAS_WORKSPACE_CONFIG", ":4096:8")
     import numpy as np
@@ -209,28 +217,29 @@ def main():
         raise RuntimeError("In-flight jobs remain or concurrency limit was exceeded")
 
     figures = []
-    for x_key, x_label, y_key, y_label, name in (
-        ("time", "Simulated time (virtual units)", "test_accuracy", "Test accuracy", "accuracy_virtual_time"),
-        ("wall_seconds", "Actual simulator execution time (seconds)", "test_accuracy", "Test accuracy", "accuracy_wall_time"),
-        ("received_updates", "Completed client training jobs", "test_accuracy", "Test accuracy", "accuracy_work"),
-        ("received_updates", "Completed client training jobs", "test_loss", "Test loss", "loss_work"),
-    ):
-        fig, ax = plt.subplots(figsize=(9, 5))
-        ax.plot(record[x_key], record[y_key], marker="o", color="#203f65")
-        if y_key.endswith("accuracy"):
-            ax.axhline(config["target_accuracy"], linestyle="--", color="#b45309", label="90% target")
-            ax.set_ylim(0, 1)
-            ax.legend()
-        ax.set(xlabel=x_label, ylabel=y_label, title=f"{args.algorithm} / MNIST IID / {budget} client jobs / fixed latency profile")
-        ax.grid(alpha=0.25)
-        fig.tight_layout()
-        path = figure_dir / f"{name}.png"
-        fig.savefig(path, dpi=200)
-        plt.close(fig)
-        figures.append(str(path.relative_to(ROOT)))
+    if args.seed is None:
+        for x_key, x_label, y_key, y_label, name in (
+            ("time", "Simulated time (virtual units)", "test_accuracy", "Test accuracy", "accuracy_virtual_time"),
+            ("wall_seconds", "Actual simulator execution time (seconds)", "test_accuracy", "Test accuracy", "accuracy_wall_time"),
+            ("received_updates", "Completed client training jobs", "test_accuracy", "Test accuracy", "accuracy_work"),
+            ("received_updates", "Completed client training jobs", "test_loss", "Test loss", "loss_work"),
+        ):
+            fig, ax = plt.subplots(figsize=(9, 5))
+            ax.plot(record[x_key], record[y_key], marker="o", color="#203f65")
+            if y_key.endswith("accuracy"):
+                ax.axhline(config["target_accuracy"], linestyle="--", color="#b45309", label="90% target")
+                ax.set_ylim(0, 1)
+                ax.legend()
+            ax.set(xlabel=x_label, ylabel=y_label, title=f"{args.algorithm} / MNIST IID / {budget} client jobs / fixed latency profile")
+            ax.grid(alpha=0.25)
+            fig.tight_layout()
+            path = figure_dir / f"{name}.png"
+            fig.savefig(path, dpi=200)
+            plt.close(fig)
+            figures.append(str(path.relative_to(ROOT)))
     on_arrival = [row["staleness_on_arrival"] for row in runner.arrivals]
     on_apply = [row["staleness_on_apply"] for row in runner.applications]
-    if args.algorithm != "fedavg":
+    if args.seed is None and args.algorithm != "fedavg":
         fig, ax = plt.subplots(figsize=(9, 5))
         ax.hist(on_apply, bins=np.arange(max(on_apply, default=0) + 2) - .5, color="#203f65")
         ax.set(xlabel="Model-version gap at application", ylabel="Client updates", title=f"{args.algorithm}: applied-update staleness")
@@ -245,6 +254,7 @@ def main():
     git = subprocess.run(["git", "rev-parse", "HEAD"], cwd=ROOT, text=True, capture_output=True)
     summary = {
         "algorithm": args.algorithm, "client_job_budget": budget,
+        "seed": config["options"]["seed"],
         "client_jobs_trained": jobs, "local_optimizer_steps": local_steps,
         "updates_received": runner.updates_received, "updates_applied": runner.updates_applied,
         "updates_unapplied_in_buffer": len(getattr(runner, "buffer", [])),
