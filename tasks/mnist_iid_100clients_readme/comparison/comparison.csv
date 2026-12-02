@@ -1,0 +1,4 @@
+﻿algorithm,client_jobs,optimizer_steps,applied_updates,buffer_remaining,aggregations,test_accuracy,test_loss,virtual_time,wall_seconds,target_90_reached,target_virtual_time,target_wall_seconds,target_received_updates,staleness_median_at_apply,staleness_p95_at_apply
+fedavg,400,3600,400,0,20,0.9715,0.09245857986211777,120,143.8883702000603,True,30,37.97552400000859,100,0.0,0.0
+fedasync,400,3600,400,0,84,0.962,0.11699492359161377,85,136.4742886000313,True,25,41.60033549997024,107,3.0,5.0
+fedbuff,400,3600,396,4,33,0.9703,0.09443430770635605,88,95.36156220000703,True,22,37.02602680004202,105,1.0,2.0
