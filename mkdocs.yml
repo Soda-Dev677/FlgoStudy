@@ -2,6 +2,7 @@ site_name: "FLGo"
 
 nav:
   - "Get Started": getting_started.md
+  - "Group Experiments": architecture.md
   - "Overview":
     - Overview/index.md
     - Architecture:

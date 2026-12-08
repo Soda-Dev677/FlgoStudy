@@ -1,6 +1,6 @@
-"""Run the first FedAvg latency benchmark and export its timing evidence.
+r"""Run the first FedAvg latency benchmark and export its timing evidence.
 
-    .\.venv\Scripts\python.exe -u run_benchmark.py
+    .\.venv\Scripts\python.exe -u -m experiments latency
 
 Uses the existing MNIST task. Virtual time is in simulator units, not seconds.
 """
@@ -11,7 +11,8 @@ import json
 import time
 from pathlib import Path
 
-from run_baseline import PROJECT_DIR, export_results
+from experiments.config import ROOT as PROJECT_DIR, load_config
+from .baseline import export_results
 
 
 def time_to_target(record, threshold, metric="test_accuracy"):
@@ -30,12 +31,11 @@ def time_to_target(record, threshold, metric="test_accuracy"):
             "virtual_time": None, "wall_clock_seconds": None}
 
 
-def main():
+def main(argv=None):
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--config", type=Path, default=Path("configs/fedavg_mnist_latency.json"))
-    args = parser.parse_args()
-    config_path = (PROJECT_DIR / args.config).resolve()
-    config = json.loads(config_path.read_text(encoding="utf-8"))
+    args = parser.parse_args(argv)
+    config_path, config = load_config(args.config)
     if config["options"]["eval_interval"] != 1:
         raise ValueError("This first benchmark requires evaluation at every round")
     if not 0 <= config["target_accuracy"] <= 1:

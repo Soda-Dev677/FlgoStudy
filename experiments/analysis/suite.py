@@ -9,8 +9,10 @@ from collections import Counter, defaultdict
 from pathlib import Path
 from statistics import mean, stdev
 
-from run_bao_suite import ALGORITHMS, SCENARIOS, SUITE
-from run_comparison import ROOT, first_hit, save_json
+from experiments.suite import ALGORITHMS, SCENARIOS, SUITE
+from experiments.config import ROOT
+from experiments.recording import save_json
+from experiments.benchmarks.mnist.comparison import first_hit
 
 LABELS = {"baseline": "Baseline", "delay_x3": "Delay x3", "availability_50": "50% available",
           "dropout_20": "20% dropout", "combined": "Combined", "concurrency_5": "Concurrency 5",
@@ -60,10 +62,10 @@ def audit(summary):
     return trace
 
 
-def main():
+def main(argv=None):
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--partial", action="store_true", help="Development only: save previews outside final evidence")
-    args = parser.parse_args()
+    args = parser.parse_args(argv)
     folder = SUITE / "full"
     status = json.loads((folder / "status.json").read_text())
     if not args.partial and (not status.get("finished_at") or status["failed"]):

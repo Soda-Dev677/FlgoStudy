@@ -1,7 +1,7 @@
 """Run FedAvg and export learning curves using FLGo's built-in analyzer.
 
 From an activated virtual environment, run:
-    python -u run_baseline.py
+    python -u -m experiments baseline
 """
 
 import argparse
@@ -11,8 +11,8 @@ import time
 import warnings
 from pathlib import Path
 
+from experiments.config import ROOT as PROJECT_DIR, load_config
 
-PROJECT_DIR = Path(__file__).resolve().parent
 CONFIG_PATH = PROJECT_DIR / "configs" / "fedavg_mnist.json"
 
 
@@ -89,16 +89,14 @@ def export_results(task_path, record_path, config_path, config, elapsed=None):
     print(f"Summary: {summary_path}", flush=True)
 
 
-def main():
+def main(argv=None):
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--config", type=Path, default=CONFIG_PATH,
                         help="JSON config, relative to the project directory")
     parser.add_argument("--plot-only", action="store_true",
                         help="Export plots from a matching saved record without training")
-    args = parser.parse_args()
-    config_path = args.config if args.config.is_absolute() else PROJECT_DIR / args.config
-    config_path = config_path.resolve()
-    config = json.loads(config_path.read_text(encoding="utf-8"))
+    args = parser.parse_args(argv)
+    config_path, config = load_config(args.config)
     task_path = PROJECT_DIR / config["task_path"]
 
     if args.plot_only:

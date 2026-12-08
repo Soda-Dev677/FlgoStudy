@@ -57,7 +57,7 @@ RAM dùng peak working set suốt vòng đời tiến trình, gồm khởi tạo
 
 **Artifact:** [báo cáo JSON](tasks/mnist_iid_100clients_readme/bao_benchmark/full/report.json), [từng lượt chạy](tasks/mnist_iid_100clients_readme/bao_benchmark/full/runs.csv), [thống kê qua seed](tasks/mnist_iid_100clients_readme/bao_benchmark/full/aggregates.csv), [nhóm client](tasks/mnist_iid_100clients_readme/bao_benchmark/full/participation_groups.csv), [ảnh đầu ra](evidence/images/bao_benchmark/). Mỗi lượt có config, log, record, summary, trace và manifest SHA-256 mã đã chạy.
 
-Chạy lại bằng `python run_bao_suite.py`, sau đó `python summarize_bao_suite.py` trong `.venv`. Runner chỉ bỏ qua lượt đã hoàn tất khi protocol khớp, từ chối ghi đè đầu ra cũ. Smoke test: `python run_bao_suite.py --smoke`. Muốn thí nghiệm mới có protocol khác, dùng thư mục đầu ra riêng, giữ nguyên bằng chứng đã bàn giao.
+Đầu vào console mới là `python -m experiments`. Phân tích bộ lịch sử bằng `python -m experiments summarize-suite`. Sau khi chuyển cấu trúc, hash code khác bản đã chạy nên suite không tiếp tục bộ lịch sử; dùng `python -m experiments suite --smoke --output-dir tasks/mnist_iid_100clients_readme/structure_smoke` để chạy thử vào thư mục mới. Xem [kiến trúc và hướng dẫn chuyển lệnh](docs/architecture.md).
 
 **Giới hạn chung:** bộ đánh giá hữu hạn trên MNIST IID, một máy và profile trễ tổng hợp. Không suy ra ưu thế thuật toán hoặc tính sát thực toàn diện của FLGo. LargeST và Byzantine chưa triển khai trong đợt này. Kết quả seed 0 trước đây ở các mục phía dưới là bộ chạy lịch sử, không thay thế thống kê mới.
 
@@ -72,22 +72,19 @@ Chạy lại bằng `python run_bao_suite.py`, sau đó `python summarize_bao_su
 
 ```text
 FLGo/
-├── flgo/                         # Mã nguồn framework gốc
-├── configs/                      # Cấu hình baseline và bộ so sánh
-├── run_baseline.py               # Chạy thử FedAvg, xuất biểu đồ
-├── run_benchmark.py              # FedAvg có độ trễ, đo thời gian tới mục tiêu
-├── run_comparison.py             # Chạy FedAvg / FedAsync / FedBuff
-├── summarize_comparison.py       # Kiểm tra kết quả, xuất bảng và ảnh so sánh
-├── tasks/
-│   ├── mnist_iid_10clients/       # Baseline nhỏ
-│   └── mnist_iid_100clients_readme/
-│       ├── analysis/             # Summary và trace benchmark FedAvg ban đầu
-│       └── comparison/           # Kết quả ba thuật toán, trace và log
-├── evidence/
-│   ├── images/                   # Ảnh nguồn và biểu đồ kết quả
-│   ├── references/               # Workbook tiêu chí của Bảo
-│   └── slides/                   # Chỉ giữ bản PowerPoint mới nhất
-└── PROGRESS.md                   # Trạng thái công việc và cách chạy lại
+├── flgo/                         # Framework hiện có
+├── experiments/                  # Package thí nghiệm của nhóm
+│   ├── benchmarks/mnist/         # Baseline, latency và so sánh thuật toán
+│   ├── analysis/                # Kiểm tra, tổng hợp và xuất biểu đồ
+│   ├── config.py                # Đọc config, xác định gốc dự án
+│   ├── recording.py             # Lưu summary và trace
+│   ├── monitoring.py            # Đo tài nguyên
+│   └── suite.py                 # Chạy grid kịch bản/seed
+├── configs/                      # Giữ nguyên config đã sử dụng
+├── scripts/                      # Công cụ hỗ trợ tiến độ
+├── tasks/                        # Giữ nguyên task, log, record và kết quả
+├── evidence/                     # Giữ nguyên hình, workbook và slide
+└── docs/architecture.md          # Kiến trúc và lệnh chạy
 ```
 
 ## Đang ở đâu?
@@ -219,15 +216,15 @@ Tại thư mục gốc repo, trong **PowerShell**. Cần `.venv`, MNIST, task v�
 **Huấn luyện lần lượt ba thuật toán:**
 
 ```powershell
-.\.venv\Scripts\python.exe -u run_comparison.py --algorithm fedavg
-.\.venv\Scripts\python.exe -u run_comparison.py --algorithm fedasync
-.\.venv\Scripts\python.exe -u run_comparison.py --algorithm fedbuff
+.\.venv\Scripts\python.exe -u -m experiments compare --algorithm fedavg
+.\.venv\Scripts\python.exe -u -m experiments compare --algorithm fedasync
+.\.venv\Scripts\python.exe -u -m experiments compare --algorithm fedbuff
 ```
 
 **Chỉ kiểm tra kết quả và xuất lại bảng/ảnh, không huấn luyện:**
 
 ```powershell
-.\.venv\Scripts\python.exe summarize_comparison.py
+.\.venv\Scripts\python.exe -m experiments summarize-comparison
 ```
 
 **Chạy K8 qua seed bổ sung** (giữ seed 0 gốc; mỗi seed/thuật toán ghi vào thư mục riêng):
@@ -235,11 +232,11 @@ Tại thư mục gốc repo, trong **PowerShell**. Cần `.venv`, MNIST, task v�
 ```powershell
 foreach ($seed in @(1, 2, 3)) {
     foreach ($algorithm in @("fedavg", "fedasync", "fedbuff")) {
-        .\.venv\Scripts\python.exe -u run_comparison.py --algorithm $algorithm --seed $seed
+        .\.venv\Scripts\python.exe -u -m experiments compare --algorithm $algorithm --seed $seed
         if ($LASTEXITCODE -ne 0) { throw "Run failed: seed=$seed algorithm=$algorithm" }
     }
 }
-.\.venv\Scripts\python.exe summarize_comparison.py --repeat-seeds 1 2 3
+.\.venv\Scripts\python.exe -m experiments summarize-comparison --repeat-seeds 1 2 3
 ```
 
 Runner từ chối ghi đè thư mục seed đã có dữ liệu. Summarizer xác nhận cùng task, profile trễ, ngân sách và cấu hình; CSV K8 ghi từng seed, JSON có tổng hợp ratio theo độ trễ.
@@ -272,20 +269,20 @@ Chạy tại thư mục gốc repo bằng PowerShell:
 
 ```powershell
 # Baseline nhỏ: 10 client, 5 vòng
-.\.venv\Scripts\python.exe -u run_baseline.py
+.\.venv\Scripts\python.exe -u -m experiments baseline
 
 # Quick Start: 100 client, 20 vòng, 1 epoch local
-.\.venv\Scripts\python.exe -u run_baseline.py --config configs/fedavg_mnist_readme.json
+.\.venv\Scripts\python.exe -u -m experiments baseline --config configs/fedavg_mnist_readme.json
 
 # Vẽ lại kết quả Quick Start đã lưu, không huấn luyện lại
-.\.venv\Scripts\python.exe run_baseline.py --config configs/fedavg_mnist_readme.json --plot-only
+.\.venv\Scripts\python.exe -m experiments baseline --config configs/fedavg_mnist_readme.json --plot-only
 
 # Benchmark FedAvg có độ trễ; dùng task 100 client đã tạo ở bước Quick Start
-.\.venv\Scripts\python.exe -u run_benchmark.py
+.\.venv\Scripts\python.exe -u -m experiments latency
 
 ```
 
-Các lệnh so sánh dùng [configs/mnist_async_comparison.json](configs/mnist_async_comparison.json), cần task MNIST và profile latency đã lưu. `--budget` chỉ dùng smoke test và sẽ ghi đè kết quả cùng thuật toán; tránh dùng sau khi đã lưu lượt đầy đủ. Chưa có lệnh chạy LargeST. Không dùng `run_baseline.py --plot-only` để thay thế bước xuất báo cáo timing/trace của `run_benchmark.py`.
+Các lệnh so sánh dùng [configs/mnist_async_comparison.json](configs/mnist_async_comparison.json), cần task MNIST và profile latency đã lưu. `--budget` chỉ dùng smoke test và sẽ ghi đè kết quả cùng thuật toán; tránh dùng sau khi đã lưu lượt đầy đủ. Chưa có lệnh chạy LargeST. Không dùng `python -m experiments baseline --plot-only` để thay thế bước xuất báo cáo timing/trace của `python -m experiments latency`.
 
 ## Dataset và quy tắc bàn giao
 

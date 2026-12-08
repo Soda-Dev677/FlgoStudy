@@ -1,18 +1,20 @@
 """Update the repository progress document from the audited final suite report."""
 
+import argparse
 import json
 from decimal import Decimal, ROUND_HALF_UP
 from pathlib import Path
 
-from run_comparison import ROOT
-from run_bao_suite import SUITE
+from experiments.config import ROOT
+from experiments.suite import SUITE
 
 
 def display(value):
     return str(Decimal(str(value)).quantize(Decimal('0.01'),rounding=ROUND_HALF_UP))
 
 
-def main():
+def main(argv=None):
+    argparse.ArgumentParser(description=__doc__).parse_args(argv)
     report=json.loads((SUITE/'full/report.json').read_text(encoding='utf-8'))
     if report['run_count'] != 84 or report['repeatability_run_count'] != 3:
         raise RuntimeError('Incomplete benchmark report')
@@ -76,7 +78,7 @@ def main():
     lines += ['',
         '**Artifact:** [báo cáo JSON](tasks/mnist_iid_100clients_readme/bao_benchmark/full/report.json), [từng lượt chạy](tasks/mnist_iid_100clients_readme/bao_benchmark/full/runs.csv), [thống kê qua seed](tasks/mnist_iid_100clients_readme/bao_benchmark/full/aggregates.csv), [nhóm client](tasks/mnist_iid_100clients_readme/bao_benchmark/full/participation_groups.csv), [ảnh đầu ra](evidence/images/bao_benchmark/). Mỗi lượt có config, log, record, summary, trace và manifest SHA-256 mã đã chạy.',
         '',
-        'Chạy lại bằng `python run_bao_suite.py`, sau đó `python summarize_bao_suite.py` trong `.venv`. Runner chỉ bỏ qua lượt đã hoàn tất khi protocol khớp, từ chối ghi đè đầu ra cũ. Smoke test: `python run_bao_suite.py --smoke`. Muốn thí nghiệm mới có protocol khác, dùng thư mục đầu ra riêng, giữ nguyên bằng chứng đã bàn giao.',
+        'Chạy lại bằng `python -m experiments suite`, sau đó `python -m experiments summarize-suite` trong `.venv`. Runner chỉ bỏ qua lượt đã hoàn tất khi protocol khớp, từ chối ghi đè đầu ra cũ. Smoke test: `python -m experiments suite --smoke --output-dir tasks/mnist_iid_100clients_readme/structure_smoke`. Muốn thí nghiệm mới có protocol khác, dùng thư mục đầu ra riêng, giữ nguyên bằng chứng đã bàn giao.',
         '',
         '**Giới hạn chung:** bộ đánh giá hữu hạn trên MNIST IID, một máy và profile trễ tổng hợp. Không suy ra ưu thế thuật toán hoặc tính sát thực toàn diện của FLGo. LargeST và Byzantine chưa triển khai trong đợt này. Kết quả seed 0 trước đây ở các mục phía dưới là bộ chạy lịch sử, không thay thế thống kê mới.',
         '']

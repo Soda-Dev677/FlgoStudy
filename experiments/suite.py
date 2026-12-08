@@ -13,7 +13,8 @@ import sys
 import time
 from pathlib import Path
 
-from run_comparison import ROOT, save_json
+from experiments.config import ROOT, load_config
+from experiments.recording import save_json
 
 SUITE = ROOT / "tasks/mnist_iid_100clients_readme/bao_benchmark"
 ALGORITHMS = ("fedavg", "fedasync", "fedbuff")
@@ -28,18 +29,40 @@ SCENARIOS = {
 }
 
 
-def main():
+def verify_sources(summary, key):
+    """Reject moved/changed harnesses without rewriting historical artifacts."""
+    for name, digest in summary.get("source_manifest", {}).items():
+        source = ROOT / name
+        if not source.is_file() or hashlib.sha256(source.read_bytes()).hexdigest() != digest:
+            raise RuntimeError(
+                f"Source changed or moved since saved run: {key}, {name}. "
+                "Preserve historical artifacts; use --output-dir with a fresh directory."
+            )
+
+
+def main(argv=None):
     parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("--config", type=Path, default=Path("configs/mnist_async_comparison.json"))
+    parser.add_argument("--output-dir", type=Path, help="Fresh suite directory inside the repository")
     parser.add_argument("--smoke", action="store_true")
     parser.add_argument("--seeds", type=int, nargs="+", default=[0, 1, 2, 3])
-    args = parser.parse_args()
-    base = json.loads((ROOT / "configs/mnist_async_comparison.json").read_text())
+    args = parser.parse_args(argv)
+    _, base = load_config(args.config)
     cases = [(s, seed, a) for s in SCENARIOS for seed in args.seeds for a in ALGORITHMS]
     if args.smoke:
         cases = [("combined", 0, a) for a in ALGORITHMS]
     else:
         cases += [("reproduce_baseline", 0, a) for a in ALGORITHMS]
     folder = SUITE / ("smoke" if args.smoke else "full")
+    if args.output_dir is not None:
+        folder = (ROOT / args.output_dir).resolve()
+        folder.relative_to(ROOT)
+    # Check source compatibility before writing plan/config/status files.
+    for scenario, seed, algorithm in cases:
+        key = f"{scenario}/seed_{seed}/{algorithm}"
+        summary_path = folder / key / "summary.json"
+        if summary_path.is_file():
+            verify_sources(json.loads(summary_path.read_text()), key)
     folder.mkdir(parents=True, exist_ok=True)
     progress = {"started_at": time.strftime("%Y-%m-%dT%H:%M:%S%z"), "total": len(cases), "completed": [], "failed": []}
     save_json(folder / "plan.json", {"scenarios": SCENARIOS, "seeds": args.seeds, "algorithms": ALGORITHMS,
@@ -64,9 +87,7 @@ def main():
             saved = json.loads(summary_path.read_text())
             if saved["protocol"] != config:
                 raise RuntimeError(f"Saved protocol differs: {key}")
-            for name, digest in saved.get("source_manifest", {}).items():
-                if hashlib.sha256((ROOT / name).read_bytes()).hexdigest() != digest:
-                    raise RuntimeError(f"Source changed since saved run: {key}, {name}")
+            verify_sources(saved, key)
             progress["completed"].append(key)
             print(f"[{index}/{len(cases)}] verified existing {key}", flush=True)
             continue
@@ -77,7 +98,7 @@ def main():
         console.parent.mkdir(exist_ok=True)
         started = time.perf_counter()
         with console.open("w", encoding="utf-8") as out:
-            result = subprocess.run([sys.executable, "-u", str(ROOT / "run_comparison.py"),
+            result = subprocess.run([sys.executable, "-u", "-m", "experiments", "compare",
                 "--algorithm", algorithm, "--config", str(config_path), "--output-dir", str(run_dir)],
                 cwd=ROOT, stdout=out, stderr=subprocess.STDOUT, timeout=1000)
         if result.returncode:

@@ -1,6 +1,6 @@
 r"""Run one native FLGo algorithm with the shared MNIST work budget.
 
-.\.venv\Scripts\python.exe -u run_comparison.py --algorithm fedavg
+.\.venv\Scripts\python.exe -u -m experiments compare --algorithm fedavg
 Repeat sequentially with fedasync and fedbuff. No LargeST integration here.
 """
 
@@ -15,12 +15,8 @@ import time
 import types
 from pathlib import Path
 
-ROOT = Path(__file__).resolve().parent
-
-
-def save_json(path, value):
-    path.parent.mkdir(parents=True, exist_ok=True)
-    path.write_text(json.dumps(value, indent=2, default=lambda x: x.item()), encoding="utf-8")
+from experiments.config import ROOT, load_config
+from experiments.recording import save_json
 
 
 def first_hit(record, metric, threshold):
@@ -31,16 +27,15 @@ def first_hit(record, metric, threshold):
     return None
 
 
-def main():
+def main(argv=None):
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--algorithm", choices=("fedavg", "fedasync", "fedbuff"), required=True)
     parser.add_argument("--config", type=Path, default=Path("configs/mnist_async_comparison.json"))
     parser.add_argument("--budget", type=int, help="Override for a smoke test; final results use the config budget")
     parser.add_argument("--seed", type=int, help="Run a repeat seed in an isolated output directory")
     parser.add_argument("--output-dir", type=Path, help="Isolated output for an evaluation scenario")
-    args = parser.parse_args()
-    config_path = (ROOT / args.config).resolve()
-    config = json.loads(config_path.read_text(encoding="utf-8"))
+    args = parser.parse_args(argv)
+    config_path, config = load_config(args.config)
     if args.seed is not None:
         config["options"]["seed"] = args.seed
     budget = args.budget if args.budget is not None else config["client_job_budget"]
@@ -230,7 +225,7 @@ def main():
     simulator.set_variable(simulator.all_clients, "prob_drop", [config.get("dropout_probability", 0.0)] * len(profile))
     resources = None
     if config.get("measure_resources"):
-        from benchmark_resources import ResourceMonitor
+        from experiments.monitoring import ResourceMonitor
         resources = ResourceMonitor()
         resources.start()
         if torch.cuda.is_available(): torch.cuda.reset_peak_memory_stats()
@@ -354,7 +349,8 @@ def main():
         "gpu_name": torch.cuda.get_device_name(0) if torch.cuda.is_available() else None,
         "torch_cpu_threads": torch.get_num_threads(),
         "source_manifest": {name: hashlib.sha256((ROOT / name).read_bytes()).hexdigest() for name in (
-            "run_comparison.py", "benchmark_resources.py", "flgo/algorithm/fedbase.py",
+            "experiments/benchmarks/mnist/comparison.py", "experiments/monitoring.py",
+            "experiments/config.py", "experiments/recording.py", "flgo/algorithm/fedbase.py",
             "flgo/algorithm/asyncbase.py", "flgo/algorithm/fedasync.py", "flgo/algorithm/fedbuff.py",
             "flgo/algorithm/fedprox.py", "flgo/simulator/base.py", "flgo/simulator/default_simulator.py",
             "flgo/utils/fflow.py", "flgo/utils/fmodule.py")},

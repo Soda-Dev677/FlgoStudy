@@ -29,6 +29,20 @@
 [//]: # (- [References]&#40;#References&#41;)
 
 [//]: # (- )
+## Thí nghiệm của nhóm
+
+Code bổ sung của nhóm nằm trong `experiments/`; framework nằm trong `flgo/`.
+Chạy từ thư mục gốc repo, trong môi trường đã cài dependencies:
+
+```powershell
+python -m experiments --help
+python -m experiments baseline --config configs/fedavg_mnist.json
+python -m experiments compare --algorithm fedavg
+```
+
+Xem [kiến trúc, lệnh chạy và bảng chuyển tên file](docs/architecture.md).
+Config, task và bằng chứng cũ giữ nguyên vị trí. LargeST chưa được tích hợp.
+
 # Introduction
 FLGo is a library to conduct experiments about Federated Learning (FL). It is strong and reusable for research on FL, providing comprehensive easy-to-use modules to hold out for those who want to do various federated learning experiments. 
 

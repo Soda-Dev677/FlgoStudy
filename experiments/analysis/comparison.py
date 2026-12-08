@@ -7,7 +7,8 @@ from collections import Counter
 from pathlib import Path
 from statistics import mean, stdev
 
-from run_comparison import ROOT, save_json
+from experiments.config import ROOT
+from experiments.recording import save_json
 
 
 def participation_by_latency(trace):
@@ -53,13 +54,13 @@ def participation_by_latency(trace):
     return rows
 
 
-def main():
+def main(argv=None):
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument(
         "--repeat-seeds", type=int, nargs="+", default=[],
         help="Include completed repeat runs stored under comparison/repeats",
     )
-    args = parser.parse_args()
+    args = parser.parse_args(argv)
 
     import matplotlib
     matplotlib.use("Agg")

@@ -161,3 +161,11 @@ Giữ thông tin nguồn FLGo và file `LICENSE`. Ghi rõ phần nhóm bổ sung
 ## 9. Thiết lập trên GitHub
 
 Leader cấu hình bảo vệ `main` và `dev`: yêu cầu PR, ít nhất một approval, chặn force push và hạn chế xóa nhánh. Tài liệu này quy định cách làm việc; cần cấu hình trên GitHub để tự động chặn các thao tác không đúng quy tắc.
+
+## 10. Cấu trúc code thí nghiệm
+
+- Code thí nghiệm dùng lại đặt trong package `experiments/`; phần riêng cho dataset đặt trong `experiments/benchmarks/<dataset>/`.
+- Config vẫn đặt trong `configs/`; task, log, record và bằng chứng giữ theo mục 7.
+- Công cụ bảo trì repo đặt trong `scripts/`, chạy bằng `python -m scripts.<module>`.
+- Chạy thí nghiệm qua `python -m experiments <command>`, không thêm script chạy thí nghiệm ở gốc repo.
+- Xem [kiến trúc](docs/architecture.md) trước khi thêm module. Không tạo module rỗng cho chức năng chưa triển khai.
