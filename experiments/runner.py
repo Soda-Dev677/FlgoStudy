@@ -4,6 +4,10 @@ import argparse
 import importlib
 
 COMMANDS = {
+    "collect-env": "experiments.collect_env",
+    "sensor-intersection": "experiments.benchmarks.largest.sensor_intersection",
+    "largest-setup": "experiments.benchmarks.largest.setup_flgo",
+    "largest-run": "experiments.benchmarks.largest.run_experiment",
     "baseline": "experiments.benchmarks.mnist.baseline",
     "latency": "experiments.benchmarks.mnist.latency",
     "compare": "experiments.benchmarks.mnist.comparison",

@@ -1,0 +1,39 @@
+{
+  "experiment": {
+    "run_id": "Y1_base",
+    "group": "F",
+    "task": "tasks/task_ca_2017_g50",
+    "data_dir": "data/ca/2017_full",
+    "years": [2017],
+    "env_file": "evidence/environments/duy/env.json",
+    "algorithm": "fedavg",
+    "group_size": 50,
+    "eval_nodes": 100,
+    "num_rounds": 200,
+    "proportion": 0.1,
+    "num_steps": 10,
+    "batch_size": 32,
+    "learning_rate": 0.01,
+    "optimizer": "Adam",
+    "aggregation": "other",
+    "sample": "uniform",
+    "test_batch_size": 32,
+    "eval_interval": 5,
+    "threads": 4,
+    "seed": 0,
+    "gpu": [],
+    "machine_idle": false,
+    "sim_availability": "IDL",
+    "sim_connectivity": "IDL",
+    "sim_completeness": "IDL",
+    "sim_responsiveness": "IDL",
+    "mape_min": 10.0,
+    "eval_val": false,
+    "timeout_seconds": null,
+    "note": ""
+  },
+  "sensor_intersection": {
+    "dirs": ["data/ca/2017_full"],
+    "output_dir": "tasks/largest/sensors"
+  }
+}

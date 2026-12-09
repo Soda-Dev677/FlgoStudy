@@ -3,4 +3,6 @@
 __pycache__/
 *.py[cod]
 flgo/benchmark/RAW_DATA/
+data/ca/
+tasks/task_ca_*/data.json
 .benchmark-slide-build/
